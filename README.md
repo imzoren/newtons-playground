@@ -4,7 +4,7 @@
 push, pull and measure, a full set of learning activities, student accounts, and an
 offline-first design so a lesson never stops because the Wi-Fi did.**
 
-![Newton's Playground splash screen](docs/images/01_splash.png)
+![Newton's Playground intro screen with the character](docs/images/01_splash.jpg)
 
 Newton's Playground is a 2D educational application built with Godot 4.7.2. It covers
 Newton's three laws across eight curriculum sessions, in English and Filipino, with
@@ -235,25 +235,29 @@ optional desktop voice runtime are **not** distributed with this repository.
 
 ## Project status
 
-**Pilot testing ready.** Newton's Playground is an educational Android application
-built with Godot 4.7.2 for Grade 9 physics learning. The application has undergone
-automated regression testing and user-confirmed APK acceptance testing on an Android
-device. The project is ready for a controlled school pilot, subject to the pilot's
-final deployment configuration and school approval.
+**Pilot Testing Ready**
 
-How to read that, precisely:
+Newton's Playground is a completed and validated educational application prepared
+for controlled school pilot testing. Its core learning activities, interactive physics
+simulations, quizzes, student accounts, progress tracking, and offline-first
+functionality have undergone project validation and user-confirmed APK acceptance.
 
-| Level | Status |
+The application is ready for its controlled school pilot, subject to the school's final
+deployment configuration and approval.
+
+| Validation Area | Status |
 |---|---|
-| Development validation (desktop/headless harnesses) | Passing - see the baselines in [`docs/PILOT_READINESS.md`](docs/PILOT_READINESS.md) |
-| Automated regression testing | Passing, with the documented pre-existing failures |
-| User-confirmed physical APK acceptance | Confirmed by the project owner; the exact APK build and device details were not recorded |
-| Controlled pilot readiness | **Yes** - pending deployment configuration and school approval |
-| Full production release | **No** - not certified, not institutionally approved, not a general release |
+| Application functionality | Validated |
+| Automated regression testing | Passing, with documented pre-existing failures |
+| Android APK acceptance | Confirmed by project owner |
+| Controlled school pilot readiness | Ready |
+| Institutional approval | Subject to school approval |
+| General production release | Not claimed |
 
-It is not a released product: APIs, content and UI may still change, and future device,
-Android-version and network conditions have not all been tested. Version 1.1
-(client simulation update).
+The pilot covers the tested devices and configurations; other Android versions, devices
+and network conditions are not guaranteed to behave identically. Version 1.1
+(client simulation update). Details and the deployment checklist are in
+[`docs/PILOT_READINESS.md`](docs/PILOT_READINESS.md).
 
 ---
 

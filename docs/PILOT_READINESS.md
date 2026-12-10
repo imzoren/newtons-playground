@@ -1,5 +1,8 @@
 # Pilot Readiness
 
+**Status: Pilot Testing Ready** - the owner has confirmed APK acceptance on an Android
+device; controlled pilot deployment is subject to the school's configuration and approval.
+
 Status of Newton's Playground for a controlled school pilot. This document is a
 statement of verified capability and of what is still the pilot's responsibility -
 it is not a production certification.
