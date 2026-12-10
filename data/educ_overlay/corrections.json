@@ -1,0 +1,255 @@
+{
+  "_note": "App-level review overlay. Official data/questions.json and data/challenge_questions.json are unchanged. status=corrected means the app scores a reviewed key; status=under_review means the item is shown with a notice and is not scored. See audit_reports/EDUC_KEY_SOLUTION_CONFLICTS_FINAL.csv and EDUC_DECISIONS_REQUIRED_FINAL.md.",
+  "items": {
+    "c2s2q10": {
+      "status": "corrected",
+      "correct": 1,
+      "official_correct": 0,
+      "under_review": false,
+      "note_en": "Answer key reviewed: the source key A (10.2) is the net force, not the acceleration. The checked answer is B (20.2 m/s2). Official source data is unchanged; this app-level correction is logged for Educ review.",
+      "note_tl": "Sinuri ang answer key: ang source key A (10.2) ay net force, hindi acceleration. Ang napatunayang sagot ay B (20.2 m/s2). Hindi binago ang opisyal na source data; ang pagwawasto sa app ay nakatala para sa review ng Educ.",
+      "explanation_en": "Net upward force = 15 N - (0.5 kg)(9.8 m/s2) = 10.1 N. Acceleration = F_net / m = 10.1 / 0.5 = 20.2 m/s2 upward. Option A is the net force value, not an acceleration.",
+      "explanation_tl": "Net upward force = 15 N - (0.5 kg)(9.8 m/s2) = 10.1 N. Acceleration = F_net / m = 10.1 / 0.5 = 20.2 m/s2 pataas. Ang option A ay halaga ng net force, hindi acceleration."
+    },
+    "c2s3q7": {
+      "status": "corrected",
+      "correct": 0,
+      "official_correct": 1,
+      "under_review": false,
+      "note_en": "Answer key reviewed: v^2 = u^2 + 2as gives 100,000 m/s2, so F = 1000 N (option A). Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: v^2 = u^2 + 2as ay nagbibigay ng 100,000 m/s2, kaya F = 1000 N (option A). Hindi binago ang opisyal na source data.",
+      "explanation_en": "From v^2 = u^2 + 2as: 400^2 = 0 + 2a(0.8), so a = 160,000 / 1.6 = 100,000 m/s2. Then F = ma = 0.01 x 100,000 = 1000 N. Option A is correct.",
+      "explanation_tl": "Mula sa v^2 = u^2 + 2as: 400^2 = 0 + 2a(0.8), kaya a = 160,000 / 1.6 = 100,000 m/s2. Pagkatapos, F = ma = 0.01 x 100,000 = 1000 N. Tama ang option A."
+    },
+    "c2s4q1": {
+      "status": "corrected",
+      "correct": 0,
+      "official_correct": 2,
+      "under_review": false,
+      "note_en": "Answer key reviewed: the Atwood acceleration is 1.96 m/s2 (option A), not 5.88 m/s2. Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: ang Atwood acceleration ay 1.96 m/s2 (option A), hindi 5.88 m/s2. Hindi binago ang opisyal na source data.",
+      "explanation_en": "For an Atwood machine, a = (m2 - m1)g / (m1 + m2) = (3 - 2)(9.8) / (2 + 3) = 1.96 m/s2. Option A is correct.",
+      "explanation_tl": "Para sa Atwood machine, a = (m2 - m1)g / (m1 + m2) = (3 - 2)(9.8) / (2 + 3) = 1.96 m/s2. Tama ang option A."
+    },
+    "c2s6q4": {
+      "status": "corrected",
+      "correct": 1,
+      "official_correct": 2,
+      "under_review": false,
+      "note_en": "Answer key reviewed: the average net force is 6000 N (option B), not 8000 N. Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: ang average net force ay 6000 N (option B), hindi 8000 N. Hindi binago ang opisyal na source data.",
+      "explanation_en": "a = (v^2 - u^2) / (2s) = (30^2 - 10^2) / (2 x 100) = 800 / 200 = 4 m/s2. F = ma = 1500 x 4 = 6000 N. Option B is correct.",
+      "explanation_tl": "a = (v^2 - u^2) / (2s) = (30^2 - 10^2) / (2 x 100) = 800 / 200 = 4 m/s2. F = ma = 1500 x 4 = 6000 N. Tama ang option B."
+    },
+    "c2s6q9": {
+      "status": "corrected",
+      "correct": 1,
+      "official_correct": 0,
+      "under_review": false,
+      "note_en": "Answer key reviewed: the horizontal acceleration is about 7.0 m/s2, so option B (7.2) is the intended rounded option. Option A is not supported. Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: ang horizontal acceleration ay humigit-kumulang 7.0 m/s2, kaya option B (7.2) ang intended rounded option. Hindi suportado ang option A. Hindi binago ang opisyal na source data.",
+      "explanation_en": "Horizontal force = 30 cos 30 = 25.98 N. Net horizontal force = 25.98 - 5 = 20.98 N. a = 20.98 / 3 = 6.99 m/s2, which rounds to option B (7.2 m/s2).",
+      "explanation_tl": "Horizontal force = 30 cos 30 = 25.98 N. Net horizontal force = 25.98 - 5 = 20.98 N. a = 20.98 / 3 = 6.99 m/s2, na nag-round sa option B (7.2 m/s2)."
+    },
+    "c2s7q1": {
+      "status": "corrected",
+      "correct": 1,
+      "official_correct": 3,
+      "under_review": false,
+      "note_en": "Answer key reviewed: a = 4.90 m/s2 (option B), not 7.84 m/s2. Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: a = 4.90 m/s2 (option B), hindi 7.84 m/s2. Hindi binago ang opisyal na source data.",
+      "explanation_en": "Driving force = 10(9.8) - 5(9.8)sin30 = 98 - 24.5 = 73.5 N. Total mass = 15 kg. a = 73.5 / 15 = 4.90 m/s2. Option B is correct.",
+      "explanation_tl": "Driving force = 10(9.8) - 5(9.8)sin30 = 98 - 24.5 = 73.5 N. Total mass = 15 kg. a = 73.5 / 15 = 4.90 m/s2. Tama ang option B."
+    },
+    "c4s4q3": {
+      "status": "corrected",
+      "correct": 2,
+      "official_correct": 1,
+      "under_review": false,
+      "note_en": "Answer key reviewed: the tension is 47.0 N (option C), not 35.3 N. Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: ang tension ay 47.0 N (option C), hindi 35.3 N. Hindi binago ang opisyal na source data.",
+      "explanation_en": "For the 4 kg and 6 kg Atwood pair, T = 2m1m2g / (m1 + m2) = 2(4)(6)(9.8) / 10 = 47.04 N. Option C is correct.",
+      "explanation_tl": "Para sa 4 kg at 6 kg Atwood pair, T = 2m1m2g / (m1 + m2) = 2(4)(6)(9.8) / 10 = 47.04 N. Tama ang option C."
+    },
+    "c4s4q4": {
+      "status": "corrected",
+      "correct": 2,
+      "official_correct": 0,
+      "under_review": false,
+      "note_en": "Answer key reviewed: mu_s = 1.02 (option C), not 0.51. Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: mu_s = 1.02 (option C), hindi 0.51. Hindi binago ang opisyal na source data.",
+      "explanation_en": "Static friction supplies the centripetal force: mu_s mg = mv^2 / r, so mu_s = v^2 / (rg) = 400 / (40 x 9.8) = 1.02. Option C is correct.",
+      "explanation_tl": "Ang static friction ang nagbibigay ng centripetal force: mu_s mg = mv^2 / r, kaya mu_s = v^2 / (rg) = 400 / (40 x 9.8) = 1.02. Tama ang option C."
+    },
+    "c4s5q4": {
+      "status": "corrected",
+      "correct": 1,
+      "official_correct": 0,
+      "under_review": false,
+      "note_en": "Answer key reviewed: with the cables at 30 degrees to the ceiling, T = 196 N (option B), not 98 N. Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: dahil 30 degrees sa ceiling ang mga cable, T = 196 N (option B), hindi 98 N. Hindi binago ang opisyal na source data.",
+      "explanation_en": "Each cable makes 30 degrees with the ceiling, so its vertical component is T sin30 = T/2. 2(T/2) = mg = 20(9.8) = 196 N, so T = 196 N. Option B is correct.",
+      "explanation_tl": "Bawat cable ay 30 degrees sa ceiling, kaya ang vertical component nito ay T sin30 = T/2. 2(T/2) = mg = 20(9.8) = 196 N, kaya T = 196 N. Tama ang option B."
+    },
+    "c4s6q3": {
+      "status": "corrected",
+      "correct": 1,
+      "official_correct": 3,
+      "under_review": false,
+      "note_en": "Answer key reviewed: the average impact force is 1000 N (option B), not 10,000 N. Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: ang average impact force ay 1000 N (option B), hindi 10,000 N. Hindi binago ang opisyal na source data.",
+      "explanation_en": "a = (v - u) / t = (0 - 500) / 0.005 = -100,000 m/s2. The magnitude of the force is F = ma = 0.01 x 100,000 = 1000 N. Option B is correct.",
+      "explanation_tl": "a = (v - u) / t = (0 - 500) / 0.005 = -100,000 m/s2. Ang magnitude ng force ay F = ma = 0.01 x 100,000 = 1000 N. Tama ang option B."
+    },
+    "c4s6q4": {
+      "status": "corrected",
+      "correct": 1,
+      "official_correct": 0,
+      "under_review": false,
+      "note_en": "Answer key reviewed: N = 5300 N, so option B (5375 N) is the intended rounded option. Option A is not supported. Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: N = 5300 N, kaya option B (5375 N) ang intended rounded option. Hindi suportado ang option A. Hindi binago ang opisyal na source data.",
+      "explanation_en": "At the top of a convex bridge, N = mg - mv^2/r = 9800 - 1000(225)/50 = 9800 - 4500 = 5300 N. Option B (5375 N) is the closest listed value and the intended rounded answer.",
+      "explanation_tl": "Sa tuktok ng convex bridge, N = mg - mv^2/r = 9800 - 1000(225)/50 = 9800 - 4500 = 5300 N. Ang option B (5375 N) ang pinakamalapit na listed value at ang intended rounded answer."
+    },
+    "c4s6q8": {
+      "status": "corrected",
+      "correct": 0,
+      "official_correct": 2,
+      "under_review": false,
+      "note_en": "Answer key reviewed: T = 34.6 N (option A), not 69.3 N. Official source data is unchanged.",
+      "note_tl": "Sinuri ang answer key: T = 34.6 N (option A), hindi 69.3 N. Hindi binago ang opisyal na source data.",
+      "explanation_en": "The two ropes each make 45 degrees with the ceiling, so 2T sin45 = mg = 5(9.8) = 49 N. T = 49 / (2 x 0.7071) = 34.6 N. Option A is correct.",
+      "explanation_tl": "Ang dalawang lubid ay 45 degrees sa ceiling, kaya 2T sin45 = mg = 5(9.8) = 49 N. T = 49 / (2 x 0.7071) = 34.6 N. Tama ang option A."
+    },
+    "c4s6q1": {
+      "status": "text_corrected",
+      "correct": 1,
+      "official_correct": 1,
+      "under_review": false,
+      "note_en": "Key B is correct. The official solution's arithmetic is untidy: 0.8F - 117.6 = 40 gives F = 197 N, which the item rounds to 195 N (option B). Official source data is unchanged.",
+      "note_tl": "Tama ang key B. Ang arithmetic ng opisyal na solusyon ay hindi malinis: 0.8F - 117.6 = 40 ay nagbibigay ng F = 197 N, na ni-round ng item sa 195 N (option B). Hindi binago ang opisyal na source data.",
+      "explanation_en": "Along the incline: F cos37 - mg sin37 = ma. 0.8F - 20(9.8)(0.6) = 20(2). 0.8F - 117.6 = 40, so F = 197 N. Option B (195 N) is the intended rounded answer.",
+      "explanation_tl": "Kasama ang incline: F cos37 - mg sin37 = ma. 0.8F - 20(9.8)(0.6) = 20(2). 0.8F - 117.6 = 40, kaya F = 197 N. Ang option B (195 N) ang intended rounded answer."
+    },
+    "c2s5q1": {
+      "status": "under_review",
+      "correct": 0,
+      "official_correct": 0,
+      "under_review": true,
+      "note_en": "This item is under curriculum review and is not scored. With the given 10 kg mass, the computed acceleration is 1.40 m/s2; no listed option matches. The official key and options are unchanged.",
+      "note_tl": "Ang item na ito ay under curriculum review at hindi isinasama sa score. Sa ibinigay na 10 kg mass, ang computed acceleration ay 1.40 m/s2; walang listed option na tumutugma. Hindi binago ang opisyal na key at options.",
+      "explanation_en": "F_net = 80 - 10(9.8)sin30 - 0.2(10)(9.8)cos30 = 80 - 49 - 16.97 = 14.03 N. a = 14.03 / 10 = 1.40 m/s2. No option matches; the item data and key need Educ revision.",
+      "explanation_tl": "F_net = 80 - 10(9.8)sin30 - 0.2(10)(9.8)cos30 = 80 - 49 - 16.97 = 14.03 N. a = 14.03 / 10 = 1.40 m/s2. Walang option na tumutugma; kailangan ng Educ revision ang item data at key."
+    },
+    "c2s6q3": {
+      "status": "under_review",
+      "correct": 1,
+      "official_correct": 1,
+      "under_review": true,
+      "note_en": "This item is under curriculum review and is not scored. Using the previous item's data, the tension is 33.6 N; no listed option matches. The official key and options are unchanged.",
+      "note_tl": "Ang item na ito ay under curriculum review at hindi isinasama sa score. Gamit ang data ng naunang item, ang tension ay 33.6 N; walang listed option na tumutugma. Hindi binago ang opisyal na key at options.",
+      "explanation_en": "Using m1 = 10 kg on the table, mu_k = 0.2, m2 = 4 kg hanging, and a = 1.4 m/s2: T = m2(g - a) = 4(9.8 - 1.4) = 33.6 N. No option matches.",
+      "explanation_tl": "Gamit ang m1 = 10 kg sa mesa, mu_k = 0.2, m2 = 4 kg na nakabitin, at a = 1.4 m/s2: T = m2(g - a) = 4(9.8 - 1.4) = 33.6 N. Walang option na tumutugma."
+    },
+    "c4s5q6": {
+      "status": "under_review",
+      "correct": 2,
+      "official_correct": 2,
+      "under_review": true,
+      "note_en": "This item is under curriculum review and is not scored. The net force is 2400 N and the net's force on the acrobat is 2890 N; neither is listed. The official key and options are unchanged.",
+      "note_tl": "Ang item na ito ay under curriculum review at hindi isinasama sa score. Ang net force ay 2400 N at ang force ng net sa acrobat ay 2890 N; wala sa mga ito ang listed. Hindi binago ang opisyal na key at options.",
+      "explanation_en": "a = v^2 / (2s) = 144 / 3 = 48 m/s2 upward. Net force = ma = 50 x 48 = 2400 N. The net's force on her is mg + ma = 490 + 2400 = 2890 N. Neither 2400 N nor 2890 N is an option.",
+      "explanation_tl": "a = v^2 / (2s) = 144 / 3 = 48 m/s2 pataas. Net force = ma = 50 x 48 = 2400 N. Ang force ng net sa kanya ay mg + ma = 490 + 2400 = 2890 N. Wala sa 2400 N o 2890 N ang option."
+    },
+    "c4s6q2": {
+      "status": "under_review",
+      "correct": 1,
+      "official_correct": 1,
+      "under_review": true,
+      "note_en": "This item is under curriculum review and is not scored. The computed acceleration is 2.74 m/s2; option B (2.35) is 0.39 m/s2 low. The official key and options are unchanged.",
+      "note_tl": "Ang item na ito ay under curriculum review at hindi isinasama sa score. Ang computed acceleration ay 2.74 m/s2; ang option B (2.35) ay 0.39 m/s2 na mababa. Hindi binago ang opisyal na key at options.",
+      "explanation_en": "a = (m2g - mu_k m1g) / (m1 + m2) = (19.6 - 5.88) / 5 = 2.74 m/s2. No listed option is exact; option B is 2.35 m/s2.",
+      "explanation_tl": "a = (m2g - mu_k m1g) / (m1 + m2) = (19.6 - 5.88) / 5 = 2.74 m/s2. Walang listed option ang eksakto; ang option B ay 2.35 m/s2."
+    },
+    "c4s6q6": {
+      "status": "under_review",
+      "correct": 1,
+      "official_correct": 1,
+      "under_review": true,
+      "note_en": "This item is under curriculum review and is not scored. The net force is 2400 N and the airbag force is 2988 N; neither is listed. The official key and options are unchanged.",
+      "note_tl": "Ang item na ito ay under curriculum review at hindi isinasama sa score. Ang net force ay 2400 N at ang airbag force ay 2988 N; wala sa mga ito ang listed. Hindi binago ang opisyal na key at options.",
+      "explanation_en": "a = 16 / 0.4 = 40 m/s2. Net force = ma = 60 x 40 = 2400 N. The airbag force is mg + ma = 588 + 2400 = 2988 N. Neither is an option.",
+      "explanation_tl": "a = 16 / 0.4 = 40 m/s2. Net force = ma = 60 x 40 = 2400 N. Ang airbag force ay mg + ma = 588 + 2400 = 2988 N. Wala sa mga ito ang option."
+    },
+    "s8q20": {
+      "status": "under_review",
+      "correct": 2,
+      "official_correct": 2,
+      "under_review": true,
+      "note_en": "This Progress Check item is under curriculum review and is not scored. The coupled system accelerates at 3 m/s2, so the hitch tension is 1500 N; no option matches. The official key and options are unchanged.",
+      "note_tl": "Ang Progress Check item na ito ay under curriculum review at hindi isinasama sa score. Ang coupled system ay may acceleration na 3 m/s2, kaya ang hitch tension ay 1500 N; walang option na tumutugma. Hindi binago ang opisyal na key at options.",
+      "explanation_en": "The coupled system has a = (10,000 - 2,500) / 2,500 = 3 m/s2. The hitch pulls only the 500 kg trailer, so T = ma = 500 x 3 = 1500 N. No listed option matches; the keyed 2500 N is inconsistent with the given data.",
+      "explanation_tl": "Ang coupled system ay may a = (10,000 - 2,500) / 2,500 = 3 m/s2. Ang hitch ay hinihila lamang ang 500 kg trailer, kaya T = ma = 500 x 3 = 1500 N. Walang listed option na tumutugma; ang keyed 2500 N ay hindi tugma sa given data."
+    },
+    "c2s7q5": {
+      "status": "under_review",
+      "correct": 1,
+      "official_correct": 1,
+      "under_review": true,
+      "note_en": "This Challenge Bank item is under curriculum review and is not scored. The item's own numbers give T = 236.5 N and no listed option matches; the source solution computes 236 N and then selects an option by guesswork rather than by derivation. The official key and options are unchanged.",
+      "note_tl": "Ang item na ito ng Challenge Bank ay nasa curriculum review at hindi isinasama sa score. Ang mismong datos ng item ay nagbibigay ng T = 236.5 N at walang option na tumutugma; ang solusyong source ay nagko-compute ng 236 N at pagkatapos ay pumipili ng option sa paghula, hindi sa pagkalkula. Hindi binago ang opisyal na key at options.",
+      "explanation_en": "Resolving along the floor: T cos37 - mu_k (m g - T sin37) = m a, so T (0.8 + 0.4 x 0.6) = 50 x 1.0 + 0.4 x 50 x 9.8 = 246, and T = 246 / 1.04 = 236.5 N. No option lists 236.5 N, so the item needs revision.",
+      "explanation_tl": "Sa pag-resolve sa floor: T cos37 - mu_k (m g - T sin37) = m a, kaya T (0.8 + 0.4 x 0.6) = 50 x 1.0 + 0.4 x 50 x 9.8 = 246, at T = 246 / 1.04 = 236.5 N. Walang option na naglalaman ng 236.5 N, kaya kailangang rebisyahin ang item."
+    },
+    "c4s7q1": {
+      "status": "under_review",
+      "correct": 0,
+      "official_correct": 0,
+      "under_review": true,
+      "note_en": "This Challenge Bank item is under curriculum review and is not scored. The item's own numbers give a = 0.98 m/s2 with the block sliding down the incline, and no listed option matches; the source solution computes 0.98 m/s2 and then prints it as if it were 1.15 m/s2. The official key and options are unchanged.",
+      "note_tl": "Ang item na ito ng Challenge Bank ay nasa curriculum review at hindi isinasama sa score. Ang mismong datos ng item ay nagbibigay ng a = 0.98 m/s2 habang bumabagsak ang bloke sa inclyne, at walang option na tumutugma; ang solusyong source ay nagko-compute ng 0.98 m/s2 at pagkatapos ay isinusulat itong parang 1.15 m/s2. Hindi binago ang opisyal na key at options.",
+      "explanation_en": "Along the incline the 50 kg block contributes 50 x 9.8 x 0.6 = 294 N and the hanging 30 kg mass contributes 30 x 9.8 = 294 N, so those two cancel. Friction is 0.2 x 50 x 9.8 x 0.8 = 78.4 N, so the block slides down the incline and a = 78.4 / 80 = 0.98 m/s2. No option lists 0.98 m/s2, so the item needs revision.",
+      "explanation_tl": "Sa inclyne, ang 50 kg na bloke ay nagbibigay ng 50 x 9.8 x 0.6 = 294 N at ang 30 kg na nakasulat na masa ay nagbibigay ng 30 x 9.8 = 294 N, kaya magkakansela ang dalawa. Ang friction ay 0.2 x 50 x 9.8 x 0.8 = 78.4 N, kaya bumabagsak ang bloke sa inclyne at a = 78.4 / 80 = 0.98 m/s2. Walang option na naglalaman ng 0.98 m/s2, kaya kailangang rebisyahin ang item."
+    },
+    "c4s3q5": {
+      "status": "text_corrected",
+      "correct": 1,
+      "official_correct": 1,
+      "under_review": false,
+      "note_en": "The official key is unchanged. The source printed only the answer phrase here, with no working, so the explanation was written out; the physics is Newton's Second Law, F_net = ma.",
+      "note_tl": "Hindi binago ang opisyal na key. Ang source ay nagsulat lamang ng sagot dito, walang kalkulasyon, kaya isinulat ang paliwanag; ang physics ay ikalawang Batas ni Newton, F_net = ma.",
+      "explanation_en": "Newton's Second Law is the law that states F_net = ma: the net force on an object equals its mass multiplied by its acceleration. The First Law says an object at rest stays at rest unless a net force acts, the Third Law pairs action and reaction, and the Law of Gravitation describes the attraction between masses. Option B is correct.",
+      "explanation_tl": "Ang Ikalawang Batas ni Newton ang batas na nagsasabi ng F_net = ma: ang net na puwersa sa isang bagay ay katumbas ng masa nito na i-multiply sa akselerasyon nito. Ang Unang Batas ay nagsasabi na nakatigil na bagay ay nakatigil hangga't walang net na puwersa, ang Ikatlong Batas ay magkapares na aksyon at reaksyon, at ang Batas ng Universal Gravitation ay naglalarawan ng pagkak-pull sa pagitan ng mga masa. Tama ang Opsyon B."
+    },
+    "c4s4q9": {
+      "status": "text_corrected",
+      "correct": 0,
+      "official_correct": 0,
+      "under_review": false,
+      "note_en": "The official key is unchanged. The source printed only the answer symbol here, with no working, so the explanation was written out; the physics is Newton's First Law applied to a body in translational equilibrium.",
+      "note_tl": "Hindi binago ang opisyal na key. Ang source ay nagsulat lamang ng sagot dito, walang kalkulasyon, kaya isinulat ang paliwanag; ang physics ay Unang Batas ni Newton na inilapat sa isang bagay na nasa translational equilibrium.",
+      "explanation_en": "Translational equilibrium means the object is not accelerating, so the net force on it must be zero: the forces that act on it balance each other. Newton's First Law says an object with zero net force keeps a constant velocity, and that velocity does not have to be zero - an object moving at a steady speed in a straight line is also in equilibrium. Option A is correct.",
+      "explanation_tl": "Ang translational equilibrium ay nangangahulugang hindi nag-aaccelerate ang bagay, kaya ang net na puwersa dito ay zero: magkakansela ang mga puwersang nakaa kilos dito. Ayon sa Unang Batas ni Newton, ang bagay na walang net na puwersa ay nananatiling may constant na velocity, at hindi kailangang zero iyong velocity - ang bagay na umaandar nang maayos sa tuwid na linya ay nasa equilibrium din. Tama ang Opsyon A."
+    },
+    "c4s7q8": {
+      "status": "text_corrected",
+      "correct": 1,
+      "official_correct": 1,
+      "under_review": false,
+      "note_en": "The official key is unchanged. The source printed only the answer phrase here, with no working, so the explanation was written out; the physics is that an equal-and-opposite internal pair cannot change a system's total momentum.",
+      "note_tl": "Hindi binago ang opisyal na key. Ang source ay nagsulat lamang ng sagot dito, walang kalkulasyon, kaya isinulat ang paliwanag; ang physics ay na ang magkapareho at magkasalungat na internal na pares ay hindi makapagpapalit ng kabuuang momentum ng isang sistema.",
+      "explanation_en": "Newton's Third Law says that in every interaction the action and the reaction are equal and opposite. For a closed system those pairs are internal, and an internal pair cannot change the system's total momentum, because the two contributions cancel exactly. That is why the total momentum of the system is conserved. Option B is correct.",
+      "explanation_tl": "Ayon sa Ikatlong Batas ni Newton, sa bawat interaksyon magkapareho at magkasalungat ang aksyon at reaksyon. Para sa isang closed system, mga internal ang mga pares na iyon, at hindi maaaring baguhin ng isang internal na pares ang kabuuang momentum ng sistema, dahil eksaktong magkakansela ang dalawang kontribusyon. Iyan ang dahilan kung bakit napapanatili ang kabuuang momentum ng sistema. Tama ang Opsyon B."
+    },
+    "c4s6q7": {
+      "status": "text_corrected",
+      "correct": 2,
+      "official_correct": 2,
+      "under_review": false,
+      "note_en": "The official key is unchanged. The source's solution and option B lost a fraction slash in the DOCX: what prints as '12tanθ' is the fraction one-half tanθ. The keyed option C (tanθ/2) is the same value and is correct. Only the explanation is replaced; the stem, options and key are unchanged.",
+      "note_tl": "Hindi binago ang opisyal na key. Nawala ang fraction slash sa solusyon at option B ng source sa DOCX: ang nakalimbag na '12tanθ' ay ang fraction na one-half tanθ. Ang keyed option C (tanθ/2) ay pareho ang halaga at tama. Ang paliwanag lamang ang pinalitan; hindi binago ang stem, options at key.",
+      "explanation_en": "Along the incline, a = g sin θ - μk g cos θ. The stem says this is half the frictionless acceleration g sin θ, so μk g cos θ = (1/2) g sin θ and μk = (1/2) tan θ = tan θ / 2. That is option C.",
+      "explanation_tl": "Sa inclyne, a = g sin θ - μk g cos θ. Ayon sa stem, kalahati ito ng frictionless acceleration na g sin θ, kaya μk g cos θ = (1/2) g sin θ at μk = (1/2) tan θ = tan θ / 2. Ito ang option C."
+    }
+  }
+}

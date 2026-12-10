@@ -1,0 +1,2051 @@
+{
+  "_note": "Official session lesson content from the 8 session tables in the DOCX: competency, objectives, concept terms, lecture, simulation instructions, formulas, key points and summary. English is the source language; Tagalog fallback is English where the source provides no translation.",
+  "sessions": {
+    "1": {
+      "id": "session_1",
+      "session": 1,
+      "law": "first",
+      "title_en": "Concept of Inertia",
+      "title_tl": "Concept of Inertia",
+      "competency_en": "Concept of Inertia: Identify inertia as the natural tendency of an object to stay at rest or in uniform motion unless acted upon by an unbalanced external force.",
+      "competency_tl": "Concept of Inertia: Identify inertia as the natural tendency of an object to stay at rest or in uniform motion unless acted upon by an unbalanced external force.",
+      "objectives_en": [
+        "identify inertia as the natural tendency of an object to resist any change in its state of rest or uniform motion, and explain how mass affects inertia;",
+        "demonstrate and observe the effects of inertia and mass through the interactive Inertia & Mass Simulation Lab and hands-on classroom challenges (Coin Drop Challenge and Heavy Book & Paper Pull);",
+        "appreciate the practical importance of safety measures such as wearing seatbelts and holding on inside tricycles, buses, and habal-habal rides by reflecting on how inertia governs everyday vehicle motion."
+      ],
+      "objectives_tl": [
+        "identify inertia as the natural tendency of an object to resist any change in its state of rest or uniform motion, and explain how mass affects inertia;",
+        "demonstrate and observe the effects of inertia and mass through the interactive Inertia & Mass Simulation Lab and hands-on classroom challenges (Coin Drop Challenge and Heavy Book & Paper Pull);",
+        "appreciate the practical importance of safety measures such as wearing seatbelts and holding on inside tricycles, buses, and habal-habal rides by reflecting on how inertia governs everyday vehicle motion."
+      ],
+      "concept_terms": [
+        "s1_inertia",
+        "s1_mass",
+        "s1_at_rest",
+        "s1_uniform_motion",
+        "s1_external_force",
+        "s1_resistance",
+        "s1_frictionless"
+      ],
+      "lecture_en": [
+        "Source note: the official document does not provide a separate lecture body for this session. The lesson below is built from the official competency and the official concept-of-the-day terms and definitions.",
+        "This session focuses on: Concept of Inertia: Identify inertia as the tendency for an object to stay at rest or in uniform motion.",
+        "Official concept terms and definitions:",
+        "Inertia (Inertia): The tendency of an object to resist changes in its state of motion or rest. | Likas na katangian ng katawan na labanan ang pagbabago sa estado ng galaw o tigil.",
+        "Inertial (Inertial): Relating to inertia or systems of reference in uniform motion. | May kaugnayan sa inertia o sa sistema ng pagsukat ng galaw.",
+        "Persistence (Persistence): The continuation of an existing state of rest or motion. | Ang tendensiya ng isang bagay na panatilihin ang kasalukuyang estado ng pagpapahinga o paggalaw.",
+        "Impediment (Impediment): A hindrance or obstacle that resists motion change. | Isang balakid o hadlang na nagpapahirap sa pagbabago ng galaw.",
+        "Resistance (Resistance): The opposition offered by an object to a force attempting to alter its state. | Ang paglaban ng isang bagay sa anumang puwersang nagtatangkang baguhin ang kilos nito.",
+        "Stationary (Stationary): Not moving; staying in one place. | Isang estado kung saan ang isang bagay ay nananatili sa isang lugar at hindi kumikilos.",
+        "Equilibrium (Equilibrium): A state in which opposing forces are balanced | Ang estado kung saan ang mga puwersa ay magkakapantay kaya walang pagbabago sa galaw."
+      ],
+      "lecture_tl": [
+        "Source note: the official document does not provide a separate lecture body for this session. The lesson below is built from the official competency and the official concept-of-the-day terms and definitions.",
+        "This session focuses on: Concept of Inertia: Identify inertia as the tendency for an object to stay at rest or in uniform motion.",
+        "Official concept terms and definitions:",
+        "Inertia (Inertia): The tendency of an object to resist changes in its state of motion or rest. | Likas na katangian ng katawan na labanan ang pagbabago sa estado ng galaw o tigil.",
+        "Inertial (Inertial): Relating to inertia or systems of reference in uniform motion. | May kaugnayan sa inertia o sa sistema ng pagsukat ng galaw.",
+        "Persistence (Persistence): The continuation of an existing state of rest or motion. | Ang tendensiya ng isang bagay na panatilihin ang kasalukuyang estado ng pagpapahinga o paggalaw.",
+        "Impediment (Impediment): A hindrance or obstacle that resists motion change. | Isang balakid o hadlang na nagpapahirap sa pagbabago ng galaw.",
+        "Resistance (Resistance): The opposition offered by an object to a force attempting to alter its state. | Ang paglaban ng isang bagay sa anumang puwersang nagtatangkang baguhin ang kilos nito.",
+        "Stationary (Stationary): Not moving; staying in one place. | Isang estado kung saan ang isang bagay ay nananatili sa isang lugar at hindi kumikilos.",
+        "Equilibrium (Equilibrium): A state in which opposing forces are balanced | Ang estado kung saan ang mga puwersa ay magkakapantay kaya walang pagbabago sa galaw."
+      ],
+      "simulation_en": [
+        "Simulation: Inertia and Mass Comparison. Students choose a light object and a heavy object, apply the same brief push to each, and compare how readily each changes motion. They can reset the scene and repeat using the same force. The screen displays each object's mass and a short prompt asking which object resists a change in motion more and why.\nFeedback: Correct. Inertia is an object's tendency to resist changes in its motion. An object with greater mass has greater inertia. / Incorrect. Review the definition of inertia, then try again."
+      ],
+      "simulation_tl": [
+        "Simulation: Inertia and Mass Comparison. Students choose a light object and a heavy object, apply the same brief push to each, and compare how readily each changes motion. They can reset the scene and repeat using the same force. The screen displays each object's mass and a short prompt asking which object resists a change in motion more and why.\nFeedback: Correct. Inertia is an object's tendency to resist changes in its motion. An object with greater mass has greater inertia. / Incorrect. Review the definition of inertia, then try again."
+      ],
+      "key_points_en": [
+        "The tendency of an object to resist changes in its state of motion or rest.",
+        "Relating to inertia or systems of reference in uniform motion.",
+        "The continuation of an existing state of rest or motion.",
+        "A hindrance or obstacle that resists motion change."
+      ],
+      "key_points_tl": [
+        "The tendency of an object to resist changes in its state of motion or rest.",
+        "Relating to inertia or systems of reference in uniform motion.",
+        "The continuation of an existing state of rest or motion.",
+        "A hindrance or obstacle that resists motion change."
+      ],
+      "formula_en": [
+        "∑F = 0",
+        "No net force → no change in motion"
+      ],
+      "formula_tl": [
+        "∑F = 0",
+        "No net force → no change in motion"
+      ],
+      "summary_en": "",
+      "summary_tl": "",
+      "pair_en": [],
+      "pair_tl": [],
+      "principle_en": [],
+      "principle_tl": [],
+      "translation_note": "Tagalog translation not provided in the source document; English source text is shown.",
+      "lecture_synthesized": true,
+      "summary_source": "none"
+    },
+    "2": {
+      "id": "session_2",
+      "session": 2,
+      "law": "first",
+      "title_en": "Role of Unbalanced Forces",
+      "title_tl": "Role of Unbalanced Forces",
+      "competency_en": "Role of Unbalanced Forces: Understand that an object's state of motion (speed and/or direction) only changes when acted upon by a non-zero unbalanced net force.",
+      "competency_tl": "Role of Unbalanced Forces: Understand that an object's state of motion (speed and/or direction) only changes when acted upon by a non-zero unbalanced net force.",
+      "objectives_en": [
+        "explain how an unbalanced net force alters an object's speed or direction of motion, and distinguish it from balanced forces in a state of equilibrium (Net Force = 0 N).",
+        "analyze force vector diagrams, manipulate simulation controls (push, pull, friction, and angled kicks), and calculate net force to predict changes in an object's speed or direction; and",
+        "demonstrate curiosity and keen observation regarding how invisible forces govern everyday physical interactions and motion in their local community through active simulation exploration."
+      ],
+      "objectives_tl": [
+        "explain how an unbalanced net force alters an object's speed or direction of motion, and distinguish it from balanced forces in a state of equilibrium (Net Force = 0 N).",
+        "analyze force vector diagrams, manipulate simulation controls (push, pull, friction, and angled kicks), and calculate net force to predict changes in an object's speed or direction; and",
+        "demonstrate curiosity and keen observation regarding how invisible forces govern everyday physical interactions and motion in their local community through active simulation exploration."
+      ],
+      "concept_terms": [
+        "s2_force",
+        "s2_state_of_motion",
+        "s2_balanced_forces",
+        "s2_equilibrium",
+        "s2_net_force",
+        "s2_unbalanced_forces",
+        "s2_vector_arrow"
+      ],
+      "lecture_en": [
+        "Source note: the official document does not provide a separate lecture body for this session. The lesson below is built from the official competency and the official concept-of-the-day terms and definitions.",
+        "This session focuses on: Role of Unbalanced Forces: Understand that an object's state of motion only changes when acted upon by an unbalanced net force.",
+        "Official concept terms and definitions:",
+        "Force (Force): A push or a pull acting upon an object resulting from its interaction with another object. | Isang tulak o hatak na kumikilos sa isang bagay bilang resulta ng interaksiyon nito sa isa pang bagay.",
+        "State of Motion (State of Motion): An object's current condition regarding its position and speed, such as resting completely still or moving at a constant speed. | Ang kasalukuyang kondisyon ng isang bagay tungkol sa posisyon at bilis nito, tulad ng pananatiling nakatigil (resting still) o paggalaw sa isang constant speed.",
+        "Balanced Forces (Balanced Forces): Forces that are equal in size and opposite in direction, resulting in a net force of zero where motion does not change. | Mga puwersang magkatumbas ang laki at magkasalungat ang direksyon, na nagreresulta sa isang net force na zero kung saan hindi nagbabago ang galaw.",
+        "Net Force (Net Force): The overall combined force acting on an object when all individual forces are added together. | Ang kabuuang pinagsamang net force na kumikilos sa isang bagay kapag pinagsama-sama ang lahat ng indibidwal na puwersa.",
+        "Unbalanced Forces (Unbalanced Forces): Forces that are unequal in size or direction, resulting in a net force greater than zero that changes an object's motion. | Mga puwersang hindi magkatumbas ang laki o direksyon, na nagreresulta sa isang net force na mas mataas sa zero na nagpapabago sa galaw ng isang bagay.",
+        "Friction (Friction): An opposing force created when two surfaces contact each other, resisting motion. | Isang puwersang sumasalungat na nalilikha kapag nagdikit ang dalawang ibabaw, na pumipigil sa galaw.",
+        "Equilibrium (Equilibrium): A state in which all opposing forces acting on an object are completely balanced, resulting in a net force of zero. | Isang estado ng equilibrium kung saan ang lahat ng magkasalungat na puwersang kumikilos sa isang bagay ay ganap na balanse, na nagreresulta sa isang net force na zero."
+      ],
+      "lecture_tl": [
+        "Source note: the official document does not provide a separate lecture body for this session. The lesson below is built from the official competency and the official concept-of-the-day terms and definitions.",
+        "This session focuses on: Role of Unbalanced Forces: Understand that an object's state of motion only changes when acted upon by an unbalanced net force.",
+        "Official concept terms and definitions:",
+        "Force (Force): A push or a pull acting upon an object resulting from its interaction with another object. | Isang tulak o hatak na kumikilos sa isang bagay bilang resulta ng interaksiyon nito sa isa pang bagay.",
+        "State of Motion (State of Motion): An object's current condition regarding its position and speed, such as resting completely still or moving at a constant speed. | Ang kasalukuyang kondisyon ng isang bagay tungkol sa posisyon at bilis nito, tulad ng pananatiling nakatigil (resting still) o paggalaw sa isang constant speed.",
+        "Balanced Forces (Balanced Forces): Forces that are equal in size and opposite in direction, resulting in a net force of zero where motion does not change. | Mga puwersang magkatumbas ang laki at magkasalungat ang direksyon, na nagreresulta sa isang net force na zero kung saan hindi nagbabago ang galaw.",
+        "Net Force (Net Force): The overall combined force acting on an object when all individual forces are added together. | Ang kabuuang pinagsamang net force na kumikilos sa isang bagay kapag pinagsama-sama ang lahat ng indibidwal na puwersa.",
+        "Unbalanced Forces (Unbalanced Forces): Forces that are unequal in size or direction, resulting in a net force greater than zero that changes an object's motion. | Mga puwersang hindi magkatumbas ang laki o direksyon, na nagreresulta sa isang net force na mas mataas sa zero na nagpapabago sa galaw ng isang bagay.",
+        "Friction (Friction): An opposing force created when two surfaces contact each other, resisting motion. | Isang puwersang sumasalungat na nalilikha kapag nagdikit ang dalawang ibabaw, na pumipigil sa galaw.",
+        "Equilibrium (Equilibrium): A state in which all opposing forces acting on an object are completely balanced, resulting in a net force of zero. | Isang estado ng equilibrium kung saan ang lahat ng magkasalungat na puwersang kumikilos sa isang bagay ay ganap na balanse, na nagreresulta sa isang net force na zero."
+      ],
+      "simulation_en": [
+        "Simulation: Balanced or Unbalanced? Students adjust opposing force arrows and select their directions and magnitudes. The screen calculates the net force, displays whether forces are balanced or unbalanced, and shows the resulting motion: at rest or constant straight-line motion when net force is zero, and a change in velocity when net force is nonzero. Moving at constant speed in a straight line. When the net force is nonzero, the object's velocity changes."
+      ],
+      "simulation_tl": [
+        "Simulation: Balanced or Unbalanced? Students adjust opposing force arrows and select their directions and magnitudes. The screen calculates the net force, displays whether forces are balanced or unbalanced, and shows the resulting motion: at rest or constant straight-line motion when net force is zero, and a change in velocity when net force is nonzero. Moving at constant speed in a straight line. When the net force is nonzero, the object's velocity changes."
+      ],
+      "key_points_en": [
+        "A push or a pull acting upon an object resulting from its interaction with another object.",
+        "An object's current condition regarding its position and speed, such as resting completely still or moving at a constant speed.",
+        "Forces that are equal in size and opposite in direction, resulting in a net force of zero where motion does not change.",
+        "The overall combined force acting on an object when all individual forces are added together."
+      ],
+      "key_points_tl": [
+        "A push or a pull acting upon an object resulting from its interaction with another object.",
+        "An object's current condition regarding its position and speed, such as resting completely still or moving at a constant speed.",
+        "Forces that are equal in size and opposite in direction, resulting in a net force of zero where motion does not change.",
+        "The overall combined force acting on an object when all individual forces are added together."
+      ],
+      "formula_en": [
+        "F_net = ΣF",
+        "F_net = 0 (balanced)  |  F_net ≠ 0 (unbalanced)"
+      ],
+      "formula_tl": [
+        "F_net = ΣF",
+        "F_net = 0 (balanced)  |  F_net ≠ 0 (unbalanced)"
+      ],
+      "summary_en": "",
+      "summary_tl": "",
+      "pair_en": [],
+      "pair_tl": [],
+      "principle_en": [],
+      "principle_tl": [],
+      "translation_note": "Tagalog translation not provided in the source document; English source text is shown.",
+      "lecture_synthesized": true,
+      "summary_source": "none"
+    },
+    "3": {
+      "id": "session_3",
+      "session": 3,
+      "law": "second",
+      "title_en": "Acceleration as a Result of Net Force",
+      "title_tl": "Acceleration as a Result of Net Force",
+      "competency_en": "Acceleration as a Result of Net Force: Demonstrate in practical situations and describe that acceleration involves a change in speed and/or direction resulting from a net force.",
+      "competency_tl": "Acceleration as a Result of Net Force: Demonstrate in practical situations and describe that acceleration involves a change in speed and/or direction resulting from a net force.",
+      "objectives_en": [
+        "describe acceleration as a change in speed, direction, or both, brought about by a net force.",
+        "observe and describe practical situations where moving objects experience a change in speed and/or direction.",
+        "appreciate how cause-and-effect relationships explain physical changes observed during motion."
+      ],
+      "objectives_tl": [
+        "describe acceleration as a change in speed, direction, or both, brought about by a net force.",
+        "observe and describe practical situations where moving objects experience a change in speed and/or direction.",
+        "appreciate how cause-and-effect relationships explain physical changes observed during motion."
+      ],
+      "concept_terms": [
+        "s3_acceleration",
+        "s3_net_force",
+        "s3_unbalanced_force",
+        "s3_speed",
+        "s3_direction",
+        "s3_force",
+        "s3_resultant_force",
+        "s3_balanced_forces",
+        "s3_circular_motion",
+        "s3_deceleration",
+        "s3_friction",
+        "s3_terminal_velocity",
+        "s3_velocity"
+      ],
+      "lecture_en": [
+        "Core Concepts: What is a Net Force and Acceleration?",
+        "Unbalanced vs. Balanced Forces: Remind students that balanced forces result in constant velocity (or rest), whereas a net force ($F_{net}$) is the vector sum of all forces acting on an object, which produces a change in its state of motion.",
+        "Defining Acceleration Beyond \"Speeding Up\": In physics, acceleration is not just speeding up. It is any rate of change of velocity. Because velocity is a vector quantity (magnitude + direction), acceleration occurs if:",
+        "An object speeds up (magnitude increases).",
+        "An object slows down (magnitude decreases, often called deceleration).",
+        "An object changes its direction of motion while maintaining constant speed (e.g., a car turning a corner at a steady 40 km/h).",
+        "Practical Real-World Scenarios",
+        "Scenario A (Changing Speed): A cyclist pedaling harder experiences a forward net force, causing them to speed up. When applying brakes, a backward net force causes them to slow down.",
+        "Scenario B (Changing Direction): A ball on a string whirled in a circle experiences a constant inward net force (tension), changing its direction continuously even if its speed remains constant.",
+        "LECTURES IN 3ST SESSION"
+      ],
+      "lecture_tl": [
+        "Core Concepts: What is a Net Force and Acceleration?",
+        "Unbalanced vs. Balanced Forces: Remind students that balanced forces result in constant velocity (or rest), whereas a net force ($F_{net}$) is the vector sum of all forces acting on an object, which produces a change in its state of motion.",
+        "Defining Acceleration Beyond \"Speeding Up\": In physics, acceleration is not just speeding up. It is any rate of change of velocity. Because velocity is a vector quantity (magnitude + direction), acceleration occurs if:",
+        "An object speeds up (magnitude increases).",
+        "An object slows down (magnitude decreases, often called deceleration).",
+        "An object changes its direction of motion while maintaining constant speed (e.g., a car turning a corner at a steady 40 km/h).",
+        "Practical Real-World Scenarios",
+        "Scenario A (Changing Speed): A cyclist pedaling harder experiences a forward net force, causing them to speed up. When applying brakes, a backward net force causes them to slow down.",
+        "Scenario B (Changing Direction): A ball on a string whirled in a circle experiences a constant inward net force (tension), changing its direction continuously even if its speed remains constant.",
+        "LECTURES IN 3ST SESSION"
+      ],
+      "simulation_en": [
+        "Students select a scenario, apply or change the net force, and observe the object speed up, slow down, or change direction. The interface shows the velocity arrows before and after the force and asks students to identify what changed."
+      ],
+      "simulation_tl": [
+        "Students select a scenario, apply or change the net force, and observe the object speed up, slow down, or change direction. The interface shows the velocity arrows before and after the force and asks students to identify what changed."
+      ],
+      "key_points_en": [
+        "The rate at which an object's speed or direction of motion changes.",
+        "The total force acting on an object after all the forces are combined.",
+        "A force that causes an object's motion to change, resulting in acceleration.",
+        "How fast an object moves from one place to another."
+      ],
+      "key_points_tl": [
+        "The rate at which an object's speed or direction of motion changes.",
+        "The total force acting on an object after all the forces are combined.",
+        "A force that causes an object's motion to change, resulting in acceleration.",
+        "How fast an object moves from one place to another."
+      ],
+      "formula_en": [
+        "a = F_net / m",
+        "Acceleration changes speed and/or direction"
+      ],
+      "formula_tl": [
+        "a = F_net / m",
+        "Acceleration changes speed and/or direction"
+      ],
+      "summary_en": "",
+      "summary_tl": "",
+      "pair_en": [],
+      "pair_tl": [],
+      "principle_en": [],
+      "principle_tl": [],
+      "translation_note": "Tagalog translation not provided in the source document; English source text is shown.",
+      "source_images": [
+        {
+          "file": "res://assets/official/source_images/image2.jpg",
+          "source_image": "image2.jpg",
+          "index": 1,
+          "total": 7,
+          "kind": "worked_example",
+          "igeer_illustration": "image2.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "push 50 N Mass (m) = 20 kg Fret = Foush — Fo = 50. 10= Final Answer: The cart Ce > Push force = 50 N Enene la 2 m/s?. a ,— [1 Friction force = a = Fnet/m a = 40/20 The forces are unbalanced,",
+          "igeer_equation": "a ,— [1 Friction force = a = Fnet/m a = 40/20 The forces are unbalanced, — | a = 2 m/s? the direction of the",
+          "igeer_execution": "push 50 N Mass (m) = 20 kg Fret = Foush — Fo = 50. 10= Final Answer: The cart aver AON accelerates forward at Ce > Push force = 50 N Enene la 2 m/s?. =a i ml | ioN (Newton's Second taw) so the cart speeds up in — | a = 2 m/s? the direction of the",
+          "igeer_reflection": "Action: Push of 50 N forward. , Opposing: friction of 10 N :",
+          "igeer_source": {
+            "file": "image2.jpg",
+            "kind": "worked_example",
+            "index": 1,
+            "total": 7
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image1.jpg",
+          "source_image": "image1.jpg",
+          "index": 2,
+          "total": 7,
+          "kind": "worked_example",
+          "igeer_illustration": "image1.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Mass (m) = = = Net force = =F",
+          "igeer_equation": "1 ae ) a=F_net/m a = 4,000 N/ 1,000 decelerates at 4 m/s2 (—4 T= a = 4 m/s? net force points opposite to",
+          "igeer_execution": "Final Answer: The car 1 ae ) a=F_net/m a = 4,000 N/ 1,000 decelerates at 4 m/s2 (—4 g (Newton's Second Law) kg m/s?). T= a = 4 m/s? net force points opposite to",
+          "igeer_reflection": "{ Motion } 4,000 N 25 Reflection: Acceleration also",
+          "igeer_source": {
+            "file": "image1.jpg",
+            "kind": "worked_example",
+            "index": 2,
+            "total": 7
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image9.jpg",
+          "source_image": "image9.jpg",
+          "index": 3,
+          "total": 7,
+          "kind": "worked_example",
+          "igeer_illustration": "image9.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Mass (m) = 0.4 = =",
+          "igeer_equation": "(Newton's Second Law) a = 50 the direction of the kick.",
+          "igeer_execution": "Final Answer: The ball kg im) 3 F/m a= 20N/0.4kg accelerates at 50 m/s? in",
+          "igeer_reflection": "rr a rw Reflection: A small mass",
+          "igeer_source": {
+            "file": "image9.jpg",
+            "kind": "worked_example",
+            "index": 3,
+            "total": 7
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image7.jpg",
+          "source_image": "image7.jpg",
+          "index": 4,
+          "total": 7,
+          "kind": "worked_example",
+          "igeer_illustration": "image7.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Mass (m) = 50 = = = = kg Cas) F_net = Fi — Fa F_net = 200 — 120 accelerates to the right",
+          "igeer_equation": "SS —— (right) Newton's: Sasene Caw) a = 80/50 Reflection: Forces in NA F2 = 120 N (left) a = 1.6 m/s? right The crate accelerates in the",
+          "igeer_execution": "Final Answer: The crate kg Cas) F_net = Fi — Fa F_net = 200 — 120 accelerates to the right : SON a= F net / m = 80N at 1.6 m/s?. NA F2 = 120 N (left) a = 1.6 m/s? right The crate accelerates in the",
+          "igeer_reflection": "SS —— (right) Newton's: Sasene Caw) a = 80/50 Reflection: Forces in",
+          "igeer_source": {
+            "file": "image7.jpg",
+            "kind": "worked_example",
+            "index": 4,
+            "total": 7
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image13.jpg",
+          "source_image": "image13.jpg",
+          "index": 5,
+          "total": 7,
+          "kind": "worked_example",
+          "igeer_illustration": "image13.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Problem: An 800 kg car travels around a curve at constant speed. The road exerts a net force of 4,000 N toward the center of the f — Mass (m) = 800 = =: Gar |S Net force = Top view: net force of 4,000 N",
+          "igeer_equation": "Problem: An 800 kg car travels around a curve at constant speed. The road exerts a net force of 4,000 N toward the center of the (@) 4 ('e) k HEA a=F_net/m a = 4,000 N/ 800 kg accelerates at 5 m/s? } center) a = 5 m/s' to the same, yet the car Top view: net force of 4,000 N",
+          "igeer_execution": "Top view Final Answer: The car (@) 4 ('e) k HEA a=F_net/m a = 4,000 N/ 800 kg accelerates at 5 m/s? } center) a = 5 m/s' to the same, yet the car 42D C= center accelerates because its",
+          "igeer_reflection": "| NM 4,000 N (toward Reflection: The speed stays",
+          "igeer_source": {
+            "file": "image13.jpg",
+            "kind": "worked_example",
+            "index": 5,
+            "total": 7
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image39.jpg",
+          "source_image": "image39.jpg",
+          "index": 6,
+          "total": 7,
+          "kind": "worked_example",
+          "igeer_illustration": "image39.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Problem: A 70 kg skydiver falls. Gravity pulls down with 686 N and air resistance pushes up with 200 N. Mass (m) = 70 = = = == ee kg ra F_net = W — F_air F_net = 686 — 200 skydiver accelerates (—irresatnce 000) Weight (W) = =",
+          "igeer_equation": "VK 'Sow | pes (W) (Newton's Second Law) a = 486/70 m/s?. See ance = a = 6.9 m/s? down reduces the net force, so the",
+          "igeer_execution": "Final Answer: The ee kg ra F_net = W — F_air F_net = 686 — 200 skydiver accelerates VK 'Sow | pes (W) (Newton's Second Law) a = 486/70 m/s?. See ance = a = 6.9 m/s? down reduces the net force, so the skydiver accelerates less than free fall (9.8 m/s?). As acceleration decreases.",
+          "igeer_reflection": "| a : Fr i if _ Reflection: Air resistance",
+          "igeer_source": {
+            "file": "image39.jpg",
+            "kind": "worked_example",
+            "index": 6,
+            "total": 7
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image18.jpg",
+          "source_image": "image18.jpg",
+          "index": 7,
+          "total": 7,
+          "kind": "worked_example",
+          "igeer_illustration": "image18.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Mass (m) = 60 E net = E fonvard FE net = 80—80=0 ane Answer: The cyclist",
+          "igeer_equation": "30 N a = 0 m/s is no change in speed or",
+          "igeer_execution": "g — F_backward N m/s2). 30 N a = 0 m/s is no change in speed or",
+          "igeer_reflection": "Pa N ——— a=0/60 Reflection: Balanced forces",
+          "igeer_source": {
+            "file": "image18.jpg",
+            "kind": "worked_example",
+            "index": 7,
+            "total": 7
+          }
+        }
+      ],
+      "lecture_synthesized": false,
+      "summary_source": "none"
+    },
+    "4": {
+      "id": "session_4",
+      "session": 4,
+      "law": "second",
+      "title_en": "Investigating Force and Acceleration",
+      "title_tl": "Investigating Force and Acceleration",
+      "competency_en": "Investigating Force and Acceleration: Investigate the specific relationship between applied force and the resulting acceleration.",
+      "competency_tl": "Investigating Force and Acceleration: Investigate the specific relationship between applied force and the resulting acceleration.",
+      "objectives_en": [
+        "Identify the variables involved when a force is applied to change an object's motion.",
+        "Conduct guided investigations to measure and record how varying the magnitude of a force affects an object's acceleration.",
+        "Exhibit patience, accuracy, and objectivity when collecting and recording empirical data from practical investigations."
+      ],
+      "objectives_tl": [
+        "Identify the variables involved when a force is applied to change an object's motion.",
+        "Conduct guided investigations to measure and record how varying the magnitude of a force affects an object's acceleration.",
+        "Exhibit patience, accuracy, and objectivity when collecting and recording empirical data from practical investigations."
+      ],
+      "concept_terms": [
+        "s4_acceleration",
+        "s4_force",
+        "s4_independent_variable",
+        "s4_dependent_variable",
+        "s4_controlled_variable",
+        "s4_net_force",
+        "s4_direct_proportionality",
+        "s4_data",
+        "s4_measurement",
+        "s4_trial",
+        "s4_variable"
+      ],
+      "lecture_en": [
+        "Core Concepts: The Relationship Between Force and Acceleration.",
+        "Direct Proportionality: When mass is held constant, the acceleration of an object is directly proportional to the net force applied (a ∝ F).",
+        "If you double the pushing force on a cart, its acceleration doubles. If you triple the force, the acceleration triples.",
+        "Experimental Design & Variables:",
+        "Independent Variable: Applied Force (F)",
+        "Dependent Variable: Resulting Acceleration (a)",
+        "Controlled Variables: Mass of the object, surface friction.",
+        "Data Collection and Objectivity (5 Minutes)",
+        "Emphasize the importance of eliminating human error during timing or force measurement. Precision ensures that the linear relationship (a vs F) is clearly reflected in data tables and graphs.",
+        "Sample Problem"
+      ],
+      "lecture_tl": [
+        "Core Concepts: The Relationship Between Force and Acceleration.",
+        "Direct Proportionality: When mass is held constant, the acceleration of an object is directly proportional to the net force applied (a ∝ F).",
+        "If you double the pushing force on a cart, its acceleration doubles. If you triple the force, the acceleration triples.",
+        "Experimental Design & Variables:",
+        "Independent Variable: Applied Force (F)",
+        "Dependent Variable: Resulting Acceleration (a)",
+        "Controlled Variables: Mass of the object, surface friction.",
+        "Data Collection and Objectivity (5 Minutes)",
+        "Emphasize the importance of eliminating human error during timing or force measurement. Precision ensures that the linear relationship (a vs F) is clearly reflected in data tables and graphs.",
+        "Sample Problem"
+      ],
+      "simulation_en": [
+        "Simulation: Investigating Force and Acceleration. Students select a force value, run the cart, observe or record its acceleration, and repeat each force setting three times while mass and surface conditions remain constant. The app displays a data table and a graph of net force versus average acceleration."
+      ],
+      "simulation_tl": [
+        "Simulation: Investigating Force and Acceleration. Students select a force value, run the cart, observe or record its acceleration, and repeat each force setting three times while mass and surface conditions remain constant. The app displays a data table and a graph of net force versus average acceleration."
+      ],
+      "key_points_en": [
+        "At constant mass, acceleration is directly proportional to net force: doubling the force doubles the acceleration.",
+        "In an investigation, the applied force is the independent variable, acceleration is the dependent variable, and mass and surface friction are controlled variables.",
+        "Repeat each trial three times and average the accelerations before plotting net force against average acceleration.",
+        "The slope of the acceleration-versus-net-force graph is 1/mass.",
+        "Force is measured in Newtons (N)."
+      ],
+      "key_points_tl": [
+        "At constant mass, acceleration is directly proportional to net force: doubling the force doubles the acceleration.",
+        "In an investigation, the applied force is the independent variable, acceleration is the dependent variable, and mass and surface friction are controlled variables.",
+        "Repeat each trial three times and average the accelerations before plotting net force against average acceleration.",
+        "The slope of the acceleration-versus-net-force graph is 1/mass.",
+        "Force is measured in Newtons (N)."
+      ],
+      "formula_en": [
+        "a ∝ F  (mass constant)",
+        "Doubling force doubles acceleration"
+      ],
+      "formula_tl": [
+        "a ∝ F  (mass constant)",
+        "Doubling force doubles acceleration"
+      ],
+      "summary_en": "",
+      "summary_tl": "",
+      "pair_en": [],
+      "pair_tl": [],
+      "principle_en": [],
+      "principle_tl": [],
+      "translation_note": "Tagalog translation not provided in the source document; English source text is shown.",
+      "source_images": [
+        {
+          "file": "res://assets/official/source_images/image2.jpg",
+          "source_image": "image2.jpg",
+          "index": 1,
+          "total": 6,
+          "kind": "worked_example",
+          "igeer_illustration": "image2.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "push 50 N Mass (m) = 20 kg Fret = Foush — Fo = 50. 10= Final Answer: The cart Ce > Push force = 50 N Enene la 2 m/s?. a ,— [1 Friction force = a = Fnet/m a = 40/20 The forces are unbalanced,",
+          "igeer_equation": "a ,— [1 Friction force = a = Fnet/m a = 40/20 The forces are unbalanced, — | a = 2 m/s? the direction of the",
+          "igeer_execution": "push 50 N Mass (m) = 20 kg Fret = Foush — Fo = 50. 10= Final Answer: The cart aver AON accelerates forward at Ce > Push force = 50 N Enene la 2 m/s?. =a i ml | ioN (Newton's Second taw) so the cart speeds up in — | a = 2 m/s? the direction of the",
+          "igeer_reflection": "Action: Push of 50 N forward. , Opposing: friction of 10 N :",
+          "igeer_source": {
+            "file": "image2.jpg",
+            "kind": "worked_example",
+            "index": 1,
+            "total": 6
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image35.jpg",
+          "source_image": "image35.jpg",
+          "index": 2,
+          "total": 6,
+          "kind": "worked_example",
+          "igeer_illustration": "image35.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Push 60 N) Mass (m) = 10 kg = ee oe P= sors 40 Final Answer: The cart @ > New push force = 60 N = 50 N Fa) : ——— Friction force = 10 N . a = 50/10 increases, the net force",
+          "igeer_equation": "J ~l a a = Fnet /m When the applied force Fa) : ——— Friction force = 10 N . a = 50/10 increases, the net force",
+          "igeer_execution": "Push 60 N) Mass (m) = 10 kg = ee oe P= sors 40 Final Answer: The cart net push friction accelerates at 5 m/s?. a= 5.m/s )",
+          "igeer_reflection": "Action: A stronger push is Opposing: friction of 10 N",
+          "igeer_source": {
+            "file": "image35.jpg",
+            "kind": "worked_example",
+            "index": 2,
+            "total": 6
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image27.jpg",
+          "source_image": "image27.jpg",
+          "index": 3,
+          "total": 6,
+          "kind": "worked_example",
+          "igeer_illustration": "image27.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Problem: A 20 kg cart has a net force of 40 N. If its mass is increased to 40 kg while the net force stays Mass (m) = 40 kg Step 1: Calculate new | Final Answer: The cart im Ca | CE _ | Previous Mass = 20 kg HMawennececonel Lae a = 1 m/s?, net force stays the same, Action: The same net force is sided and acceleration. (F = ma,",
+          "igeer_equation": "Problem: A 20 kg cart has a net force of 40 N. If its mass is increased to 40 kg while the net force stays Y ~2 | a = Fret /m a= 40N/40 kg When mass increases but im Ca | CE _ | Previous Mass = 20 kg HMawennececonel Lae a = 1 m/s?, net force stays the same, Action: The same net force is sided and acceleration. (F = ma, applied to a much heavier cart. so a = F/m).",
+          "igeer_execution": "Mass (m) = 40 kg Step 1: Calculate new | Final Answer: The cart ; accelerates at 1 m/s. im Ca | CE _ | Previous Mass = 20 kg HMawennececonel Lae a = 1 m/s?, net force stays the same, GF a e [° - aD (for context) eee the acceleration decreases.",
+          "igeer_reflection": "Problem: A 20 kg cart has a net force of 40 N. If its mass is increased to 40 kg while the net force stays im Ca | CE _ | Previous Mass = 20 kg HMawennececonel Lae a = 1 m/s?, net force stays the same, Action: The same net force is sided and acceleration. (F = ma, Opposing: Internal resistance of 6 net force is given). s",
+          "igeer_source": {
+            "file": "image27.jpg",
+            "kind": "worked_example",
+            "index": 3,
+            "total": 6
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image26.jpg",
+          "source_image": "image26.jpg",
+          "index": 4,
+          "total": 6,
+          "kind": "worked_example",
+          "igeer_illustration": "image26.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "e Mass (m) = 15 kg Fe = Face — Feces Step 1: Calculate net Final Answer: The y a To Bis = | © Friction force (Newton's Second Law) hae O08 os i apo Sao at (Friction = 30 N) | aeeieraucl: at a constant speed. This friction force of 30 N backward. —__",
+          "igeer_equation": ", ee is | | = 30N a = Fret /m Fnet = 30N-30N | the forces are balanced, friction force of 30 N backward. —__",
+          "igeer_execution": "e Mass (m) = 15 kg Fe = Face — Feces Step 1: Calculate net Final Answer: The s ===> <i [ sl pueh force (oe neb Srpash oreciction eer acceleration is 0 m/s?.",
+          "igeer_reflection": "Action: A balanced pushing force a=ON/15 kg illustrates the condition of Opposing: An equal but opposite a",
+          "igeer_source": {
+            "file": "image26.jpg",
+            "kind": "worked_example",
+            "index": 4,
+            "total": 6
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image31.jpg",
+          "source_image": "image31.jpg",
+          "index": 5,
+          "total": 6,
+          "kind": "worked_example",
+          "igeer_illustration": "image31.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "| e Mass (m) = 25 kg _ Step 1: Calculate net Final Answer: The box Action: A pulling force of 80 N a= 60N/ 25 kg the stronger force.",
+          "igeer_equation": "D | Fnet = Fforward ~ Fhackward gt | ilisrame fl ae , (Frorward) = 80 N a = Fret /m Fnet = 80 N - 20 N Action: A pulling force of 80 N a= 60N/ 25 kg the stronger force.",
+          "igeer_execution": "| e Mass (m) = 25 kg _ Step 1: Calculate net Final Answer: The box iz i force. accelerates forward at — | ¢ Forward force 2.4 m/s?. = box accelerates toward",
+          "igeer_reflection": "Action: A pulling force of 80 N a= 60N/ 25 kg the stronger force. Opposing: A different force",
+          "igeer_source": {
+            "file": "image31.jpg",
+            "kind": "worked_example",
+            "index": 5,
+            "total": 6
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image34.jpg",
+          "source_image": "image34.jpg",
+          "index": 6,
+          "total": 6,
+          "kind": "worked_example",
+          "igeer_illustration": "image34.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Problem: A 5 kg cart is pushed with a net force of 10 N. If the net force is doubled to to 20 N, what will its new acceleration be? e Mass (m) = Step 1: Divide new | <Final Answer: The new Friction = Negligible (from 2 m/s? to 4 m/s2). As",
+          "igeer_equation": "Problem: A 5 kg cart is pushed with a net force of 10 N. If the net force is doubled to to 20 N, what will its new acceleration be?",
+          "igeer_execution": "Problem: A 5 kg cart is pushed with a net force of 10 N. If the net force is doubled to to 20 N, what will its new acceleration be? e Mass (m) = Step 1: Divide new | <Final Answer: The new 5 kg net force by mass. | acceleration is 4 m/s?. Pr ——= na a= Fret aM a= 4 m/s? acceleration. When the net Friction = Negligible (from 2 m/s? to 4 m/s2). As",
+          "igeer_reflection": "Problem: A 5 kg cart is pushed with a net force of 10 N. If the net force is doubled to to 20 N, what will its new acceleration be? Action: The cart receives a doubled net force, net force increases (for a Opposing: Floor friction is minimal and increases (directly negligible for comparison. proportional).",
+          "igeer_source": {
+            "file": "image34.jpg",
+            "kind": "worked_example",
+            "index": 6,
+            "total": 6
+          }
+        }
+      ],
+      "lecture_synthesized": false,
+      "summary_source": "none"
+    },
+    "5": {
+      "id": "session_5",
+      "session": 5,
+      "law": "second",
+      "title_en": "Relating Force, Mass, and Acceleration",
+      "title_tl": "Relating Force, Mass, and Acceleration",
+      "competency_en": "Relating Force, Mass, and Acceleration: Investigate the comprehensive relationship among force, acceleration, and mass (F=ma).",
+      "competency_tl": "Relating Force, Mass, and Acceleration: Investigate the comprehensive relationship among force, acceleration, and mass (F=ma).",
+      "objectives_en": [
+        "state the mathematical and qualitative relationship among force, mass, and acceleration (F = ma).",
+        "calculate or predict changes in acceleration when mass or force is altered in experimental scenarios.",
+        "cooperate effectively with group members during physical investigations and problem-solving tasks."
+      ],
+      "objectives_tl": [
+        "state the mathematical and qualitative relationship among force, mass, and acceleration (F = ma).",
+        "calculate or predict changes in acceleration when mass or force is altered in experimental scenarios.",
+        "cooperate effectively with group members during physical investigations and problem-solving tasks."
+      ],
+      "concept_terms": [
+        "s5_acceleration",
+        "s5_applied_force",
+        "s5_balanced_forces",
+        "s5_dynamics",
+        "s5_force",
+        "s5_friction",
+        "s5_inertia",
+        "s5_mass",
+        "s5_net_force",
+        "s5_newton",
+        "s5_newton_second_law",
+        "s5_si_units",
+        "s5_unbalanced_forces",
+        "s5_velocity",
+        "s5_weight"
+      ],
+      "lecture_en": [
+        "Core Concepts: The Equation F = ma",
+        "Mathematical Formulation: Newton's Second Law is formally expressed as:",
+        "F_net = m × a",
+        "Alternatively rearranged to find acceleration:",
+        "a = F_net / m",
+        "Qualitative Analysis:",
+        "Force (F): Measured in Newtons (N or kg·m/s²). Direct relationship with acceleration.",
+        "Mass (m): Measured in kilograms (kg). Inverse relationship with acceleration. A heavier object resists changes in motion (inertia) much more than a lighter object when subjected to the same force.",
+        "3. Collaborative Problem Solving (5 Minutes)",
+        "Group work guidelines: Assign roles (calculator, recorder, verifier) to ensure smooth collaboration and peer support during calculations.",
+        "Sample Problem"
+      ],
+      "lecture_tl": [
+        "Core Concepts: The Equation F = ma",
+        "Mathematical Formulation: Newton's Second Law is formally expressed as:",
+        "F_net = m × a",
+        "Alternatively rearranged to find acceleration:",
+        "a = F_net / m",
+        "Qualitative Analysis:",
+        "Force (F): Measured in Newtons (N or kg·m/s²). Direct relationship with acceleration.",
+        "Mass (m): Measured in kilograms (kg). Inverse relationship with acceleration. A heavier object resists changes in motion (inertia) much more than a lighter object when subjected to the same force.",
+        "3. Collaborative Problem Solving (5 Minutes)",
+        "Group work guidelines: Assign roles (calculator, recorder, verifier) to ensure smooth collaboration and peer support during calculations.",
+        "Sample Problem"
+      ],
+      "simulation_en": [
+        "Simulation: Force, Mass, and Acceleration. Students choose a cart mass, apply a net force, and read the acceleration. They compare two runs with the same mass and different forces, then compare two runs with the same force and different masses. The app displays the equation Fnet = ma and gives a brief explanation of each result."
+      ],
+      "simulation_tl": [
+        "Simulation: Force, Mass, and Acceleration. Students choose a cart mass, apply a net force, and read the acceleration. They compare two runs with the same mass and different forces, then compare two runs with the same force and different masses. The app displays the equation Fnet = ma and gives a brief explanation of each result."
+      ],
+      "key_points_en": [
+        "Fnet = m × a, so a = Fnet / m: acceleration increases with net force and decreases with mass.",
+        "Force is measured in Newtons (N), mass in kilograms (kg), and acceleration in m/s².",
+        "1 N = 1 kg·m/s².",
+        "Greater mass means greater inertia, so the same net force produces a smaller acceleration."
+      ],
+      "key_points_tl": [
+        "Fnet = m × a, so a = Fnet / m: acceleration increases with net force and decreases with mass.",
+        "Force is measured in Newtons (N), mass in kilograms (kg), and acceleration in m/s².",
+        "1 N = 1 kg·m/s².",
+        "Greater mass means greater inertia, so the same net force produces a smaller acceleration."
+      ],
+      "formula_en": [
+        "F_net = m × a",
+        "a = F_net / m"
+      ],
+      "formula_tl": [
+        "F_net = m × a",
+        "a = F_net / m"
+      ],
+      "summary_en": "",
+      "summary_tl": "",
+      "pair_en": [],
+      "pair_tl": [],
+      "principle_en": [],
+      "principle_tl": [],
+      "translation_note": "Tagalog translation not provided in the source document; English source text is shown.",
+      "source_images": [
+        {
+          "file": "res://assets/official/source_images/image17.jpg",
+          "source_image": "image17.jpg",
+          "index": 1,
+          "total": 5,
+          "kind": "worked_example",
+          "igeer_illustration": "image17.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "vs — AComprehensive Relationship of Force, Mass, and Acceleration (F = ma): Discussion 1 — i Discussion 1: A 10 kg cart is pushed ¢ Mass (m) = 10 Final Answer: The cart ——— ¢ Mass (m) F,=40N-10N | The net force (30 N) is o . . s Applied Force Fit 5 Fons \" Friction = 30 N unbalanced and acts Friction = 10 N acceleration will also",
+          "igeer_equation": "vs — AComprehensive Relationship of Force, Mass, and Acceleration (F = ma): Discussion 1 — i ea © } ox F ve aah Second Law) a = 3 m/s? increases (or",
+          "igeer_execution": "Discussion 1: A 10 kg cart is pushed ¢ Mass (m) = 10 Final Answer: The cart with 40 N. If the cart speeding up? kg accelerates forward at 3 m/s?. ine » Erigtion £ (Newton's = 3 m/s? to speed up. As force ea © } ox F ve aah Second Law) a = 3 m/s? increases (or",
+          "igeer_reflection": "Action: A pushing force is applied forward. ae q Hite Friction acts in the opposite proportional).",
+          "igeer_source": {
+            "file": "image17.jpg",
+            "kind": "worked_example",
+            "index": 1,
+            "total": 5
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image16.jpg",
+          "source_image": "image16.jpg",
+          "index": 2,
+          "total": 5,
+          "kind": "worked_example",
+          "igeer_illustration": "image16.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "v > A Comprehensive Relationship of Force, Mass, and Acceleration (F = ma): Discussion 2: Increasing the Applied Force S Dy Discussion 2: A 10 kg cart is pushed ¢ Mass (m) = 10 Final Answer: The cart — * Mass (m) F.=60N-10N | [he new net force (50 oO * Applied Force Fit = Fh - Friction = 950 N \") 5 te ee acts",
+          "igeer_equation": "v > A Comprehensive Relationship of Force, Mass, and Acceleration (F = ma): Discussion 2: Increasing the Applied Force S Dy",
+          "igeer_execution": "Discussion 2: A 10 kg cart is pushed ¢ Mass (m) = 10 Final Answer: The cart with 60 N. Is the cart speeding up? kg accelerates forward at 5 m/s?. : ey — ee Eicher (Newton's =9 m/s faster. As applied force a - a ~ & a ote nN Second Law) a= 5 m/s? increases (for a",
+          "igeer_reflection": "Action: A stronger pushing force is applied increases (directly forward. . proportional). Opposing: Friction acts in the opposite",
+          "igeer_source": {
+            "file": "image16.jpg",
+            "kind": "worked_example",
+            "index": 2,
+            "total": 5
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image22.jpg",
+          "source_image": "image22.jpg",
+          "index": 3,
+          "total": 5,
+          "kind": "worked_example",
+          "igeer_illustration": "image22.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "+ = A Comprehensive Relationship of Force, Mass, and Acceleration (F = ma): Discussion 3: Increasing the Mass — J Discussion 3: A 40 kg cart is pushed with | * Mass (m) = 40 Final Answer: The cart",
+          "igeer_equation": "+ = A Comprehensive Relationship of Force, Mass, and Acceleration (F = ma): Discussion 3: Increasing the Mass — J",
+          "igeer_execution": "Discussion 3: A 40 kg cart is pushed with | * Mass (m) = 40 Final Answer: The cart 40 N. What is the cart's acceleration? kg accelerates forward at 1 m/s?. io = = by * (Original Mass (Newton's a= 1 m/s? Because mass increased | ae w ~ text note note a= 1 m/s? acceleration has decreased for context) forward (it is now only 1 m/s? compared to 2 m/s'). As",
+          "igeer_reflection": "Action: The cart has its mass increased to increases (for a poeta Opposing: Friction is negligible (0 N) to Be et umerse y compare mass effect. proportional).",
+          "igeer_source": {
+            "file": "image22.jpg",
+            "kind": "worked_example",
+            "index": 3,
+            "total": 5
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image28.jpg",
+          "source_image": "image28.jpg",
+          "index": 4,
+          "total": 5,
+          "kind": "worked_example",
+          "igeer_illustration": "image28.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "¥ — AComprehensive Relationship of Force, Mass, and Acceleration (F = ma): Discussion 4: Zero Net Force - A Discussion 4: A 15 kg box is pushed with | * Mass (m) = 15 <b>Final Answer: The 30 N forward while a 30 N friction force acts| kg box acceleration is 0 y e Friction Force Second Law) zero. An object with zero Friction = 30 N. confirming that a=0_ Opposing: A matching friction force acts backward. sate oF mo + eect",
+          "igeer_equation": "¥ — AComprehensive Relationship of Force, Mass, and Acceleration (F = ma): Discussion 4: Zero Net Force - A (Newton's a = 0 m/s? means the net force is",
+          "igeer_execution": "Discussion 4: A 15 kg box is pushed with | * Mass (m) = 15 <b>Final Answer: The 30 N forward while a 30 N friction force acts| kg box acceleration is 0 backward. What Is the box's acceleration? Fret = 30 N- SON | m/s2.</p><br> (Newton's a = 0 m/s? means the net force is Sf. E (Friction) = 30 N a= 0 m/s? net force will not accelerate",
+          "igeer_reflection": "(Newton's a = 0 m/s? means the net force is Action: A pushing force is applied forward. tg if er Opposing: A matching friction force acts backward. sate oF mo + eect",
+          "igeer_source": {
+            "file": "image28.jpg",
+            "kind": "worked_example",
+            "index": 4,
+            "total": 5
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image32.jpg",
+          "source_image": "image32.jpg",
+          "index": 5,
+          "total": 5,
+          "kind": "worked_example",
+          "igeer_illustration": "image32.jpg",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "vr. — AComprehensive Relationship of Force, Mass, and Acceleration (F = ma): Discussion 5: Increasing the Mass yi Discussion 5: A 40 kg box is pushed with | * Mass (m) = 40 <b>Final Answer: The Friction = negligible (0 N) only 1 m/s? compared to",
+          "igeer_equation": "vr. — AComprehensive Relationship of Force, Mass, and Acceleration (F = ma): Discussion 5: Increasing the Mass yi",
+          "igeer_execution": "Discussion 5: A 40 kg box is pushed with | * Mass (m) = 40 <b>Final Answer: The 40 N. What is the box's acceleration? kg cart accelerates forward at 1 m/s*.</b><br> 40 kg a (Newton's a= 1 m/s? Because mass increased . . Q—_O— negligible a=1 m/s? constant, the acceleration Friction = negligible (0 N) only 1 m/s? compared to Opposing: Friction is negligible (0 N) to acceleration decreases",
+          "igeer_reflection": "Action: The cart has its mass increased to 40 a S*). AS bee NIE Opposing: Friction is negligible (0 N) to acceleration decreases compare mass effect. (inversely proportional).",
+          "igeer_source": {
+            "file": "image32.jpg",
+            "kind": "worked_example",
+            "index": 5,
+            "total": 5
+          }
+        }
+      ],
+      "lecture_synthesized": false,
+      "summary_source": "none"
+    },
+    "6": {
+      "id": "session_6",
+      "session": 6,
+      "law": "third",
+      "title_en": "Interaction and Opposite Forces",
+      "title_tl": "Interaction and Opposite Forces",
+      "competency_en": "Interaction and Opposite Forces: Explain that when any two objects interact, they exert equal but opposite forces on each other in various practical situations.",
+      "competency_tl": "Interaction and Opposite Forces: Explain that when any two objects interact, they exert equal but opposite forces on each other in various practical situations.",
+      "objectives_en": [
+        "explain that forces always occur in equal and opposite pairs whenever any two objects interact.",
+        "identify interacting objects and describe the direction and relative magnitude of the forces they exert on one another; and",
+        "acknowledge that physical interactions are reciprocal and balanced in nature."
+      ],
+      "objectives_tl": [
+        "explain that forces always occur in equal and opposite pairs whenever any two objects interact.",
+        "identify interacting objects and describe the direction and relative magnitude of the forces they exert on one another; and",
+        "acknowledge that physical interactions are reciprocal and balanced in nature."
+      ],
+      "concept_terms": [
+        "s6_interaction",
+        "s6_magnitude",
+        "s6_reciprocal",
+        "s6_exert",
+        "s6_simultaneous",
+        "s6_friction"
+      ],
+      "lecture_en": [
+        "How Students Learn: Students learn best through active cognitive processing rather than passive absorption. The core process relies on:",
+        "Information Processing: Working memory is limited, so information is best absorbed through \"chunking\" and connected to prior knowledge for long-term storage.",
+        "Active Engagement: Problem-solving, retrieval practice (quizzing), and real-world application build stronger neural pathways than re-reading.",
+        "Social and Metacognitive Support: Collaborative learning provides scaffolding, while metacognition allows students to monitor and adjust their own understanding.",
+        "SESSION 6: Interaction and Opposite Forces",
+        "Detailed Discussion & Instructional Guide",
+        "Newton's Third Law of Motion states that for every action, there is an equal and opposite reaction. In physics, an \"action\" or \"reaction\" is simply a force. Forces never exist in isolation; they always occur in mutual pairs between two interacting objects.",
+        "When Object A exerts a force on Object B (F_A→B), Object B simultaneously exerts a force of equal magnitude but in the opposite direction back on Object A (F_B→A).",
+        "F_A→B = −F_B→A",
+        "Key Concepts to Emphasize:",
+        "Simultaneity: Both forces happen at the exact same instant. There is no \"first\" force and \"second\" force.",
+        "Equal Magnitude, Opposite Direction: The pushing or pulling strength is identical, but their directional vectors point away from each other along the same line of action.",
+        "Different Objects: Because the action and reaction forces act on different objects, they do not cancel each other out (unlike balanced forces acting on a single object).",
+        "Affective Objective: Acknowledging that physical interactions in our daily environment are inherently reciprocal—every time we push or pull something, the environment pushes or pulls us back with equal intensity.",
+        "Localized Sample Problems (Surigao del Sur)"
+      ],
+      "lecture_tl": [
+        "How Students Learn: Students learn best through active cognitive processing rather than passive absorption. The core process relies on:",
+        "Information Processing: Working memory is limited, so information is best absorbed through \"chunking\" and connected to prior knowledge for long-term storage.",
+        "Active Engagement: Problem-solving, retrieval practice (quizzing), and real-world application build stronger neural pathways than re-reading.",
+        "Social and Metacognitive Support: Collaborative learning provides scaffolding, while metacognition allows students to monitor and adjust their own understanding.",
+        "SESSION 6: Interaction and Opposite Forces",
+        "Detailed Discussion & Instructional Guide",
+        "Newton's Third Law of Motion states that for every action, there is an equal and opposite reaction. In physics, an \"action\" or \"reaction\" is simply a force. Forces never exist in isolation; they always occur in mutual pairs between two interacting objects.",
+        "When Object A exerts a force on Object B (F_A→B), Object B simultaneously exerts a force of equal magnitude but in the opposite direction back on Object A (F_B→A).",
+        "F_A→B = −F_B→A",
+        "Key Concepts to Emphasize:",
+        "Simultaneity: Both forces happen at the exact same instant. There is no \"first\" force and \"second\" force.",
+        "Equal Magnitude, Opposite Direction: The pushing or pulling strength is identical, but their directional vectors point away from each other along the same line of action.",
+        "Different Objects: Because the action and reaction forces act on different objects, they do not cancel each other out (unlike balanced forces acting on a single object).",
+        "Affective Objective: Acknowledging that physical interactions in our daily environment are inherently reciprocal—every time we push or pull something, the environment pushes or pulls us back with equal intensity.",
+        "Localized Sample Problems (Surigao del Sur)"
+      ],
+      "simulation_en": "Simulation: three pair-identification activities. Kariton: choose a light or heavy cart and the size of the push, then watch the equal push on the cart and the reaction on the student. Tug-of-War: choose how many students are on each team and how hard each team pulls, and watch the rope move by the combined forces on it. Bangka Push-Off: choose the direction and size of the push and the boat's load, and watch the boat and the student move apart with equal and opposite forces.",
+      "simulation_tl": "Simulation: three pair-identification activities. Kariton: choose a light or heavy cart and the size of the push, then watch the equal push on the cart and the reaction on the student. Tug-of-War: choose how many students are on each team and how hard each team pulls, and watch the rope move by the combined forces on it. Bangka Push-Off: choose the direction and size of the push and the boat's load, and watch the boat and the student move apart with equal and opposite forces.",
+      "key_points_en": [
+        "Simultaneity: Both forces happen at the exact same instant. There is no \"first\" force and \"second\" force.",
+        "Equal Magnitude, Opposite Direction: The pushing or pulling strength is identical, but their directional vectors point away from each other along the same line of action.",
+        "Different Objects: Because the action and reaction forces act on different objects, they do not cancel each other out (unlike balanced forces acting on a single object).",
+        "Affective Objective: Acknowledging that physical interactions in our daily environment are inherently reciprocal—every time we push or pull something, the environment pushes or pulls us back with equal intensity."
+      ],
+      "key_points_tl": [
+        "Simultaneity: Both forces happen at the exact same instant. There is no \"first\" force and \"second\" force.",
+        "Equal Magnitude, Opposite Direction: The pushing or pulling strength is identical, but their directional vectors point away from each other along the same line of action.",
+        "Different Objects: Because the action and reaction forces act on different objects, they do not cancel each other out (unlike balanced forces acting on a single object).",
+        "Affective Objective: Acknowledging that physical interactions in our daily environment are inherently reciprocal—every time we push or pull something, the environment pushes or pulls us back with equal intensity."
+      ],
+      "formula_en": [
+        "F_A→B = −F_B→A",
+        "Equal magnitude, opposite direction, same instant"
+      ],
+      "formula_tl": [
+        "F_A→B = −F_B→A",
+        "Equal magnitude, opposite direction, same instant"
+      ],
+      "summary_en": "Forces never occur in isolation; they are fundamentally reciprocal interactions. Whenever any object in our local environment, whether a market cart in Tandag or a motorboat in Cantilan, exerts a force on another, a simultaneous force of equal magnitude and opposite direction is exerted right back. Recognizing this balance proves that every physical action carries an equal, mirroring response.",
+      "summary_tl": "Forces never occur in isolation; they are fundamentally reciprocal interactions. Whenever any object in our local environment, whether a market cart in Tandag or a motorboat in Cantilan, exerts a force on another, a simultaneous force of equal magnitude and opposite direction is exerted right back. Recognizing this balance proves that every physical action carries an equal, mirroring response.",
+      "pair_en": [
+        "Object A exerts F_A→B on Object B",
+        "Object B exerts F_B→A on Object A"
+      ],
+      "pair_tl": [
+        "Object A exerts F_A→B on Object B",
+        "Object B exerts F_B→A on Object A"
+      ],
+      "principle_en": [
+        "For every action, there is an equal and opposite reaction."
+      ],
+      "principle_tl": [
+        "For every action, there is an equal and opposite reaction."
+      ],
+      "translation_note": "Tagalog translation not provided in the source document; English source text is shown.",
+      "source_images": [
+        {
+          "file": "res://assets/official/source_images/image14.png",
+          "source_image": "image14.png",
+          "index": 1,
+          "total": 17,
+          "kind": "sample_problem",
+          "igeer_illustration": "image14.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "= | upward on copra foals Mi oar 'i N (up). force of 300 N from the sack",
+          "igeer_equation": "= | upward on copra foals Mi oar 'i N (up). force of 300 N from the sack",
+          "igeer_execution": "Force exerted by | Newton's Third Law: | 1. Worker applies force: | Final Answer: The worker",
+          "igeer_reflection": "\\* F_sack on worker= =| Reaction F_s on w= Reflection: Lifting heavy",
+          "igeer_source": {
+            "file": "image14.png",
+            "kind": "sample_problem",
+            "index": 1,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image60.png",
+          "source_image": "image60.png",
+          "index": 2,
+          "total": 17,
+          "kind": "sample_problem",
+          "igeer_illustration": "image60.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "ea BIRUG CTY * i Be | Force of vendor Newton's Third Law: | 1. Vendor pushes cart: | Final Answer: The cart",
+          "igeer_equation": "ea BIRUG CTY * i Be | Force of vendor Newton's Third Law: | 1. Vendor pushes cart: | Final Answer: The cart",
+          "igeer_execution": "ea BIRUG CTY * i Be | Force of vendor Newton's Third Law: | 1. Vendor pushes cart: | Final Answer: The cart _— . ell ea on cart (F_vendor | co: every action. there | Action F_vonc=95N | accelerates forward",
+          "igeer_reflection": "S wesc ——— Action = 95 N F_cart on vendor = Reaction F_conv=95 | Reflection: The forward",
+          "igeer_source": {
+            "file": "image60.png",
+            "kind": "sample_problem",
+            "index": 2,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image61.png",
+          "source_image": "image61.png",
+          "index": 3,
+          "total": 17,
+          "kind": "sample_problem",
+          "igeer_illustration": "image61.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Ts (F_propeller on is an pal and ' w = 250 N (backward). | force of 250 N (assuming",
+          "igeer_equation": "Ts (F_propeller on is an pal and ' w = 250 N (backward). | force of 250 N (assuming",
+          "igeer_execution": "' ek 3 Force exerted by | Newton's Third Law: | 1. Propeller pushes Final Answer: The boat",
+          "igeer_reflection": "a> > F_water on propeller = | Propeller: Reaction F_W | Reflection: Movement in",
+          "igeer_source": {
+            "file": "image61.png",
+            "kind": "sample_problem",
+            "index": 3,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image3.png",
+          "source_image": "s6_image3.png",
+          "index": 4,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image3.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image3.png",
+            "kind": "lecture_figure",
+            "index": 4,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image5.png",
+          "source_image": "s6_image5.png",
+          "index": 5,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image5.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image5.png",
+            "kind": "lecture_figure",
+            "index": 5,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image9.png",
+          "source_image": "s6_image9.png",
+          "index": 6,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image9.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image9.png",
+            "kind": "lecture_figure",
+            "index": 6,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image11.png",
+          "source_image": "s6_image11.png",
+          "index": 7,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image11.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image11.png",
+            "kind": "lecture_figure",
+            "index": 7,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image13.png",
+          "source_image": "s6_image13.png",
+          "index": 8,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image13.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image13.png",
+            "kind": "lecture_figure",
+            "index": 8,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image15.png",
+          "source_image": "s6_image15.png",
+          "index": 9,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image15.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image15.png",
+            "kind": "lecture_figure",
+            "index": 9,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image21.png",
+          "source_image": "s6_image21.png",
+          "index": 10,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image21.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image21.png",
+            "kind": "lecture_figure",
+            "index": 10,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image24.jpeg",
+          "source_image": "s6_image24.jpeg",
+          "index": 11,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image24.jpeg",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image24.jpeg",
+            "kind": "lecture_figure",
+            "index": 11,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image25.png",
+          "source_image": "s6_image25.png",
+          "index": 12,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image25.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image25.png",
+            "kind": "lecture_figure",
+            "index": 12,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image26.png",
+          "source_image": "s6_image26.png",
+          "index": 13,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image26.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image26.png",
+            "kind": "lecture_figure",
+            "index": 13,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image27.png",
+          "source_image": "s6_image27.png",
+          "index": 14,
+          "total": 17,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s6_image27.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s6_image27.png",
+            "kind": "lecture_figure",
+            "index": 14,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image28.png",
+          "source_image": "s6_image28.png",
+          "index": 15,
+          "total": 17,
+          "kind": "sample_problem",
+          "igeer_illustration": "s6_image28.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "ha, a m= (F_propelleron | jg an salt Sie) w = 250 N (backward). | force of 250 N (assuming",
+          "igeer_equation": "ha, a m= (F_propelleron | jg an salt Sie) w = 250 N (backward). | force of 250 N (assuming",
+          "igeer_execution": "ce he 2 Force exerted by | Newton's Third Law: | 1. Propeller pushes Final Answer: The boat",
+          "igeer_reflection": "— _ SS — F_water on propeller = | propeller: Reaction F_W | Reflection: Movement in",
+          "igeer_source": {
+            "file": "s6_image28.png",
+            "kind": "sample_problem",
+            "index": 15,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image29.png",
+          "source_image": "s6_image29.png",
+          "index": 16,
+          "total": 17,
+          "kind": "sample_problem",
+          "igeer_illustration": "s6_image29.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "eee Bucary \" la PP | Force of vendor Newton's Third Law: | 1. Vendor pushes cart: | Final Answer: The cart",
+          "igeer_equation": "eee Bucary \" la PP | Force of vendor Newton's Third Law: | 1. Vendor pushes cart: | Final Answer: The cart",
+          "igeer_execution": "eee Bucary \" la PP | Force of vendor Newton's Third Law: | 1. Vendor pushes cart: | Final Answer: The cart -_— . a), ame | On cart (F_vendor | co, every action. there | ActionF_vonc=95N | accelerates forward",
+          "igeer_reflection": "ek, Se Action = 95 N F_cartonvendor= —_| Reaction F_conv=95 | Reflection: The forward",
+          "igeer_source": {
+            "file": "s6_image29.png",
+            "kind": "sample_problem",
+            "index": 16,
+            "total": 17
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s6_image30.png",
+          "source_image": "s6_image30.png",
+          "index": 17,
+          "total": 17,
+          "kind": "sample_problem",
+          "igeer_illustration": "s6_image30.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "St mi upward on copra | jc an equal and N (up). force of 300 N from the sack",
+          "igeer_equation": "St mi upward on copra | jc an equal and N (up). force of 300 N from the sack",
+          "igeer_execution": "Force exerted by | Newton's Third Law: | 1. Worker applies force: | Final Answer: The worker",
+          "igeer_reflection": "@\\* <a F_sack on worker = Reaction F_s on w = Reflection: Lifting heavy",
+          "igeer_source": {
+            "file": "s6_image30.png",
+            "kind": "sample_problem",
+            "index": 17,
+            "total": 17
+          }
+        }
+      ],
+      "lecture_synthesized": false,
+      "summary_source": "none",
+      "ppt_slides": [
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_01.png",
+          "index": 1,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_02.png",
+          "index": 2,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_03.png",
+          "index": 3,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_04.png",
+          "index": 4,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_05.png",
+          "index": 5,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_06.png",
+          "index": 6,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_07.png",
+          "index": 7,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_08.png",
+          "index": 8,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_09.png",
+          "index": 9,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_10.png",
+          "index": 10,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s6/slide_11.png",
+          "index": 11,
+          "total": 11,
+          "source": "SESSION6PPT.pptx",
+          "kind": "ppt_slide"
+        }
+      ]
+    },
+    "7": {
+      "id": "session_7",
+      "session": 7,
+      "law": "third",
+      "title_en": "Identifying Action-Reaction Pairs",
+      "title_tl": "Identifying Action-Reaction Pairs",
+      "competency_en": "Identifying Action-Reaction Pairs: Observe and identify real-world action-reaction pairs, such as stepping off a boat or a book resting on a table.",
+      "competency_tl": "Identifying Action-Reaction Pairs: Observe and identify real-world action-reaction pairs, such as stepping off a boat or a book resting on a table.",
+      "objectives_en": [
+        "recognize everyday examples of action-reaction pairs, such as stepping off a boat or a book resting on a table.",
+        "classify observed real-world mechanical events into specific action and reaction force components ;and",
+        "show keen observation skills regarding everyday phenomena, connecting classroom physics concepts to real-world experiences."
+      ],
+      "objectives_tl": [
+        "recognize everyday examples of action-reaction pairs, such as stepping off a boat or a book resting on a table.",
+        "classify observed real-world mechanical events into specific action and reaction force components ;and",
+        "show keen observation skills regarding everyday phenomena, connecting classroom physics concepts to real-world experiences."
+      ],
+      "concept_terms": [
+        "s7_vectors",
+        "s7_free_body_diagram",
+        "s7_misconceptions",
+        "s7_equilibrium",
+        "s7_normal_force",
+        "s7_gravitational_pull"
+      ],
+      "lecture_en": [
+        "How Students Learn: Students learn best through active cognitive processing rather than passive absorption. The core process relies on:",
+        "Information Processing: Working memory is limited, so information is best absorbed through \"chunking\" and connected to prior knowledge for long-term storage.",
+        "Active Engagement: Problem-solving, retrieval practice (quizzing), and real-world application build stronger neural pathways than re-reading.",
+        "Social and Metacognitive Support: Collaborative learning provides scaffolding, while metacognition allows students to monitor and adjust their own understanding.",
+        "SESSION 7: Identifying Action-Reaction Pairs",
+        "Detailed Discussion & Instructional Guide",
+        "Recognizing action-reaction pairs requires looking past common misconceptions. A classic error is confusing Newton's Third Law pairs with balanced forces on a single object (like a book resting on a table, where gravity and the normal force are not a third-law pair because they act on the same object).",
+        "To correctly identify an action-reaction pair, use the \"A on B, B on A\" test:",
+        "If Object A exerts a force on Object B (Action), then the reaction must be Object B exerting a force on Object A.",
+        "They must be the same type of force (e.g., gravitational, frictional, electrical, or contact/normal).",
+        "Key Concepts to Emphasize:",
+        "Classification: Categorizing mechanical events into distinct action and reaction components.",
+        "Real-World Observation: Connecting textbook physics to everyday phenomena observed around Surigao del Sur (e.g., boarding boats, walking on sand, heavy transport).",
+        "Affective Objective: Cultivating keen observational skills and curiosity about how mechanical forces govern everyday provincial life.",
+        "Localized Sample Problems (Surigao del Sur)"
+      ],
+      "lecture_tl": [
+        "How Students Learn: Students learn best through active cognitive processing rather than passive absorption. The core process relies on:",
+        "Information Processing: Working memory is limited, so information is best absorbed through \"chunking\" and connected to prior knowledge for long-term storage.",
+        "Active Engagement: Problem-solving, retrieval practice (quizzing), and real-world application build stronger neural pathways than re-reading.",
+        "Social and Metacognitive Support: Collaborative learning provides scaffolding, while metacognition allows students to monitor and adjust their own understanding.",
+        "SESSION 7: Identifying Action-Reaction Pairs",
+        "Detailed Discussion & Instructional Guide",
+        "Recognizing action-reaction pairs requires looking past common misconceptions. A classic error is confusing Newton's Third Law pairs with balanced forces on a single object (like a book resting on a table, where gravity and the normal force are not a third-law pair because they act on the same object).",
+        "To correctly identify an action-reaction pair, use the \"A on B, B on A\" test:",
+        "If Object A exerts a force on Object B (Action), then the reaction must be Object B exerting a force on Object A.",
+        "They must be the same type of force (e.g., gravitational, frictional, electrical, or contact/normal).",
+        "Key Concepts to Emphasize:",
+        "Classification: Categorizing mechanical events into distinct action and reaction components.",
+        "Real-World Observation: Connecting textbook physics to everyday phenomena observed around Surigao del Sur (e.g., boarding boats, walking on sand, heavy transport).",
+        "Affective Objective: Cultivating keen observational skills and curiosity about how mechanical forces govern everyday provincial life.",
+        "Localized Sample Problems (Surigao del Sur)"
+      ],
+      "simulation_en": "Simulation: choose a scenario (Britania tourist stepping off a boat, a falling coconut frond, a Carrascal mining truck, or walking on sand at General Luna), set the force size, and use the object selector and Interaction Check to identify the action-reaction pair. Observation task: from a safe place, observe an everyday interaction, record the two objects, and draw the force each object exerts on the other on its own object. Do not approach moving vehicles, machinery, or water.",
+      "simulation_tl": "Simulation: choose a scenario (Britania tourist stepping off a boat, a falling coconut frond, a Carrascal mining truck, or walking on sand at General Luna), set the force size, and use the object selector and Interaction Check to identify the action-reaction pair. Observation task: from a safe place, observe an everyday interaction, record the two objects, and draw the force each object exerts on the other on its own object. Do not approach moving vehicles, machinery, or water.",
+      "key_points_en": [
+        "Classification: Categorizing mechanical events into distinct action and reaction components.",
+        "Real-World Observation: Connecting textbook physics to everyday phenomena observed around Surigao del Sur (e.g., boarding boats, walking on sand, heavy transport).",
+        "Affective Objective: Cultivating keen observational skills and curiosity about how mechanical forces govern everyday provincial life."
+      ],
+      "key_points_tl": [
+        "Classification: Categorizing mechanical events into distinct action and reaction components.",
+        "Real-World Observation: Connecting textbook physics to everyday phenomena observed around Surigao del Sur (e.g., boarding boats, walking on sand, heavy transport).",
+        "Affective Objective: Cultivating keen observational skills and curiosity about how mechanical forces govern everyday provincial life."
+      ],
+      "formula_en": [
+        "F_A→B = −F_B→A",
+        "Use the “A on B, B on A” test"
+      ],
+      "formula_tl": [
+        "F_A→B = −F_B→A",
+        "Use the “A on B, B on A” test"
+      ],
+      "summary_en": "Accurately identifying action-reaction pairs requires looking past single-body force balances and applying the \"A on B, B on A\" test. From stepping off a banca in Britania to heavy trucks rolling across Carrascal roads, distinguishing these paired forces helps connect everyday provincial phenomena directly to the fundamental symmetry of physical laws.",
+      "summary_tl": "Accurately identifying action-reaction pairs requires looking past single-body force balances and applying the \"A on B, B on A\" test. From stepping off a banca in Britania to heavy trucks rolling across Carrascal roads, distinguishing these paired forces helps connect everyday provincial phenomena directly to the fundamental symmetry of physical laws.",
+      "pair_en": [
+        "Object A exerts F_A→B on Object B",
+        "Object B exerts F_B→A on Object A"
+      ],
+      "pair_tl": [
+        "Object A exerts F_A→B on Object B",
+        "Object B exerts F_B→A on Object A"
+      ],
+      "principle_en": [
+        "Action and reaction forces act on two different objects."
+      ],
+      "principle_tl": [
+        "Action and reaction forces act on two different objects."
+      ],
+      "translation_note": "Tagalog translation not provided in the source document; English source text is shown.",
+      "source_images": [
+        {
+          "file": "res://assets/official/source_images/image59.png",
+          "source_image": "image59.png",
+          "index": 1,
+          "total": 9,
+          "kind": "sample_problem",
+          "igeer_illustration": "image59.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": ". Force of tire on road | Newton's Third Law: _| Massive mining truck tire Final Answer: The road provides 50,000 N (down) : force (its weight distribution | force of 50,000 N equal to the os : Action =50,000N | PPOSite reaction. —_—_| surface due to gravity. tire.",
+          "igeer_equation": ". Force of tire on road | Newton's Third Law: _| Massive mining truck tire Final Answer: The road provides 50,000 N (down) : force (its weight distribution | force of 50,000 N equal to the",
+          "igeer_execution": ". Force of tire on road | Newton's Third Law: _| Massive mining truck tire Final Answer: The road provides",
+          "igeer_reflection": "i WS | (down on road) | F_tireroad = renting org Reflection: This heavy industrial",
+          "igeer_source": {
+            "file": "image59.png",
+            "kind": "sample_problem",
+            "index": 1,
+            "total": 9
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image51.png",
+          "source_image": "image51.png",
+          "index": 2,
+          "total": 9,
+          "kind": "sample_problem",
+          "igeer_illustration": "image51.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "ie Gs — — Force of Earth's Newton's Third Law: _ | 1- Gravitational Pull (Action) Final Answer: The Earth and Te gravity on fro For every action, there | ~*~ raat | 'ie \"re © | Reaction = 25N Maanitude: 25 N an equal and opposite 25 N universal na ure of gravity.",
+          "igeer_equation": "ie Gs — — Force of Earth's Newton's Third Law: _ | 1- Gravitational Pull (Action) Final Answer: The Earth and",
+          "igeer_execution": "ie Gs — — Force of Earth's Newton's Third Law: _ | 1- Gravitational Pull (Action) Final Answer: The Earth and",
+          "igeer_reflection": "09 (down on frond) | F_tarth—frond = 2. Frond Pull (Reaction): | Reflection: This falling",
+          "igeer_source": {
+            "file": "image51.png",
+            "kind": "sample_problem",
+            "index": 2,
+            "total": 9
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image57.png",
+          "source_image": "image57.png",
+          "index": 3,
+          "total": 9,
+          "kind": "sample_problem",
+          "igeer_illustration": "image57.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Force of tourist's foot} Newton's Third Law: | 1. Tourist's Action: Tourist} Final Answer: The boat drifts pushing backward | For every action, there | pushes backward onthe | backward with a force of",
+          "igeer_equation": "Force of tourist's foot} Newton's Third Law: | 1. Tourist's Action: Tourist} Final Answer: The boat drifts pushing backward | For every action, there | pushes backward onthe | backward with a force of",
+          "igeer_execution": "Force of tourist's foot} Newton's Third Law: | 1. Tourist's Action: Tourist} Final Answer: The boat drifts",
+          "igeer_reflection": "Force of tourist's foot} Newton's Third Law: | 1. Tourist's Action: Tourist} Final Answer: The boat drifts iN 2. Boat's Reaction: Boat o/) (eee, he Action = 150 N F_foot—boat = pushes forward on the Reflection: This interaction",
+          "igeer_source": {
+            "file": "image57.png",
+            "kind": "sample_problem",
+            "index": 3,
+            "total": 9
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s7_image1.png",
+          "source_image": "s7_image1.png",
+          "index": 4,
+          "total": 9,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s7_image1.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "F,: Normal Force Action: Force of Reaction: Force of F,: Force of Graiiity",
+          "igeer_equation": "F,: Normal Force Action: Force of Reaction: Force of F,: Force of Graiiity",
+          "igeer_execution": "",
+          "igeer_reflection": "F,: Normal Force Action: Force of Reaction: Force of Eaten orrebok ACTION: REACTIONS",
+          "igeer_source": {
+            "file": "s7_image1.png",
+            "kind": "lecture_figure",
+            "index": 4,
+            "total": 9
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s7_image2.png",
+          "source_image": "s7_image2.png",
+          "index": 5,
+          "total": 9,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s7_image2.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "| ) Gravity (Action) leg oe |",
+          "igeer_equation": "F_Earth_on_Moon = -F_Moon_on_Earth (same type: gravitational, equal magnitude, opposite direction).",
+          "igeer_execution": "",
+          "igeer_reflection": "| Doeetan cannot pair with __ => Sh 7] Reaction: |",
+          "igeer_source": {
+            "file": "s7_image2.png",
+            "kind": "lecture_figure",
+            "index": 5,
+            "total": 9
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s7_image3.png",
+          "source_image": "s7_image3.png",
+          "index": 6,
+          "total": 9,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s7_image3.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Horse pushes Cart (F_horse_on_cart). Cart experiences net forward force (due to horse pull).",
+          "igeer_equation": "Cart forward net force = F_horse_on_cart (forward).",
+          "igeer_execution": "from the ground is greater than any backward drag on the cart, the SYSTEM ACCELERATES FORWARD.",
+          "igeer_reflection": "' ZONE 1 ACTION: *£ [ KEY CONCEPT: Action and Reaction forces | °",
+          "igeer_source": {
+            "file": "s7_image3.png",
+            "kind": "lecture_figure",
+            "index": 6,
+            "total": 9
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s7_image4.png",
+          "source_image": "s7_image4.png",
+          "index": 7,
+          "total": 9,
+          "kind": "sample_problem",
+          "igeer_illustration": "s7_image4.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Force of tourist's foot} Newton's Third Law: | 1. Tourist's Action: Tourist} Final Answer: The boat drifts pushing backward | For every action, there | pushes backward onthe | backward with a force of",
+          "igeer_equation": "Force of tourist's foot} Newton's Third Law: | 1. Tourist's Action: Tourist} Final Answer: The boat drifts pushing backward | For every action, there | pushes backward onthe | backward with a force of",
+          "igeer_execution": "Force of tourist's foot} Newton's Third Law: | 1. Tourist's Action: Tourist} Final Answer: The boat drifts",
+          "igeer_reflection": "Force of tourist's foot} Newton's Third Law: | 1. Tourist's Action: Tourist} Final Answer: The boat drifts if a, 2. Boat's Reaction: Boat oeegecey AB) SONG | | Action = 150 N F_foot—boat = pushes forward onthe | Reflection: This interaction",
+          "igeer_source": {
+            "file": "s7_image4.png",
+            "kind": "sample_problem",
+            "index": 7,
+            "total": 9
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s7_image5.png",
+          "source_image": "s7_image5.png",
+          "index": 8,
+          "total": 9,
+          "kind": "sample_problem",
+          "igeer_illustration": "s7_image5.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "lis, aS a Force of Earth's Newton's Third Law: _ | 1- Gravitational Pull (Action) Final Answer: The Earth and Ee. li gravity on frond Ponerervactione there Earth exerts 25 N of the falling frond exert a mutual, aa ~ 5 B | reaction = 25 N frond simultaneously exerts universal nature of gravity",
+          "igeer_equation": "lis, aS a Force of Earth's Newton's Third Law: _ | 1- Gravitational Pull (Action) Final Answer: The Earth and",
+          "igeer_execution": "lis, aS a Force of Earth's Newton's Third Law: _ | 1- Gravitational Pull (Action) Final Answer: The Earth and",
+          "igeer_reflection": "A 4 (down on frond) | F_tarth-»trond = By Taqians aieaee | Reflection: This falling",
+          "igeer_source": {
+            "file": "s7_image5.png",
+            "kind": "sample_problem",
+            "index": 8,
+            "total": 9
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s7_image6.png",
+          "source_image": "s7_image6.png",
+          "index": 9,
+          "total": 9,
+          "kind": "sample_problem",
+          "igeer_illustration": "s7_image6.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": ": Force of tire on road | Newton's Third Law: _ | Massive mining truck tire Final Answer: The road provides ie 000 N (down) For every action, there | force (its weight distribution | force of 50,000 N equal to the We RS. ian = opposite reaction. surface due to gravity. tire.",
+          "igeer_equation": ": Force of tire on road | Newton's Third Law: _ | Massive mining truck tire Final Answer: The road provides ie 000 N (down) For every action, there | force (its weight distribution | force of 50,000 N equal to the",
+          "igeer_execution": ": Force of tire on road | Newton's Third Law: _ | Massive mining truck tire Final Answer: The road provides",
+          "igeer_reflection": "Nake = ne | | (down on road) F_tiresroad = By Newton's Third Law. the | Reflection: This heavy industrial",
+          "igeer_source": {
+            "file": "s7_image6.png",
+            "kind": "sample_problem",
+            "index": 9,
+            "total": 9
+          }
+        }
+      ],
+      "lecture_synthesized": false,
+      "summary_source": "none",
+      "ppt_slides": [
+        {
+          "file": "res://assets/official/ppt_slides/s7/slide_01.png",
+          "index": 1,
+          "total": 10,
+          "source": "SESSION7PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s7/slide_02.png",
+          "index": 2,
+          "total": 10,
+          "source": "SESSION7PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s7/slide_03.png",
+          "index": 3,
+          "total": 10,
+          "source": "SESSION7PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s7/slide_04.png",
+          "index": 4,
+          "total": 10,
+          "source": "SESSION7PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s7/slide_05.png",
+          "index": 5,
+          "total": 10,
+          "source": "SESSION7PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s7/slide_06.png",
+          "index": 6,
+          "total": 10,
+          "source": "SESSION7PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s7/slide_07.png",
+          "index": 7,
+          "total": 10,
+          "source": "SESSION7PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s7/slide_08.png",
+          "index": 8,
+          "total": 10,
+          "source": "SESSION7PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s7/slide_09.png",
+          "index": 9,
+          "total": 10,
+          "source": "SESSION7PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s7/slide_10.png",
+          "index": 10,
+          "total": 10,
+          "source": "SESSION7PPT.pptx",
+          "kind": "ppt_slide"
+        }
+      ]
+    },
+    "8": {
+      "id": "session_8",
+      "session": 8,
+      "law": "third",
+      "title_en": "Drawing and Analyzing Force Diagrams",
+      "title_tl": "Drawing and Analyzing Force Diagrams",
+      "competency_en": "Drawing and Analyzing Force Diagrams: Draw force diagrams to explain how these action-reaction pairs affect the motion of objects.",
+      "competency_tl": "Drawing and Analyzing Force Diagrams: Draw force diagrams to explain how these action-reaction pairs affect the motion of objects.",
+      "objectives_en": [
+        "identify the components required to construct a valid force diagram (vectors, labels, direction, and magnitude).",
+        "draw accurate force diagrams (free-body diagrams) to visually explain how action-reaction pairs affect the motion of interacting objects.",
+        "display creativity and precision when constructing visual representations and models of physical interactions."
+      ],
+      "objectives_tl": [
+        "identify the components required to construct a valid force diagram (vectors, labels, direction, and magnitude).",
+        "draw accurate force diagrams (free-body diagrams) to visually explain how action-reaction pairs affect the motion of interacting objects.",
+        "display creativity and precision when constructing visual representations and models of physical interactions."
+      ],
+      "concept_terms": [
+        "s8_force_diagram",
+        "s8_isolate_an_object",
+        "s8_external_forces",
+        "s8_arrow_length",
+        "s8_force_label",
+        "s8_acceleration"
+      ],
+      "lecture_en": [
+        "How Students Learn: Students learn best through active cognitive processing rather than passive absorption. The core process relies on:",
+        "Information Processing: Working memory is limited, so information is best absorbed through \"chunking\" and connected to prior knowledge for long-term storage.",
+        "Active Engagement: Problem-solving, retrieval practice (quizzing), and real-world application build stronger neural pathways than re-reading.",
+        "Social and Metacognitive Support: Collaborative learning provides scaffolding, while metacognition allows students to monitor and adjust their own understanding.",
+        "SESSION 8: Drawing and Analyzing Force Diagrams",
+        "Detailed Discussion & Instructional Guide",
+        "To visually analyze how action-reaction pairs affect motion, physicists use Free-Body Diagrams (FBDs) and vector force diagrams. When drawing force diagrams for interacting objects:",
+        "Isolate each object: Draw separate diagrams for Object A and Object B. Never put the action and reaction forces on the same single FBD if they act on different bodies!",
+        "Represent vectors clearly: Use arrows where length corresponds to relative magnitude and orientation indicates direction.",
+        "Label properly: Use clear subscript notation (e.g., F_1→2 and F_2→1) to trace interaction pairs.",
+        "Key Concepts to Emphasize:",
+        "Vector Precision: Accuracy in drawing arrow lengths and directional angles.",
+        "Impact on Motion: Analyzing why interacting objects accelerate differently depending on their masses (Newton's Second Law combined with the Third Law: a = F/m). A smaller mass experiences a much higher acceleration from the same force pair.",
+        "Affective Objective: Displaying precision, neatness, and creativity when constructing visual diagrams of physical phenomena.",
+        "Localized Sample Problems (Surigao del Sur)"
+      ],
+      "lecture_tl": [
+        "How Students Learn: Students learn best through active cognitive processing rather than passive absorption. The core process relies on:",
+        "Information Processing: Working memory is limited, so information is best absorbed through \"chunking\" and connected to prior knowledge for long-term storage.",
+        "Active Engagement: Problem-solving, retrieval practice (quizzing), and real-world application build stronger neural pathways than re-reading.",
+        "Social and Metacognitive Support: Collaborative learning provides scaffolding, while metacognition allows students to monitor and adjust their own understanding.",
+        "SESSION 8: Drawing and Analyzing Force Diagrams",
+        "Detailed Discussion & Instructional Guide",
+        "To visually analyze how action-reaction pairs affect motion, physicists use Free-Body Diagrams (FBDs) and vector force diagrams. When drawing force diagrams for interacting objects:",
+        "Isolate each object: Draw separate diagrams for Object A and Object B. Never put the action and reaction forces on the same single FBD if they act on different bodies!",
+        "Represent vectors clearly: Use arrows where length corresponds to relative magnitude and orientation indicates direction.",
+        "Label properly: Use clear subscript notation (e.g., F_1→2 and F_2→1) to trace interaction pairs.",
+        "Key Concepts to Emphasize:",
+        "Vector Precision: Accuracy in drawing arrow lengths and directional angles.",
+        "Impact on Motion: Analyzing why interacting objects accelerate differently depending on their masses (Newton's Second Law combined with the Third Law: a = F/m). A smaller mass experiences a much higher acceleration from the same force pair.",
+        "Affective Objective: Displaying precision, neatness, and creativity when constructing visual diagrams of physical phenomena.",
+        "Localized Sample Problems (Surigao del Sur)"
+      ],
+      "simulation_en": "Simulation: draw free-body diagrams for an isolated cart, a book on a desk, and a student stepping off a bangka (separate Student and Boat FBDs, compared side by side), then try the independent FBD challenge. Each diagram shows only the forces acting on the object it isolates.",
+      "simulation_tl": "Simulation: draw free-body diagrams for an isolated cart, a book on a desk, and a student stepping off a bangka (separate Student and Boat FBDs, compared side by side), then try the independent FBD challenge. Each diagram shows only the forces acting on the object it isolates.",
+      "key_points_en": [
+        "Vector Precision: Accuracy in drawing arrow lengths and directional angles.",
+        "Impact on Motion: Analyzing why interacting objects accelerate differently depending on their masses (Newton's Second Law combined with the Third Law: $a = F/m$). A smaller mass experiences a much higher acceleration from the same force pair.",
+        "Affective Objective: Displaying precision, neatness, and creativity when constructing visual diagrams of physical phenomena."
+      ],
+      "key_points_tl": [
+        "Vector Precision: Accuracy in drawing arrow lengths and directional angles.",
+        "Impact on Motion: Analyzing why interacting objects accelerate differently depending on their masses (Newton's Second Law combined with the Third Law: $a = F/m$). A smaller mass experiences a much higher acceleration from the same force pair.",
+        "Affective Objective: Displaying precision, neatness, and creativity when constructing visual diagrams of physical phenomena."
+      ],
+      "formula_en": [
+        "F_net = m × a",
+        "Draw separate FBDs for each object"
+      ],
+      "formula_tl": [
+        "F_net = m × a",
+        "Draw separate FBDs for each object"
+      ],
+      "summary_en": "Free-body and vector diagrams provide the visual precision needed to analyze how action-reaction pairs influence motion. By isolating interacting bodies and mapping out opposing vectors, such as tension in a Tagbina market or acceleration on Barobo trails, we can clearly see how differences in mass dictate the resulting motion of objects in dynamic equilibrium.",
+      "summary_tl": "Free-body and vector diagrams provide the visual precision needed to analyze how action-reaction pairs influence motion. By isolating interacting bodies and mapping out opposing vectors, such as tension in a Tagbina market or acceleration on Barobo trails, we can clearly see how differences in mass dictate the resulting motion of objects in dynamic equilibrium.",
+      "pair_en": [
+        "Object A exerts F_A→B on Object B",
+        "Object B exerts F_B→A on Object A"
+      ],
+      "pair_tl": [
+        "Object A exerts F_A→B on Object B",
+        "Object B exerts F_B→A on Object A"
+      ],
+      "principle_en": [
+        "A force diagram shows only the forces acting on the single object under study."
+      ],
+      "principle_tl": [
+        "A force diagram shows only the forces acting on the single object under study."
+      ],
+      "translation_note": "Tagalog translation not provided in the source document; English source text is shown.",
+      "source_images": [
+        {
+          "file": "res://assets/official/source_images/image73.png",
+          "source_image": "image73.png",
+          "index": 1,
+          "total": 11,
+          "kind": "sample_problem",
+          "igeer_illustration": "image73.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Mass of Passenger (m) = 60 kg (small); Mass of Truck (m) = 6000 kg (massive). Passenger applies F_p = 500 N on Truck (action-reaction pair).",
+          "igeer_equation": "a = F/m; F_passenger_on_truck = F_truck_on_passenger = 500 N (equal and opposite).",
+          "igeer_execution": "—— Step 1: Calculate Final Answer: The passenger — SS _ g Newton Third Lew passenger acceleration: | accelerates backward rapidly O44 mo. PS | (Forces are equal and p=——= = 8,33 | (8.33 m/s*), while the truck's Sy, es aN | Mass of Truck (m,) it P mp, 60kg acceleration is practically zero mw \"Gye Nie 6000 kg (massive) opposite) (rapid acceleration left) | (0.083 m/s2). — > j bs 0.083 m/s? (negligible | reaction), the resulting coil | See be eee =1500)/Nae™ acceleration right) acceleration is inversely",
+          "igeer_reflection": "re Sone ke ee paiee Ponce Newton's Second Law: | step 2: Calculate truck —_| Reflection: This interaction in _ Wes a wh proportional to mass. The",
+          "igeer_source": {
+            "file": "image73.png",
+            "kind": "sample_problem",
+            "index": 1,
+            "total": 11
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image48.png",
+          "source_image": "image48.png",
+          "index": 2,
+          "total": 11,
+          "kind": "sample_problem",
+          "igeer_illustration": "image48.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "RT mn fm | and driver (m) = 250) Fem = —Fm-t Vectors: Gravity (down, | accelerates forward at 2 m/s? 'or ts Pe te Sener el SOON | F = ma 500 N). Reflection: This explains why",
+          "igeer_equation": "'or ts Pe te Sener el SOON | F = ma 500 N). Reflection: This explains why",
+          "igeer_execution": ": =» | Mass of motorcycle | Newton's Third Law: Step 1: FBD of Motorcycle | Final Answer: The motorcycle RT mn fm | and driver (m) = 250) Fem = —Fm-t Vectors: Gravity (down, | accelerates forward at 2 m/s? \"a p VS Mo | 2 m/s? (calculated) (static friction) for the tire to 500 N. a= 350 kg = 2 m/s?. to spin uselessly.",
+          "igeer_reflection": "'or ts Pe te Sener el SOON | F = ma 500 N). Reflection: This explains why",
+          "igeer_source": {
+            "file": "image48.png",
+            "kind": "sample_problem",
+            "index": 2,
+            "total": 11
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/image75.png",
+          "source_image": "image75.png",
+          "index": 3,
+          "total": 11,
+          "kind": "sample_problem",
+          "igeer_illustration": "image75.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "| pees tourist and harness | F,_, = —Fmnr Vectors: Gravity (W=588 N, | a supporting upward tension of | (m) = 60 kg (Action-Reaction) down), Cable Tension 588 N, equal to the downward > ss: PcoeN (T,-up, T,=forward along | suspension force of the tourist | 8 gravity (g)=9.8 m/s? F = ma Step 2: FBD for Cable Reflection: Vector resolution in 'ye bt Weight (W) = 588 N | Force resolution along —_ reactive pressure between | Engineers use this analysis to * the slope pulley and wire. calculate safe tension limits for |",
+          "igeer_equation": "> ss: PcoeN (T,-up, T,=forward along | suspension force of the tourist | 8 gravity (g)=9.8 m/s? F = ma Step 2: FBD for Cable Reflection: Vector resolution in",
+          "igeer_execution": "= Combined mass of | Newton's Third Law: Step 1: FBD for Trolley/Tourist | Final Answer: The cable provides | 8 gravity (g)=9.8 m/s? F = ma Step 2: FBD for Cable Reflection: Vector resolution in",
+          "igeer_reflection": "| 8 gravity (g)=9.8 m/s? F = ma Step 2: FBD for Cable Reflection: Vector resolution in",
+          "igeer_source": {
+            "file": "image75.png",
+            "kind": "sample_problem",
+            "index": 3,
+            "total": 11
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s8_image5.png",
+          "source_image": "s8_image5.png",
+          "index": 4,
+          "total": 11,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s8_image5.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Gravity (a pes $$ SAT I Gravity",
+          "igeer_equation": "Action: F_horse_on_cart. Reaction: F_cart_on_horse = -F_horse_on_cart. F_cart = -F_horse (Equal in Magnitude, Opposite in Direction).",
+          "igeer_execution": "",
+          "igeer_reflection": "Action: Horse pushes Cart a : 5 —— > Reaction: Cart pushes Horse",
+          "igeer_source": {
+            "file": "s8_image5.png",
+            "kind": "lecture_figure",
+            "index": 4,
+            "total": 11
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s8_image6.png",
+          "source_image": "s8_image6.png",
+          "index": 5,
+          "total": 11,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s8_image6.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": ": Gravity Ka aa) — Z BY Gravity",
+          "igeer_equation": "F_ground_on_horse, F_gravity_on_horse (75 N); F_horse_on_cart; F_cart_on_horse.",
+          "igeer_execution": "",
+          "igeer_reflection": "KEY CONCEPT: Separate and Independent system — identify all external forces for each body independently (Horse isolated; Cart isolated).",
+          "igeer_source": {
+            "file": "s8_image6.png",
+            "kind": "lecture_figure",
+            "index": 5,
+            "total": 11
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s8_image7.png",
+          "source_image": "s8_image7.png",
+          "index": 6,
+          "total": 11,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s8_image7.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Gravity : \"| a /— ACT Y ; Gravity",
+          "igeer_equation": "fReaction, 250Ny Pin? (Action, 5c | az A = : Cart pull) ?",
+          "igeer_execution": "PROPORTIONAL VECTOR COMPARISON: 500 N force is visibly twice the length of 250 N. Arrow length ∝ magnitude.",
+          "igeer_reflection": "ADAPTING DIAGRAMS FOR NEWTON'S THIRD LAW LY KEY CONCEPT: Visualizing arrow lengths must be drawn proportionally to the PROPORTIONAL VECTOR COMPARISON:",
+          "igeer_source": {
+            "file": "s8_image7.png",
+            "kind": "lecture_figure",
+            "index": 6,
+            "total": 11
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s8_image8.png",
+          "source_image": "s8_image8.png",
+          "index": 7,
+          "total": 11,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s8_image8.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "; Gravity Sy mee \"4b. : Gravity",
+          "igeer_equation": "Action: F_1_on_2; Reaction: F_2_on_1 = -F_1_on_2 (F_1 and F_2 are on different bodies).",
+          "igeer_execution": "",
+          "igeer_reflection": "The 'cart-h' and 'horse-c' subscripts directly trace the interaction between the two separate diagrams.",
+          "igeer_source": {
+            "file": "s8_image8.png",
+            "kind": "lecture_figure",
+            "index": 7,
+            "total": 11
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s8_image9.png",
+          "source_image": "s8_image9.png",
+          "index": 8,
+          "total": 11,
+          "kind": "lecture_figure",
+          "igeer_illustration": "s8_image9.png",
+          "igeer_status": "NEEDS_EDUC_REVIEW",
+          "igeer_given": "",
+          "igeer_equation": "",
+          "igeer_execution": "",
+          "igeer_reflection": "",
+          "igeer_source": {
+            "file": "s8_image9.png",
+            "kind": "lecture_figure",
+            "index": 8,
+            "total": 11
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s8_image11.png",
+          "source_image": "s8_image11.png",
+          "index": 9,
+          "total": 11,
+          "kind": "sample_problem",
+          "igeer_illustration": "s8_image11.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "Ny. | Pee Om a a =F = 200N _ 9 39 | (8.33 m/s\"), while the truck's",
+          "igeer_equation": "Ny. | Pee Om a a =F = 200N _ 9 39 | (8.33 m/s\"), while the truck's",
+          "igeer_execution": "a a _ _ | Step 1: Calculate Final Answer: The passenger Mo Pee taal al u hind Ea passenger acceleration: | accelerates backward rapidly Ny. | Pee Om a a =F = 200N _ 9 39 | (8.33 m/s\"), while the truck's See al Maecloninicl (Forces are equal and |p m, 60kg | acceleration is practically zero eect iNeem, | MASS of Tuck (M,) = opposite) (rapid acceleration left) | (0.083 m/s2) r , 3 - 0.083 m/s? (negligible _| reaction), the resulting (Bn S=I500\\N =e acceleration right) acceleration is inversely",
+          "igeer_reflection": "ah pit Sai Ii == ay Ingnaen Fete Newton's Second Law: | sty 2: Calculate truck _| Reflection: This interaction in eT a proportional to mass. The",
+          "igeer_source": {
+            "file": "s8_image11.png",
+            "kind": "sample_problem",
+            "index": 9,
+            "total": 11
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s8_image12.png",
+          "source_image": "s8_image12.png",
+          "index": 10,
+          "total": 11,
+          "kind": "sample_problem",
+          "igeer_illustration": "s8_image12.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": ") Ne = Gwe | and driver (m) = 250) From = —Frae Vectors: Gravity (down, | accelerates forward at 2 m/s*",
+          "igeer_equation": "F_tire_on_mud = 500 N; F_mud_on_tire = 500 N. a = F_net/m.",
+          "igeer_execution": "= = | Mass of motorcycle | Newton's Third Law: —_— Step 1: FBD of Motorcycle | Final Answer: The motorcycle ) Ne = Gwe | and driver (m) = 250) From = —Frae Vectors: Gravity (down, | accelerates forward at 2 m/s* a ey eS | 2 m/s? (calculated) og (static friction) for the tire to 500 N. a= —— =2m/s?. to spin uselessly.",
+          "igeer_reflection": "ON Ae Petrie |(Firermud)=S00N |e ma 500 N). Reflection: This explains why",
+          "igeer_source": {
+            "file": "s8_image12.png",
+            "kind": "sample_problem",
+            "index": 10,
+            "total": 11
+          }
+        },
+        {
+          "file": "res://assets/official/source_images/s8_image13.png",
+          "source_image": "s8_image13.png",
+          "index": 11,
+          "total": 11,
+          "kind": "sample_problem",
+          "igeer_illustration": "s8_image13.png",
+          "igeer_status": "SOURCE_TEXT_RECOVERED",
+          "igeer_given": "er. Py © | tourist and harness | F,, = —Finor Vectors: Gravity (W=588 N, | a supporting upward tension of | ~ apices eae (m) = 60 kg (Action-Reaction) down), Cable Tension 588 N, equal to the downward | OF = 588 N ; (Ty=up, T,=forward along | suspension force of the tourist | mn gravity (g)=9.8 m/s? F = ma Step 2: FBD for Cable Reflection: Vector resolution in a) papas Weight (W) = 588 N | Force resolution along _ reactive pressure between | Engineers use this analysis to Ra | the slope pulley and wire. calculate safe tension limits for gravity (T,) causes Bislig Eco-Park. |",
+          "igeer_equation": "OF = 588 N ; (Ty=up, T,=forward along | suspension force of the tourist | mn gravity (g)=9.8 m/s? F = ma Step 2: FBD for Cable Reflection: Vector resolution in",
+          "igeer_execution": "- es, |COMbIned mass Of | Newton's Third Law: | Step 1: FBD for Trolley/Tourist) Final Answer: The cable provides | mn gravity (g)=9.8 m/s? F = ma Step 2: FBD for Cable Reflection: Vector resolution in",
+          "igeer_reflection": "mn gravity (g)=9.8 m/s? F = ma Step 2: FBD for Cable Reflection: Vector resolution in",
+          "igeer_source": {
+            "file": "s8_image13.png",
+            "kind": "sample_problem",
+            "index": 11,
+            "total": 11
+          }
+        }
+      ],
+      "lecture_synthesized": false,
+      "summary_source": "none",
+      "ppt_slides": [
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_01.png",
+          "index": 1,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_02.png",
+          "index": 2,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_03.png",
+          "index": 3,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_04.png",
+          "index": 4,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_05.png",
+          "index": 5,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_06.png",
+          "index": 6,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_07.png",
+          "index": 7,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_08.png",
+          "index": 8,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_09.png",
+          "index": 9,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_10.png",
+          "index": 10,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        },
+        {
+          "file": "res://assets/official/ppt_slides/s8/slide_11.png",
+          "index": 11,
+          "total": 11,
+          "source": "SESSION8PPT.pptx",
+          "kind": "ppt_slide"
+        }
+      ]
+    }
+  }
+}

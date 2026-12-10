@@ -1,0 +1,20 @@
+{
+  "_note": "SYNTHETIC TEST FIXTURE - NOT ACADEMIC CONTENT. Question ids are prefixed 'tst-' so these rows cannot be mistaken for the approved bank, and no real question text or answer key appears anywhere in this file. Used by the Phase 3A suite to build controlled failure cases.",
+  "version": "tst-fixture",
+  "sessions": [1, 2, 3, 4, 5, 6, 7, 8],
+  "empty_sessions": [5, 8],
+  "_branch": "all_correct",
+  "_purpose": "A clean session-1 run where every answer is correct, so the computed score is 10/10, 100, perfect. Establishes the happy path before the failure cases diverge from it.",
+  "questions": [
+    {"session": 1, "id": "tst_s1q01", "correct": 0, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q02", "correct": 1, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q03", "correct": 2, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q04", "correct": 0, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q05", "correct": 1, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q06", "correct": 0, "a_en": ["alpha", "beta", "gamma", "delta"]},
+    {"session": 1, "id": "tst_s1q07", "correct": 2, "a_en": ["alpha", "beta", "gamma", "delta"]},
+    {"session": 1, "id": "tst_s1q08", "correct": 0, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q09", "correct": 1, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q10", "correct": 0, "a_en": ["alpha", "beta", "gamma"]}
+  ]
+}

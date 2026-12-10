@@ -1,0 +1,17 @@
+{
+  "_note": "SYNTHETIC TEST FIXTURE - NOT ACADEMIC CONTENT. Ids prefixed 'tst-' so they cannot be mistaken for the approved bank.",
+  "_branch": "foreign_question",
+  "_purpose": "Session 1 includes one question that belongs to session 2. The expected test is QUESTION_ID_UNKNOWN: a foreign question must be named and rejected, because accepting it would score a run against an assessment it was not drawn from.",
+  "questions": [
+    {"session": 1, "id": "tst_s1q01", "correct": 0, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q02", "correct": 1, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q03", "correct": 2, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q04", "correct": 0, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q05", "correct": 1, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q06", "correct": 0, "a_en": ["alpha", "beta", "gamma", "delta"]},
+    {"session": 1, "id": "tst_s1q07", "correct": 2, "a_en": ["alpha", "beta", "gamma", "delta"]},
+    {"session": 1, "id": "tst_s1q08", "correct": 0, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q09", "correct": 1, "a_en": ["alpha", "beta"]},
+    {"session": 2, "id": "tst_s2q01", "correct": 0, "a_en": ["alpha", "beta"]}
+  ]
+}

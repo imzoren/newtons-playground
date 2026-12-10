@@ -1,0 +1,19 @@
+{
+  "_note": "MALFORMED SYNTHETIC FIXTURE - deliberately not valid JSON. Ids prefixed 'tst-' so they cannot be mistaken for the approved bank.",
+  "_branch": "wrong_law_mapping",
+  "_purpose": "A session whose law assignment contradicts ContentDB.SESSIONS. Seeded directly into the bank under a version label to prove the API refuses a law/session pairing that the structure does not own, rather than re-keying it silently.",
+  "_submit": {"session": 1, "law_id": "third"},
+  "_expect": "LAW_MISMATCH",
+  "questions": [
+    {"session": 1, "id": "tst_s1q01", "correct": 0, "a_en": ["alpha", "beta"], "_law_id": "third"},
+    {"session": 1, "id": "tst_s1q02", "correct": 1, "a_en": ["alpha", "beta"], "_law_id": "third"},
+    {"session": 1, "id": "tst_s1q03", "correct": 0, "a_en": ["alpha", "beta"], "_law_id": "third"},
+    {"session": 1, "id": "tst_s1q04", "correct": 1, "a_en": ["alpha", "beta"], "_law_id": "third"},
+    {"session": 1, "id": "tst_s1q05", "correct": 0, "a_en": ["alpha", "beta"], "_law_id": "third"},
+    {"session": 1, "id": "tst_s1q06", "correct": 1, "a_en": ["alpha", "beta"], "_law_id": "third"},
+    {"session": 1, "id": "tst_s1q07", "correct": 0, "a_en": ["alpha", "beta"], "_law_id": "third"},
+    {"session": 1, "id": "tst_s1q08", "correct": 1, "a_en": ["alpha", "beta"], "_law_id": "third"},
+    {"session": 1, "id": "tst_s1q09", "correct": 0, "a_en": ["alpha", "beta"], "_law_id": "third"},
+    {"session": 1, "id": "tst_s1q10", "correct": 1, "a_en": ["alpha", "beta"], "_law_id": "third"}
+  ]
+}

@@ -1,0 +1,9 @@
+[gd_resource type="Theme" load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://assets/branding/fonts/Nunito-400.ttf" id="1"]
+[ext_resource type="FontFile" path="res://assets/branding/fonts/Nunito-800.ttf" id="2"]
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 18
+Button/fonts/font = ExtResource("2")

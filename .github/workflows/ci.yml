@@ -1,0 +1,170 @@
+name: gates
+
+# The release gates, run on every push and every pull request.
+#
+# WHAT THIS DOES NOT DO, deliberately: it does not build an APK, it does not
+# sign anything, it does not deploy, and it does not touch the production
+# database. The release is a manual, separately approved action - see
+# `docs/RELEASE_BUILD.md`. What this does is make sure a regression cannot
+# reach that action unnoticed.
+#
+# The Godot job runs on windows-latest, the same platform the project is
+# developed on: the layout and input audits measure real text with the real
+# font, and a different platform's font would report failures that are not
+# defects.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot:
+    name: Godot harnesses
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot 4.7.2 (headless)
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP\godot.zip"
+          Invoke-WebRequest -Uri `
+            "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip" `
+            -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath "$env:RUNNER_TEMP\godot"
+          $exe = Get-ChildItem "$env:RUNNER_TEMP\godot" -Filter "*.exe" | Select-Object -First 1
+          "GODOT=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Import the project
+        shell: pwsh
+        run: |
+          & "$env:GODOT" --headless --path . --import
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Content, flow, localisation and navigation
+        shell: pwsh
+        run: |
+          & "$env:GODOT" --headless --path . --test-flow
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Runtime behaviour, progression and persistence
+        shell: pwsh
+        run: |
+          & "$env:GODOT" --headless --path . --runtime-verify
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: The three physics labs
+        shell: pwsh
+        run: |
+          & "$env:GODOT" --headless --path . --verify-sim
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Layout across the supported screen sizes
+        shell: pwsh
+        run: |
+          & "$env:GODOT" --headless --path . --layout-check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Touch targets and hit-testing
+        shell: pwsh
+        run: |
+          & "$env:GODOT" --headless --path . --input-diag
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  python:
+    name: Python origin, packaging and localisation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: The Python origin
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m backend.tests.run_all 2>&1 | tee origin.log || true
+          python - <<'PY'
+          import re
+          import sys
+
+          out = open("origin.log", encoding="utf-8", errors="replace").read()
+          m = re.search(r"TOTAL: (\d+) passed, (\d+) failed", out)
+          if not m:
+              print("the origin suite did not report a total")
+              sys.exit(1)
+          passed, failed = int(m.group(1)), int(m.group(2))
+          print(f"origin: {passed} passed, {failed} failed")
+          # The origin is green: the five failures it carried for months were
+          # stale assertions about a design that has since changed, and they
+          # were corrected rather than waived. Any failure now is a
+          # regression.
+          sys.exit(0 if failed == 0 else 1)
+          PY
+
+      - name: Packaging rules
+        run: python scripts/pipeline/checks/apk_audit_test.py
+
+      - name: Localisation arity
+        run: python scripts/pipeline/checks/localization_arity_test.py
+
+      - name: Content parity against the source document
+        # The DOCX is the authority. If it is in the checkout, every shipped
+        # question, option, answer letter, explanation, solution, lesson line,
+        # definition and image is compared with it; if it is not, the gate says
+        # so out loud rather than passing quietly. (The preflight's G2 still
+        # holds the approved content's hashes either way.)
+        shell: bash
+        run: |
+          set -o pipefail
+          if ls ./*.docx >/dev/null 2>&1; then
+            python scripts/pipeline/content/content_source_audit.py
+          else
+            echo "::warning::the source DOCX is not in this checkout - the content parity gate did not run"
+          fi
+
+      - name: Content audit tests
+        run: python scripts/pipeline/content/content_source_audit_test.py
+
+  cloudflare:
+    name: Cloudflare Worker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install
+        working-directory: cloudflare
+        run: npm ci --no-audit --no-fund
+
+      - name: The inlined dashboard is in step with its source
+        working-directory: cloudflare
+        run: |
+          npm run build:assets
+          git diff --exit-code -- src/assets.js
+
+      - name: The Worker contract
+        working-directory: cloudflare
+        run: npm test
+
+  release-preflight:
+    name: Release preflight
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: The gates that do not need a keystore
+        # G5 (the release keystore) is the client's, and a CI runner has no
+        # business holding one. Everything else must pass.
+        run: python scripts/pipeline/checks/release_preflight.py --without-keystore

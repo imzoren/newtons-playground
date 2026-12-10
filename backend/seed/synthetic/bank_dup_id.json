@@ -1,0 +1,18 @@
+{
+  "_note": "SYNTHETIC TEST FIXTURE - NOT ACADEMIC CONTENT. Ids prefixed 'tst-' so they cannot be mistaken for the approved bank.",
+  "_branch": "duplicate_question_id",
+  "_purpose": "Session 1 carries the same question id twice. The expected test is that the submission is rejected, because a duplicated id would let one answer inflate or deflate the count.",
+  "questions": [
+    {"session": 1, "id": "tst_s1q01", "correct": 0, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q01", "correct": 0, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q02", "correct": 1, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q03", "correct": 2, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q04", "correct": 0, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q05", "correct": 1, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q06", "correct": 0, "a_en": ["alpha", "beta", "gamma", "delta"]},
+    {"session": 1, "id": "tst_s1q07", "correct": 2, "a_en": ["alpha", "beta", "gamma", "delta"]},
+    {"session": 1, "id": "tst_s1q08", "correct": 0, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q09", "correct": 1, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q10", "correct": 0, "a_en": ["alpha", "beta", "gamma"]}
+  ]
+}

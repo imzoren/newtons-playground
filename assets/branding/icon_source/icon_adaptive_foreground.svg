@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 432" width="432" height="432">
+  <!-- Newton's Playground adaptive foreground (safe-zone centered mark). Original vector source. -->
+  <g transform="translate(216,216)">
+    <!-- orbit -->
+    <path d="M -87 60 A 114 114 0 0 1 110 -30" fill="none" stroke="#2E86E0" stroke-width="16" stroke-linecap="round"/>
+    <path d="M -87 60 A 114 114 0 0 1 110 -30" fill="none" stroke="#63C6E0" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="70" cy="-90" r="12" fill="#4CB8D8"/>
+    <circle cx="66" cy="-94" r="4" fill="#FFFFFF" fill-opacity="0.7"/>
+    <!-- badge -->
+    <circle cx="0" cy="4" r="105" fill="#8CA1B8"/>
+    <circle cx="0" cy="4" r="101" fill="#F7FAFC"/>
+    <!-- gear -->
+    <g fill="#111C31" transform="translate(0,8)">
+      <path d="M0,-83 L9,-83 L14,-66 L31,-61 L43,-73 L55,-61 L50,-44 L66,-39 L66,-21 L50,-16 L55,1 L43,13 L31,1 L14,6 L9,23 L-9,23 L-14,6 L-31,1 L-43,13 L-55,1 L-50,-16 L-66,-21 L-66,-39 L-50,-44 L-55,-61 L-43,-73 L-31,-61 L-14,-66 L-9,-83 Z"/>
+    </g>
+    <circle cx="0" cy="8" r="56" fill="#F7FAFC"/>
+    <!-- geometric N (Newton / knowledge) -->
+    <rect x="-28" y="-24" width="12" height="64" rx="6" fill="#16294A"/>
+    <rect x="16" y="-24" width="12" height="64" rx="6" fill="#16294A"/>
+    <line x1="-18" y1="-18" x2="18" y2="34" stroke="#156BC8" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="0" cy="8" r="5" fill="#63C6E0"/>
+    <!-- apple (gravity) -->
+    <g transform="translate(-38,-72)">
+      <ellipse cx="0" cy="1" rx="10.5" ry="11" fill="#F26D6D"/>
+      <ellipse cx="-2" cy="-3" rx="3" ry="2.5" fill="#FFFFFF" fill-opacity="0.6"/>
+      <line x1="0" y1="-9" x2="3" y2="-15" stroke="#5B3A1E" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="6" cy="-14" rx="4" ry="2.5" fill="#4BB77A"/>
+    </g>
+    <!-- force/motion arrow -->
+    <line x1="2" y1="-118" x2="-26" y2="-90" stroke="#F2A857" stroke-width="7" stroke-linecap="round"/>
+    <polygon points="-26,-90 -14,-94 -22,-104" fill="#F2A857"/>
+  </g>
+</svg>

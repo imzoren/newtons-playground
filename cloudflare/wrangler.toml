@@ -1,0 +1,69 @@
+name = "newtons-playground"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Newton's Playground - Cloudflare Workers + D1 deployment.
+#
+# Free tier only. Every limit below is the Workers free plan's:
+#   100,000 requests/day, 10 ms CPU per invocation, 128 MB memory.
+# Nothing here requires a paid plan, a paid add-on, or a credit card.
+#
+# D1 free: 5 million rows read/day, 100,000 rows written/day, 5 GB storage.
+# The `[[d1_databases]]` binding name MUST be `DB` - it is what src/db.js binds.
+# database_id is filled in by `wrangler d1 create newtons_playground`; see
+# cloudflare/README.md.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "newtons_playground"
+database_id = "35b8adea-741e-4b89-9199-316001e97c02"
+migrations_dir = "migrations"
+
+[vars]
+# The bank revision recorded against every attempt. A new approved content
+# revision gets a new label, so past attempts stay bound to what scored them.
+# Must match the version seeded by `npm run seed`.
+BANK_VERSION = "v1-verified"
+
+# --- SECURITY: EVERY ONE OF THESE IS OFF UNLESS SET TO EXACTLY "1" -------------
+#
+# ALLOW_TEACHER_REGISTRATION
+#   POST /v1/teacher/register mints a teacher account from an unauthenticated
+#   request. On the loopback prototype it was built for that is harmless; on a
+#   public HTTPS endpoint it is disqualifying, because "anyone who can reach the
+#   URL" could create a teacher and then read every class's results. The
+#   permissive behaviour is the opt-in, never the default.
+#
+#   Deliberately NOT a var above: an accidental commit must not open it. Set it
+#   with `wrangler secret put ALLOW_TEACHER_REGISTRATION` if you truly want it,
+#   and remember that a secret whose value is "1" is indistinguishable from a
+#   var whose value is "1".
+#
+# HEALTH_VERBOSE
+#   Adds descriptive keys to GET /v1/healthz. Off by default: that route is
+#   unauthenticated, so its body is public by definition.
+#
+# PBKDF2_ITERATIONS
+#   The local backend uses OWASP's 260,000, which costs 0.2-0.4 s of CPU. The free
+#   Workers plan caps CPU at 10 ms per invocation and a 260,000-iteration
+#   PBKDF2 cannot finish inside that budget, so a login would fail with a
+#   CPU-limit error rather than a wrong password.
+#
+#   The default is therefore lowered, and that is a deliberate, disclosed
+#   weakening rather than a silent one. Two things keep it honest: the iteration
+#   count lives INSIDE each stored hash, so raising it later is a config change
+#   and not a migration; and the four routes that hash an unverified secret are
+#   rate limited per caller, which is what bounds guessing at the weak cost.
+#
+#   On a paid plan, raise this to 600000 and every existing row keeps verifying
+#   with the count it was written with. Nothing else has to change.
+PBKDF2_ITERATIONS = "10000"
+
+[observability]
+enabled = true
+
+# D1 is configured for local development through `wrangler d1 migrations apply
+# newtons_playground --local`, which writes to .wrangler/state rather than to a
+# remote database. `npm test` runs the suite against that local D1 via
+# `wrangler dev`, so the whole test path never touches the deployed database.

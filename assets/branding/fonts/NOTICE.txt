@@ -1,0 +1,33 @@
+Fonts shipped in Newton's Playground
+===================================
+
+UI face
+-------
+Nunito (variable design, static instances) weights 400 / 600 / 700 / 800 / 900,
+Google Fonts, SIL Open Font License 1.1.
+
+  Nunito-400.ttf, Nunito-600.ttf, Nunito-700.ttf, Nunito-800.ttf, Nunito-900.ttf
+
+Greek / math fallback (GreekSymbols.ttf)
+----------------------------------------
+A subset of **Noto Sans**, Copyright 2022 The Noto Project Authors, used under
+the SIL Open Font License, Version 1.1.
+
+  GreekSymbols.ttf
+
+Nunito is Latin-only (230 glyphs) and has no Greek capitals or subscript
+digits. The ambient Splash formulas draw Σ, Δ, Ω, µ, π, λ, θ, ×, ÷, ₁ and ₂,
+and a Greek/math fallback is wired in code (`ThemeFactory.font()`) so those
+render the same on every device and in every export.
+
+This subset carries only eleven codepoints:
+
+  U+0394, U+03A3, U+03A9, U+03B8, U+03BB, U+03BC, U+03C0, U+00D7, U+00F7,
+  U+2081, U+2082
+
+It is a fallback, not a UI font: it is not consulted for any codepoint the
+primary face covers, so the app's typography is Nunito throughout.
+
+Full SIL Open Font License 1.1: see `OFL.txt` in this folder.
+
+  https://scripts.sil.org/OFL

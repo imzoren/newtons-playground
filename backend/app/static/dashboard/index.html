@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="same-origin">
+<meta name="description" content="Newton's Playground teacher dashboard: monitor student performance across every class, grade and section.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Newton's Playground | Teacher Dashboard</title>
+<link rel="stylesheet" href="/static/app.css">
+<!-- The favicon set, in the order a browser should try it.
+     `favicon.svg` is the app icon drawn by the project (Newton's portrait in
+     the cog, the spectacles, the orbital swoosh and the force arrow) with no
+     baked text, so it stays legible at 16 px. The PNG and the ICO are the
+     same artwork for browsers that will not take an SVG icon, and the ICO is
+     the universal fallback. -->
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+</head>
+<body>
+
+<!-- The login view is the only thing rendered before a token exists. -->
+<div id="login-view" class="auth" hidden>
+  <form id="login-form" class="auth__card" autocomplete="on" novalidate>
+    <!-- The current app icon: the same mascot artwork the Android app ships
+         (assets/branding/mascot/icon_main_192.png, the configured launcher
+         and project icon), shown square above the heading. -->
+    <img class="auth__lockup" src="/static/brandmark.png" width="96" height="96"
+         alt="Newton's Playground app icon">
+    <h1 class="auth__title">Teacher Dashboard</h1>
+    <p class="auth__tag">Monitor your students' progress across every class,
+      grade and section.</p>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="username"
+           required spellcheck="false" placeholder="Your school email">
+
+    <label for="password">Password</label>
+    <div class="password-field">
+      <input id="password" name="password" type="password"
+             autocomplete="current-password" required>
+      <button type="button" id="password-toggle" class="password-toggle"
+              aria-label="Show password" title="Show password" aria-pressed="false"
+              aria-controls="password">
+        <span class="password-toggle__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      </button>
+    </div>
+
+    <button type="submit" id="login-button" class="btn">Sign in</button>
+
+    <p id="login-error" class="msg msg--error" role="alert" hidden></p>
+  </form>
+</div>
+
+<!-- The app shell. Everything below this is hidden until authenticated. -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar__brand">
+      <!-- The app icon, as the project's own launcher icon. -->
+      <img class="topbar__logo" src="/static/logo.png" width="38" height="38"
+           alt="Newton's Playground">
+      <span class="topbar__names">
+        <span class="topbar__title">Newton's Playground</span>
+        <span class="topbar__sub">Teacher Dashboard</span>
+      </span>
+    </div>
+    <div class="topbar__right">
+      <span id="who" class="topbar__who"></span>
+      <button id="logout" class="btn btn--ghost btn--icon" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" x2="9" y1="12" y2="12"/>
+        </svg>
+        <span>Sign out</span>
+      </button>
+      <!-- The mobile navigation control. On a phone the four sections live
+           in a panel rather than in a row that cannot fit. -->
+      <button id="nav-toggle" class="nav-toggle" type="button"
+              aria-expanded="false" aria-controls="primary-nav"
+              aria-label="Open the navigation menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="6" y2="6"/>
+          <line x1="4" x2="20" y1="12" y2="12"/>
+          <line x1="4" x2="20" y1="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- The four sections. The buttons are built by app.js, which owns the one
+       set of icons in the dashboard; the shell is here so the layout does not
+       depend on the script having run. -->
+  <nav class="nav" id="primary-nav" aria-label="Sections">
+    <div class="nav__items"></div>
+    <!-- On a phone the account details and the sign-out live in the menu, so
+         the header itself stays a logo and a title. -->
+    <div class="nav__account">
+      <span id="who-mobile" class="nav__who"></span>
+      <button id="logout-mobile" class="btn btn--quiet btn--icon" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" x2="9" y1="12" y2="12"/>
+        </svg>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- Rendered by app.js. Loading / empty / error states are injected per view. -->
+    <section id="view" class="view"></section>
+  </main>
+</div>
+
+<noscript>
+  <p class="msg msg--error">This dashboard needs JavaScript to talk to the
+  server securely. It has no server-side rendering for teacher data, so no
+  statistics can be shown without it.</p>
+</noscript>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>

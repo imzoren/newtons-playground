@@ -1,0 +1,1726 @@
+{
+  "_note": "Per-item provenance for the 430 assessment explanations, copied from audit_reports/EDUC_EXPLANATION_VALIDATION_ALL.csv. official = source text; source_working = source solution text cleaned for readability; app_composed = written by the app; app_corrected = app correction of a source key/text defect. The app renders a visible label for every non-official status.",
+  "status": "AUDIT-DERIVED / PENDING EDUC REVIEW WHERE MARKED",
+  "items": {
+    "s1q1": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q2": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q3": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q4": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q5": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q6": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q7": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q8": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q9": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q10": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q11": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q12": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q13": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q14": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q15": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q16": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q17": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q18": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q19": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s1q20": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s2q1": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q2": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q3": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q4": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q5": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q6": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q7": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q8": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q9": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q10": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q11": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q12": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q13": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q14": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s2q15": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q1": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q2": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q3": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q4": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q5": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q6": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q7": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q8": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q9": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q10": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q11": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q12": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q13": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q14": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q15": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q16": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q17": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q18": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q19": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s3q20": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q1": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q2": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q3": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q4": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q5": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q6": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q7": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q8": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q9": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q10": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q11": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q12": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q13": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q14": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q15": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q16": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q17": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q18": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q19": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s4q20": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s5q1": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q2": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q3": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q4": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q5": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q6": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q7": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q8": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q9": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q10": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q11": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q12": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q13": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q14": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s5q15": {
+      "provenance": "OFFICIAL",
+      "status": "official"
+    },
+    "s6q1": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q2": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q3": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q4": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q5": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q6": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q7": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q8": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q9": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q10": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q11": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q12": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q13": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q14": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q15": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q16": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q17": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q18": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q19": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s6q20": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q1": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q2": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q3": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q4": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q5": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q6": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q7": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q8": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q9": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q10": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q11": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q12": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q13": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q14": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q15": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q16": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q17": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q18": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q19": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s7q20": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q1": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q2": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q3": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q4": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q5": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q6": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q7": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q8": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q9": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q10": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q11": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q12": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q13": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q14": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q15": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q16": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q17": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q18": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q19": {
+      "provenance": "APP-COMPOSED",
+      "status": "app_composed"
+    },
+    "s8q20": {
+      "provenance": "APP-CORRECTION (under review)",
+      "status": "app_corrected"
+    },
+    "c1s1q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s1q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s1q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s1q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s1q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s1q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s1q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s1q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s1q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s1q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s2q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s2q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s2q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s2q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s2q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s2q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s2q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s2q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s2q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s2q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s3q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s3q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s3q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s3q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s3q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s3q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s3q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s3q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s3q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s3q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s4q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s4q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s4q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s4q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s4q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s4q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s4q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s4q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s4q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s4q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s5q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s5q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s5q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s5q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s5q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s5q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s5q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s5q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s5q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s5q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s6q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s6q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s6q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s6q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s6q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s6q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s6q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s6q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s6q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s6q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s7q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s7q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s7q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s7q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s7q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s7q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s7q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s7q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s7q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c1s7q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s1q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s1q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s1q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s1q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s1q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s1q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s1q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s1q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s1q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s1q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s2q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s2q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s2q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s2q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s2q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s2q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s2q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s2q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s2q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s2q10": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c2s3q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s3q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s3q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s3q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s3q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s3q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s3q7": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c2s3q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s3q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s3q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s4q1": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c2s4q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s4q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s4q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s4q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s4q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s4q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s4q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s4q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s4q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s5q1": {
+      "provenance": "APP-CORRECTION (under review)",
+      "status": "app_corrected"
+    },
+    "c2s5q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s5q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s5q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s5q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s5q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s5q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s5q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s5q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s5q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s6q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s6q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s6q3": {
+      "provenance": "APP-CORRECTION (under review)",
+      "status": "app_corrected"
+    },
+    "c2s6q4": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c2s6q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s6q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s6q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s6q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s6q9": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c2s6q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s7q1": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c2s7q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s7q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s7q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s7q5": {
+      "provenance": "APP-CORRECTION (under review)",
+      "status": "app_corrected"
+    },
+    "c2s7q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s7q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s7q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s7q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c2s7q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s1q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s1q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s1q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s1q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s1q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s1q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s1q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s1q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s1q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s1q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s2q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s2q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s2q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s2q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s2q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s2q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s2q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s2q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s2q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s2q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s3q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s3q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s3q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s3q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s3q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s3q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s3q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s3q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s3q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s3q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s4q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s4q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s4q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s4q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s4q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s4q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s4q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s4q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s4q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s4q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s5q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s5q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s5q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s5q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s5q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s5q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s5q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s5q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s5q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s5q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s6q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s6q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s6q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s6q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s6q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s6q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s6q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s6q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s6q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s6q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s7q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s7q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s7q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s7q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s7q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s7q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s7q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s7q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s7q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c3s7q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s1q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s1q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s1q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s1q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s1q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s1q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s1q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s1q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s1q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s1q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s2q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s2q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s2q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s2q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s2q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s2q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s2q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s2q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s2q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s2q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s3q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s3q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s3q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s3q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s3q5": {
+      "provenance": "APP-CORRECTION (text defect)",
+      "status": "app_corrected"
+    },
+    "c4s3q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s3q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s3q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s3q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s3q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s4q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s4q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s4q3": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c4s4q4": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c4s4q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s4q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s4q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s4q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s4q9": {
+      "provenance": "APP-CORRECTION (text defect)",
+      "status": "app_corrected"
+    },
+    "c4s4q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s5q1": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s5q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s5q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s5q4": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c4s5q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s5q6": {
+      "provenance": "APP-CORRECTION (under review)",
+      "status": "app_corrected"
+    },
+    "c4s5q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s5q8": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s5q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s5q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s6q1": {
+      "provenance": "APP-CORRECTION (text defect)",
+      "status": "app_corrected"
+    },
+    "c4s6q2": {
+      "provenance": "APP-CORRECTION (under review)",
+      "status": "app_corrected"
+    },
+    "c4s6q3": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c4s6q4": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c4s6q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s6q6": {
+      "provenance": "APP-CORRECTION (under review)",
+      "status": "app_corrected"
+    },
+    "c4s6q7": {
+      "provenance": "APP-CORRECTION (text defect)",
+      "status": "app_corrected"
+    },
+    "c4s6q8": {
+      "provenance": "APP-CORRECTION (key defect)",
+      "status": "app_corrected"
+    },
+    "c4s6q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s6q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s7q1": {
+      "provenance": "APP-CORRECTION (under review)",
+      "status": "app_corrected"
+    },
+    "c4s7q2": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s7q3": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s7q4": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s7q5": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s7q6": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s7q7": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s7q8": {
+      "provenance": "APP-CORRECTION (text defect)",
+      "status": "app_corrected"
+    },
+    "c4s7q9": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    },
+    "c4s7q10": {
+      "provenance": "SOURCE-SOLUTION-TEXT",
+      "status": "source_working"
+    }
+  }
+}

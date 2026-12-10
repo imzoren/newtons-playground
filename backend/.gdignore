@@ -1,0 +1,2 @@
+# This directory holds development material, not app content.
+# Godot must not import it, so it can never reach a package.

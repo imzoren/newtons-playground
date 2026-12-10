@@ -1,0 +1,121 @@
+Newton's Playground - the voice, and where it came from
+========================================================
+
+THE NARRATION IN THIS APP
+-------------------------
+
+Every word the app speaks was generated ONCE, at build time, by a single
+male teacher voice, and ships inside the package as OGG Vorbis. There is no
+text-to-speech model in the APK, nothing is synthesised at runtime, and
+nothing is sent anywhere: the narration is offline by construction, and it
+is the SAME voice on every phone the app runs on.
+
+
+THE VOICE
+---------
+
+  Name              Kokoro-82M, voice `am_michael`
+  Model             hexgrad/Kokoro-82M, ONNX export by the ONNX community
+                    (onnx-community/Kokoro-82M-v1.0-ONNX)
+  Runtime used      kokoro-onnx (Python), AT BUILD TIME ONLY - the runtime
+                    is never present in the app
+  Licence           Apache License 2.0
+
+  Project           https://github.com/hexgrad/kokoro
+  Model card        https://huggingface.co/hexgrad/Kokoro-82M
+
+  The model card states: "Apache-licensed weights, Kokoro can be deployed
+  anywhere from production environments to personal projects", and that it
+  "was trained exclusively on permissive/non-copyrighted audio data". The
+  Apache-2.0 licence permits commercial use, including commercial
+  educational distribution, and requires the notice above to be reproduced.
+
+  The voice `am_michael` is one of the American English male voices in the
+  model. The model card grades it B for target quality, C+ overall, with
+  "H hours" of training data.
+
+  The licence covers the MODEL and the VOICE. The AUDIO generated from them
+  is a work made from an Apache-2.0 model, and is distributed under the
+  same terms.
+
+
+WHAT IS REQUIRED BY THE LICENCE
+--------------------------------
+
+Apache-2.0 section 4(b) requires that recipients of a Derivative Work are
+given a copy of this Licence, and section 4(d) requires that modified
+files carry prominent notices. Neither the model nor the voice is modified
+here, and this file is the notice.
+
+
+THE PHONEMISER
+---------------
+
+  Name              eSpeak NG, via the `phonemizer` Python package and the
+                    `espeakng-loader` wheel
+  Licence           eSpeak NG is GPL-3.0-or-later for the PROGRAM, and the
+                    voice DATA is separately and permissively licensed for
+                    redistribution.
+
+  IMPORTANT: eSpeak NG is used AT BUILD TIME ONLY, to turn text into
+  phonemes for the synthesis. It is not shipped in the app, it is not
+  linked into the app, and the app contains no part of it. The app ships
+  the resulting AUDIO, not the synthesiser. The voice data is not shipped
+  either.
+
+
+THE VOICES THAT WERE CONSIDERED AND REJECTED
+---------------------------------------------
+
+Piper (MIT, https://github.com/OHF-Voice/piper1-gpl) was evaluated and
+BUILT, with the app's own physics vocabulary, before Kokoro was chosen.
+Two of its male English voices were rejected on licence grounds and one on
+quality grounds:
+
+  en_US-ryan-high        CC BY-NC-SA 4.0   NON-COMMERCIAL - rejected
+  en_US-hfc_male-medium  CC BY-NC-SA 4.0   NON-COMMERCIAL - rejected
+  en_US-joe-medium       CC0               usable, but it reads the same
+                                             sentence at about 7.7 words
+                                             per second - rushed and
+                                             robotic, which is the exact
+                                             complaint the voice upgrade
+                                             was raised to fix. Kokoro's
+                                             `am_michael` reads it at
+                                             about 3.1 words per second.
+
+Kokoro was chosen for the licence AND for the pace.
+
+
+THE AUDIO
+---------
+
+  Format            OGG Vorbis, 22 050 Hz, mono, quality 3 (about 24 kbit/s)
+  Built by          scripts/voice/build_voice_corpus.py
+  Source text       data/voice_corpus.json, exported from the app's own
+                    content by scripts/core/voice_corpus_export.gd
+  Pronunciation     data/voice_pronunciation.json
+
+The pronunciation rules change the SPOKEN text only. The lesson text a
+learner reads on the screen is never altered.
+
+
+WHAT THE APP SHIPS AND WHAT IT DOES NOT
+----------------------------------------
+
+  Ships             the OGG clips, the manifest, the pronunciation rules
+  Does NOT ship     the Kokoro model, the ONNX runtime, eSpeak NG, or any
+                    part of the build script
+
+The app has no neural runtime, no model download, no warm-up and no
+narration latency. It plays a file.
+
+
+REBUILDING THE VOICE
+---------------------
+
+    godot --headless --path . --voice-export
+    python scripts/voice/build_voice_corpus.py --jobs 4 --apply
+
+The first command re-exports the corpus from the app's own content; the
+second re-synthesises it. Both are build-time steps and neither is needed
+to run the app.

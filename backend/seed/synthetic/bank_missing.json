@@ -1,0 +1,16 @@
+{
+  "_note": "SYNTHETIC TEST FIXTURE - NOT ACADEMIC CONTENT. Ids prefixed 'tst-' so they cannot be mistaken for the approved bank.",
+  "_branch": "missing_question",
+  "_purpose": "Session 1 has only nine questions, so a submission matching this bank is incomplete. The expected test is QUESTION_SET_INCOMPLETE: the API must report which question is missing, not silently score a nine-question run.",
+  "questions": [
+    {"session": 1, "id": "tst_s1q01", "correct": 0, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q02", "correct": 1, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q03", "correct": 2, "a_en": ["alpha", "beta", "gamma"]},
+    {"session": 1, "id": "tst_s1q04", "correct": 0, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q05", "correct": 1, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q06", "correct": 0, "a_en": ["alpha", "beta", "gamma", "delta"]},
+    {"session": 1, "id": "tst_s1q07", "correct": 2, "a_en": ["alpha", "beta", "gamma", "delta"]},
+    {"session": 1, "id": "tst_s1q08", "correct": 0, "a_en": ["alpha", "beta"]},
+    {"session": 1, "id": "tst_s1q09", "correct": 1, "a_en": ["alpha", "beta"]}
+  ]
+}

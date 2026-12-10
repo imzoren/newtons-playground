@@ -1,0 +1,3547 @@
+{
+  "_note": "161 questions total (S1=20, S2=20, S3=20, S4=20, S5=21, S6=20, S7=20, S8=20). The 11 items appended after the original 150 (s2q16-s2q20, s5q16-s5q21) are not yet in the staging v2-official-150 bank; adopting 161 on staging awaits EDUC approval.",
+  "questions": [
+    {
+      "id": "s1q1",
+      "session": 1,
+      "correct": 1,
+      "q_en": "Which of the following best defines inertia?",
+      "q_tl": "Which of the following best defines inertia?",
+      "a_en": [
+        "The force that pulls objects toward the center of the Earth.",
+        "The natural tendency of an object to resist any change in its state of rest or uniform motion.",
+        "The speed and direction of a moving object over time.",
+        "A state where all opposing forces acting on an object are completely balanced."
+      ],
+      "a_tl": [
+        "The force that pulls objects toward the center of the Earth.",
+        "The natural tendency of an object to resist any change in its state of rest or uniform motion.",
+        "The speed and direction of a moving object over time.",
+        "A state where all opposing forces acting on an object are completely balanced."
+      ],
+      "correct_note": "The natural tendency of an object to resist any change in its state of rest or uniform motion.",
+      "e_en": "Inertia is the natural tendency of an object to resist any change in its state of rest or uniform motion.",
+      "e_tl": "Inertia is the natural tendency of an object to resist any change in its state of rest or uniform motion."
+    },
+    {
+      "id": "s1q2",
+      "session": 1,
+      "correct": 2,
+      "q_en": "What happens to the inertia of an object if its mass increases?",
+      "q_tl": "What happens to the inertia of an object if its mass increases?",
+      "a_en": [
+        "Its inertia decreases.",
+        "Its inertia remains completely zero.",
+        "Its inertia increases.",
+        "Its inertia fluctuates randomly."
+      ],
+      "a_tl": [
+        "Its inertia decreases.",
+        "Its inertia remains completely zero.",
+        "Its inertia increases.",
+        "Its inertia fluctuates randomly."
+      ],
+      "correct_note": "Its inertia increases.",
+      "e_en": "Mass and inertia are directly proportional; more mass means more inertia.",
+      "e_tl": "Mass and inertia are directly proportional; more mass means more inertia."
+    },
+    {
+      "id": "s1q3",
+      "session": 1,
+      "correct": 1,
+      "q_en": "According to the lesson vocabulary, what is a state in which opposing forces are balanced, resulting in a net force of zero?",
+      "q_tl": "According to the lesson vocabulary, what is a state in which opposing forces are balanced, resulting in a net force of zero?",
+      "a_en": [
+        "Acceleration",
+        "Equilibrium",
+        "Friction",
+        "Displacement"
+      ],
+      "a_tl": [
+        "Acceleration",
+        "Equilibrium",
+        "Friction",
+        "Displacement"
+      ],
+      "correct_note": "Equilibrium",
+      "e_en": "Equilibrium is defined as a state in which opposing forces are balanced, resulting in a net force of zero.",
+      "e_tl": "Equilibrium is defined as a state in which opposing forces are balanced, resulting in a net force of zero."
+    },
+    {
+      "id": "s1q4",
+      "session": 1,
+      "correct": 2,
+      "q_en": "Which Tagalog translation accurately describes \"Inertia\"?",
+      "q_tl": "Which Tagalog translation accurately describes \"Inertia\"?",
+      "a_en": [
+        "Ang estado kung saan ang mga puwersa ay magkakapantay.",
+        "Ang bilis at direksyon ng isang bagay sa paglipas ng panahon.",
+        "Likas na katangian ng katawan na labanan ang pagbabago sa estado ng galaw o tigil.",
+        "Isang balakid o hadlang na nagpapahirap sa pagbabago ng galaw."
+      ],
+      "a_tl": [
+        "Ang estado kung saan ang mga puwersa ay magkakapantay.",
+        "Ang bilis at direksyon ng isang bagay sa paglipas ng panahon.",
+        "Likas na katangian ng katawan na labanan ang pagbabago sa estado ng galaw o tigil.",
+        "Isang balakid o hadlang na nagpapahirap sa pagbabago ng galaw."
+      ],
+      "correct_note": "Likas na katangian ng katawan na labanan ang pagbabago sa estado ng galaw o tigil.",
+      "e_en": "\"Likas na katangian ng katawan na labanan ang pagbabago sa estado ng galaw o tigil\" is the Tagalog definition for inertia.",
+      "e_tl": "\"Likas na katangian ng katawan na labanan ang pagbabago sa estado ng galaw o tigil\" is the Tagalog definition for inertia."
+    },
+    {
+      "id": "s1q5",
+      "session": 1,
+      "correct": 1,
+      "q_en": "What does an object at rest tend to do if no external net force acts upon it?",
+      "q_tl": "What does an object at rest tend to do if no external net force acts upon it?",
+      "a_en": [
+        "Move forward automatically",
+        "Stay at rest",
+        "Accelerate rapidly",
+        "Change direction"
+      ],
+      "a_tl": [
+        "Move forward automatically",
+        "Stay at rest",
+        "Accelerate rapidly",
+        "Change direction"
+      ],
+      "correct_note": "Stay at rest",
+      "e_en": "Objects at rest want to stay at rest unless acted upon by an external net force.",
+      "e_tl": "Objects at rest want to stay at rest unless acted upon by an external net force."
+    },
+    {
+      "id": "s1q6",
+      "session": 1,
+      "correct": 0,
+      "q_en": "Leo kicks a Sepak Takraw ball across the school court. Once the ball is in motion through the air, what keeps it moving before external forces like gravity and air resistance stop it?",
+      "q_tl": "Leo kicks a Sepak Takraw ball across the school court. Once the ball is in motion through the air, what keeps it moving before external forces like gravity and air resistance stop it?",
+      "a_en": [
+        "Its inertia in motion",
+        "The constant pulling force of the wind",
+        "The lack of any mass",
+        "Magnetic attraction"
+      ],
+      "a_tl": [
+        "Its inertia in motion",
+        "The constant pulling force of the wind",
+        "The lack of any mass",
+        "Magnetic attraction"
+      ],
+      "correct_note": "Its inertia in motion",
+      "e_en": "Once moving, an object maintains its speed and direction due to inertia in motion.",
+      "e_tl": "Once moving, an object maintains its speed and direction due to inertia in motion."
+    },
+    {
+      "id": "s1q7",
+      "session": 1,
+      "correct": 1,
+      "q_en": "In the Heavy Book and Paper trick demonstrated in class, a sudden horizontal force is applied only to the paper underneath a heavy book. Why does the heavy book stay mostly at rest while the paper is pulled out?",
+      "q_tl": "In the Heavy Book and Paper trick demonstrated in class, a sudden horizontal force is applied only to the paper underneath a heavy book. Why does the heavy book stay mostly at rest while the paper is pulled out?",
+      "a_en": [
+        "The book has low mass and zero inertia.",
+        "Due to its large mass and high inertia, the book resists rapid changes in its motion.",
+        "Friction completely disappears from the table.",
+        "The paper pushes the book forward with equal force."
+      ],
+      "a_tl": [
+        "The book has low mass and zero inertia.",
+        "Due to its large mass and high inertia, the book resists rapid changes in its motion.",
+        "Friction completely disappears from the table.",
+        "The paper pushes the book forward with equal force."
+      ],
+      "correct_note": "Due to its large mass and high inertia, the book resists rapid changes in its motion.",
+      "e_en": "The heavy book's large mass creates high inertia, causing it to resist the rapid horizontal snap of the paper.",
+      "e_tl": "The heavy book's large mass creates high inertia, causing it to resist the rapid horizontal snap of the paper."
+    },
+    {
+      "id": "s1q8",
+      "session": 1,
+      "correct": 1,
+      "q_en": "A passenger riding in a moving tricycle lurches forward when the driver suddenly applies the brakes. Which physical property explains this reaction?",
+      "q_tl": "A passenger riding in a moving tricycle lurches forward when the driver suddenly applies the brakes. Which physical property explains this reaction?",
+      "a_en": [
+        "Friction",
+        "Inertia",
+        "Momentum",
+        "Gravity"
+      ],
+      "a_tl": [
+        "Friction",
+        "Inertia",
+        "Momentum",
+        "Gravity"
+      ],
+      "correct_note": "Inertia",
+      "e_en": "Inertia causes the passenger's body to continue moving forward when the vehicle brakes suddenly.",
+      "e_tl": "Inertia causes the passenger's body to continue moving forward when the vehicle brakes suddenly."
+    },
+    {
+      "id": "s1q9",
+      "session": 1,
+      "correct": 0,
+      "q_en": "When a bus accelerates suddenly from rest, passengers tend to jerk backward. Why does this happen?",
+      "q_tl": "When a bus accelerates suddenly from rest, passengers tend to jerk backward. Why does this happen?",
+      "a_en": [
+        "Their bodies have inertia and tend to stay at rest while the bus moves forward.",
+        "The seats push them backward intentionally.",
+        "Gravity pulls them toward the back of the bus.",
+        "The air inside the bus pushes them backward."
+      ],
+      "a_tl": [
+        "Their bodies have inertia and tend to stay at rest while the bus moves forward.",
+        "The seats push them backward intentionally.",
+        "Gravity pulls them toward the back of the bus.",
+        "The air inside the bus pushes them backward."
+      ],
+      "correct_note": "Their bodies have inertia and tend to stay at rest while the bus moves forward.",
+      "e_en": "Inertia causes the passenger's body to want to stay at rest when the bus suddenly accelerates forward.",
+      "e_tl": "Inertia causes the passenger's body to want to stay at rest when the bus suddenly accelerates forward."
+    },
+    {
+      "id": "s1q10",
+      "session": 1,
+      "correct": 2,
+      "q_en": "Why do we wear seatbelts when riding in a vehicle?",
+      "q_tl": "Why do we wear seatbelts when riding in a vehicle?",
+      "a_en": [
+        "To make the vehicle run faster.",
+        "To increase the overall mass of the car.",
+        "To provide the necessary external force to stop our bodies safely during sudden stops, preventing dangerous forward movement.",
+        "To eliminate all friction inside the vehicle."
+      ],
+      "a_tl": [
+        "To make the vehicle run faster.",
+        "To increase the overall mass of the car.",
+        "To provide the necessary external force to stop our bodies safely during sudden stops, preventing dangerous forward movement.",
+        "To eliminate all friction inside the vehicle."
+      ],
+      "correct_note": "To provide the necessary external force to stop our bodies safely during sudden stops, preventing dangerous forward movement.",
+      "e_en": "Seatbelts provide the necessary external force to stop the body safely during rapid speed changes.",
+      "e_tl": "Seatbelts provide the necessary external force to stop the body safely during rapid speed changes."
+    },
+    {
+      "id": "s1q11",
+      "session": 1,
+      "correct": 2,
+      "q_en": "During the Coin Drop Challenge, a heavy coin is placed on a cardboard card over a glass. When you flick the cardboard away with a quick horizontal force, what happens to the coin?",
+      "q_tl": "During the Coin Drop Challenge, a heavy coin is placed on a cardboard card over a glass. When you flick the cardboard away with a quick horizontal force, what happens to the coin?",
+      "a_en": [
+        "It flies sideways with the cardboard.",
+        "It orbits around the glass.",
+        "It falls straight down into the glass due to gravity after the card is removed.",
+        "It stays floating in the air."
+      ],
+      "a_tl": [
+        "It flies sideways with the cardboard.",
+        "It orbits around the glass.",
+        "It falls straight down into the glass due to gravity after the card is removed.",
+        "It stays floating in the air."
+      ],
+      "correct_note": "It falls straight down into the glass due to gravity after the card is removed.",
+      "e_en": "Due to its inertia, the heavy coin resists horizontal motion and falls straight down into the glass via gravity once the card is removed.",
+      "e_tl": "Due to its inertia, the heavy coin resists horizontal motion and falls straight down into the glass via gravity once the card is removed."
+    },
+    {
+      "id": "s1q12",
+      "session": 1,
+      "correct": 0,
+      "q_en": "A student is coasting on a bicycle without pedaling. According to the physics concepts learned, why doesn't the bicycle stop immediately?",
+      "q_tl": "A student is coasting on a bicycle without pedaling. According to the physics concepts learned, why doesn't the bicycle stop immediately?",
+      "a_en": [
+        "Because of inertia in motion keeping the bicycle coasting forward.",
+        "Because pedaling creates permanent energy.",
+        "Because the bicycle has zero mass.",
+        "Because gravity pushes the bicycle upward."
+      ],
+      "a_tl": [
+        "Because of inertia in motion keeping the bicycle coasting forward.",
+        "Because pedaling creates permanent energy.",
+        "Because the bicycle has zero mass.",
+        "Because gravity pushes the bicycle upward."
+      ],
+      "correct_note": "Because of inertia in motion keeping the bicycle coasting forward.",
+      "e_en": "Inertia in motion keeps a coasting bicycle moving even after you stop pedaling.",
+      "e_tl": "Inertia in motion keeps a coasting bicycle moving even after you stop pedaling."
+    },
+    {
+      "id": "s1q13",
+      "session": 1,
+      "correct": 1,
+      "q_en": "A student is pushing two different karitons (carts) in the market: Scenario A is an empty kariton, and Scenario B is a heavy kariton loaded with sacks of rice. Which cart has higher inertia and is harder to start and stop?",
+      "q_tl": "A student is pushing two different karitons (carts) in the market: Scenario A is an empty kariton, and Scenario B is a heavy kariton loaded with sacks of rice. Which cart has higher inertia and is harder to start and stop?",
+      "a_en": [
+        "Scenario A (Empty kariton)",
+        "Scenario B (Heavy loaded kariton)",
+        "Both have equal inertia",
+        "Neither has inertia"
+      ],
+      "a_tl": [
+        "Scenario A (Empty kariton)",
+        "Scenario B (Heavy loaded kariton)",
+        "Both have equal inertia",
+        "Neither has inertia"
+      ],
+      "correct_note": "Scenario B (Heavy loaded kariton)",
+      "e_en": "The heavy loaded kariton has greater mass and higher inertia, making it much harder to start and stop.",
+      "e_tl": "The heavy loaded kariton has greater mass and higher inertia, making it much harder to start and stop."
+    },
+    {
+      "id": "s1q14",
+      "session": 1,
+      "correct": 1,
+      "q_en": "A basketball player is sprinting fast across the court and attempts a sudden stop. They slide a short distance before stopping completely. What is the primary role of floor friction in this situation?",
+      "q_tl": "A basketball player is sprinting fast across the court and attempts a sudden stop. They slide a short distance before stopping completely. What is the primary role of floor friction in this situation?",
+      "a_en": [
+        "It helps the player slide infinitely.",
+        "It fights against the player's body inertia to help bring them to a stop.",
+        "It increases the player's mass instantly.",
+        "It causes the player to accelerate faster."
+      ],
+      "a_tl": [
+        "It helps the player slide infinitely.",
+        "It fights against the player's body inertia to help bring them to a stop.",
+        "It increases the player's mass instantly.",
+        "It causes the player to accelerate faster."
+      ],
+      "correct_note": "It fights against the player's body inertia to help bring them to a stop.",
+      "e_en": "Friction provides the opposing force necessary to counteract body inertia and bring a running person to a stop.",
+      "e_tl": "Friction provides the opposing force necessary to counteract body inertia and bring a running person to a stop."
+    },
+    {
+      "id": "s1q15",
+      "session": 1,
+      "correct": 2,
+      "q_en": "In a hypothetical vacuum world with zero friction where a ball is rolled across a surface, what would happen to the ball's velocity?",
+      "q_tl": "In a hypothetical vacuum world with zero friction where a ball is rolled across a surface, what would happen to the ball's velocity?",
+      "a_en": [
+        "It would slow down immediately.",
+        "It would stop within two seconds.",
+        "It would keep rolling forever at a constant velocity.",
+        "It would reverse its direction automatically."
+      ],
+      "a_tl": [
+        "It would slow down immediately.",
+        "It would stop within two seconds.",
+        "It would keep rolling forever at a constant velocity.",
+        "It would reverse its direction automatically."
+      ],
+      "correct_note": "It would keep rolling forever at a constant velocity.",
+      "e_en": "In a zero-friction vacuum, an object in motion stays in motion at constant velocity forever.",
+      "e_tl": "In a zero-friction vacuum, an object in motion stays in motion at constant velocity forever."
+    },
+    {
+      "id": "s1q16",
+      "session": 1,
+      "correct": 0,
+      "q_en": "Which term refers to a hindrance or obstacle that resists motion change?",
+      "q_tl": "Which term refers to a hindrance or obstacle that resists motion change?",
+      "a_en": [
+        "Impediment",
+        "Equilibrium",
+        "Acceleration",
+        "Velocity"
+      ],
+      "a_tl": [
+        "Impediment",
+        "Equilibrium",
+        "Acceleration",
+        "Velocity"
+      ],
+      "correct_note": "Impediment",
+      "e_en": "Impediment is defined as a hindrance or obstacle that resists motion change.",
+      "e_tl": "Impediment is defined as a hindrance or obstacle that resists motion change."
+    },
+    {
+      "id": "s1q17",
+      "session": 1,
+      "correct": 1,
+      "q_en": "What does the term \"Stationary\" mean in the context of physics vocabulary?",
+      "q_tl": "What does the term \"Stationary\" mean in the context of physics vocabulary?",
+      "a_en": [
+        "Constantly changing direction at high speeds",
+        "Not moving; staying in one place",
+        "Traveling in a circular path",
+        "Moving with uniform acceleration"
+      ],
+      "a_tl": [
+        "Constantly changing direction at high speeds",
+        "Not moving; staying in one place",
+        "Traveling in a circular path",
+        "Moving with uniform acceleration"
+      ],
+      "correct_note": "Not moving; staying in one place",
+      "e_en": "Stationary means not moving and staying in one place.",
+      "e_tl": "Stationary means not moving and staying in one place."
+    },
+    {
+      "id": "s1q18",
+      "session": 1,
+      "correct": 1,
+      "q_en": "In the simulation lab, adjusting the surface friction from concrete to slippery ice demonstrates which principle regarding stopping distance?",
+      "q_tl": "In the simulation lab, adjusting the surface friction from concrete to slippery ice demonstrates which principle regarding stopping distance?",
+      "a_en": [
+        "Less friction makes it easier to stop instantly.",
+        "Less friction means less resistance to inertia, resulting in a longer sliding/stopping distance.",
+        "Friction has no effect on moving objects.",
+        "Ice completely removes the mass of an object."
+      ],
+      "a_tl": [
+        "Less friction makes it easier to stop instantly.",
+        "Less friction means less resistance to inertia, resulting in a longer sliding/stopping distance.",
+        "Friction has no effect on moving objects.",
+        "Ice completely removes the mass of an object."
+      ],
+      "correct_note": "Less friction means less resistance to inertia, resulting in a longer sliding/stopping distance.",
+      "e_en": "Lower friction reduces the opposing force against inertia, increasing the distance required to stop.",
+      "e_tl": "Lower friction reduces the opposing force against inertia, increasing the distance required to stop."
+    },
+    {
+      "id": "s1q19",
+      "session": 1,
+      "correct": 1,
+      "q_en": "Which of the following scenarios demonstrates Inertia at Rest?",
+      "q_tl": "Which of the following scenarios demonstrates Inertia at Rest?",
+      "a_en": [
+        "A rolling ball slowing down on grass.",
+        "A sepak takraw ball sitting on the court refusing to move until kicked.",
+        "A bicycle coasting down a hill.",
+        "A runner sliding across a basketball court."
+      ],
+      "a_tl": [
+        "A rolling ball slowing down on grass.",
+        "A sepak takraw ball sitting on the court refusing to move until kicked.",
+        "A bicycle coasting down a hill.",
+        "A runner sliding across a basketball court."
+      ],
+      "correct_note": "A sepak takraw ball sitting on the court refusing to move until kicked.",
+      "e_en": "A ball sitting on the court waiting to be kicked is a classic example of an object at rest demonstrating inertia at rest.",
+      "e_tl": "A ball sitting on the court waiting to be kicked is a classic example of an object at rest demonstrating inertia at rest."
+    },
+    {
+      "id": "s1q20",
+      "session": 1,
+      "correct": 0,
+      "q_en": "Why is a heavy box much harder to push from a stationary position than a light box?",
+      "q_tl": "Why is a heavy box much harder to push from a stationary position than a light box?",
+      "a_en": [
+        "The heavy box has more mass, therefore higher inertia, which strongly resists changes to its state of rest.",
+        "The heavy box lacks gravity.",
+        "The light box has more friction than the heavy box.",
+        "The heavy box creates its own magnetic field."
+      ],
+      "a_tl": [
+        "The heavy box has more mass, therefore higher inertia, which strongly resists changes to its state of rest.",
+        "The heavy box lacks gravity.",
+        "The light box has more friction than the heavy box.",
+        "The heavy box creates its own magnetic field."
+      ],
+      "correct_note": "The heavy box has more mass, therefore higher inertia, which strongly resists changes to its state of rest.",
+      "e_en": "Greater mass equals greater inertia, which translates to stronger resistance against any attempt to change its state of rest.",
+      "e_tl": "Greater mass equals greater inertia, which translates to stronger resistance against any attempt to change its state of rest."
+    },
+    {
+      "id": "s2q1",
+      "session": 2,
+      "correct": 2,
+      "q_en": "What happens to an object when all the opposing forces acting on it are completely balanced?",
+      "q_tl": "What happens to an object when all the opposing forces acting on it are completely balanced?",
+      "a_en": [
+        "It speeds up instantly.",
+        "It changes its direction of motion.",
+        "Its state of motion does not change.",
+        "It immediately comes to a stop."
+      ],
+      "a_tl": [
+        "It speeds up instantly.",
+        "It changes its direction of motion.",
+        "Its state of motion does not change.",
+        "It immediately comes to a stop."
+      ],
+      "correct_note": "Its state of motion does not change.",
+      "e_en": "Balanced forces add to zero net force, so the object keeps whatever velocity it had — at rest or moving uniformly. It does not speed up, slow down or turn.",
+      "e_tl": "Balanced forces add to zero net force, so the object keeps whatever velocity it had — at rest or moving uniformly. It does not speed up, slow down or turn."
+    },
+    {
+      "id": "s2q2",
+      "session": 2,
+      "correct": 1,
+      "q_en": "Which of the following best describes what an unbalanced net force can do to a moving object?",
+      "q_tl": "Which of the following best describes what an unbalanced net force can do to a moving object?",
+      "a_en": [
+        "It can only make it stop moving.",
+        "It can change its speed or its direction.",
+        "It keeps its speed completely constant.",
+        "It eliminates all friction acting on it."
+      ],
+      "a_tl": [
+        "It can only make it stop moving.",
+        "It can change its speed or its direction.",
+        "It keeps its speed completely constant.",
+        "It eliminates all friction acting on it."
+      ],
+      "correct_note": "It can change its speed or its direction.",
+      "e_en": "An unbalanced net force changes velocity: it can speed the object up, slow it down, or bend its path. A force is not needed to keep it moving.",
+      "e_tl": "An unbalanced net force changes velocity: it can speed the object up, slow it down, or bend its path. A force is not needed to keep it moving."
+    },
+    {
+      "id": "s2q3",
+      "session": 2,
+      "correct": 2,
+      "q_en": "A box is pushed to the right with 15 N of force and pulled to the left with 10 N of force. What is the net force?",
+      "q_tl": "A box is pushed to the right with 15 N of force and pulled to the left with 10 N of force. What is the net force?",
+      "a_en": [
+        "25 N to the right",
+        "5 N to the left",
+        "5 N to the right",
+        "0 N (balanced)"
+      ],
+      "a_tl": [
+        "25 N to the right",
+        "5 N to the left",
+        "5 N to the right",
+        "0 N (balanced)"
+      ],
+      "correct_note": "5 N to the right",
+      "e_en": "The forces oppose, so subtract: 15 N − 10 N = 5 N. The larger force points right, so the net force is 5 N to the right.",
+      "e_tl": "The forces oppose, so subtract: 15 N − 10 N = 5 N. The larger force points right, so the net force is 5 N to the right."
+    },
+    {
+      "id": "s2q4",
+      "session": 2,
+      "correct": 1,
+      "q_en": "If a soccer ball is sitting completely still on the grass, what must happen for it to start rolling?",
+      "q_tl": "If a soccer ball is sitting completely still on the grass, what must happen for it to start rolling?",
+      "a_en": [
+        "The air pressure around it must decrease.",
+        "An unbalanced net force must act upon it.",
+        "Gravity must stop pulling on it.",
+        "The forces acting on it must remain balanced."
+      ],
+      "a_tl": [
+        "The air pressure around it must decrease.",
+        "An unbalanced net force must act upon it.",
+        "Gravity must stop pulling on it.",
+        "The forces acting on it must remain balanced."
+      ],
+      "correct_note": "An unbalanced net force must act upon it.",
+      "e_en": "A stationary ball stays at rest until the forces on it become unbalanced. The kick supplies that net force and starts the rolling.",
+      "e_tl": "A stationary ball stays at rest until the forces on it become unbalanced. The kick supplies that net force and starts the rolling."
+    },
+    {
+      "id": "s2q5",
+      "session": 2,
+      "correct": 2,
+      "q_en": "A toy car is moving at a steady speed in a straight line. Suddenly, a child pushes it from behind in the same direction it is moving. What happens to the car?",
+      "q_tl": "A toy car is moving at a steady speed in a straight line. Suddenly, a child pushes it from behind in the same direction it is moving. What happens to the car?",
+      "a_en": [
+        "It slows down.",
+        "It maintains the exact same speed.",
+        "It speeds up.",
+        "It changes direction backward."
+      ],
+      "a_tl": [
+        "It slows down.",
+        "It maintains the exact same speed.",
+        "It speeds up.",
+        "It changes direction backward."
+      ],
+      "correct_note": "It speeds up.",
+      "e_en": "The push from behind adds to the car's forward motion, giving a forward net force, so the car's speed increases.",
+      "e_tl": "The push from behind adds to the car's forward motion, giving a forward net force, so the car's speed increases."
+    },
+    {
+      "id": "s2q6",
+      "session": 2,
+      "correct": 0,
+      "q_en": "Two teams pull on opposite ends of a rope with equal strength, and the center ribbon does not move. Why?",
+      "q_tl": "Two teams pull on opposite ends of a rope with equal strength, and the center ribbon does not move. Why?",
+      "a_en": [
+        "The net force is zero because the forces are balanced.",
+        "The net force is pulling the rope upward.",
+        "Friction has completely disappeared.",
+        "Unbalanced forces are acting on the rope."
+      ],
+      "a_tl": [
+        "The net force is zero because the forces are balanced.",
+        "The net force is pulling the rope upward.",
+        "Friction has completely disappeared.",
+        "Unbalanced forces are acting on the rope."
+      ],
+      "correct_note": "The net force is zero because the forces are balanced.",
+      "e_en": "Equal pulls in opposite directions cancel, so the rope's net force is zero and the ribbon stays still. Balanced forces do not mean no forces; they mean no change in motion.",
+      "e_tl": "Equal pulls in opposite directions cancel, so the rope's net force is zero and the ribbon stays still. Balanced forces do not mean no forces; they mean no change in motion."
+    },
+    {
+      "id": "s2q7",
+      "session": 2,
+      "correct": 0,
+      "q_en": "You apply the brakes on your bicycle while riding down the street. Why does the bicycle slow down?",
+      "q_tl": "You apply the brakes on your bicycle while riding down the street. Why does the bicycle slow down?",
+      "a_en": [
+        "The brakes create an unbalanced opposing force.",
+        "The forces on the bicycle become perfectly balanced.",
+        "Gravity pushes the bicycle forward.",
+        "The road stops pushing up on the tires."
+      ],
+      "a_tl": [
+        "The brakes create an unbalanced opposing force.",
+        "The forces on the bicycle become perfectly balanced.",
+        "Gravity pushes the bicycle forward.",
+        "The road stops pushing up on the tires."
+      ],
+      "correct_note": "The brakes create an unbalanced opposing force.",
+      "e_en": "Braking adds a backward force larger than the forward forces, so the net force opposes the motion and the bicycle slows.",
+      "e_tl": "Braking adds a backward force larger than the forward forces, so the net force opposes the motion and the bicycle slows."
+    },
+    {
+      "id": "s2q8",
+      "session": 2,
+      "correct": 1,
+      "q_en": "A hockey puck slides across ice and slowly comes to a stop. What force causes its motion to change?",
+      "q_tl": "A hockey puck slides across ice and slowly comes to a stop. What force causes its motion to change?",
+      "a_en": [
+        "Magnetic pull from the Earth",
+        "Friction between the puck and the ice",
+        "Balanced air resistance",
+        "Upward normal force from the ice"
+      ],
+      "a_tl": [
+        "Magnetic pull from the Earth",
+        "Friction between the puck and the ice",
+        "Balanced air resistance",
+        "Upward normal force from the ice"
+      ],
+      "correct_note": "Friction between the puck and the ice",
+      "e_en": "The ice is not frictionless: kinetic friction acts backward on the puck, giving a net force opposite its motion and slowing it.",
+      "e_tl": "The ice is not frictionless: kinetic friction acts backward on the puck, giving a net force opposite its motion and slowing it."
+    },
+    {
+      "id": "s2q9",
+      "session": 2,
+      "correct": 1,
+      "q_en": "If you kick a soccer ball directly sideways while it is rolling forward, what will happen to its motion?",
+      "q_tl": "If you kick a soccer ball directly sideways while it is rolling forward, what will happen to its motion?",
+      "a_en": [
+        "Only its speed will increase.",
+        "Its direction of motion will change.",
+        "It will stop moving instantly.",
+        "Its state of motion will remain unaffected."
+      ],
+      "a_tl": [
+        "Only its speed will increase.",
+        "Its direction of motion will change.",
+        "It will stop moving instantly.",
+        "Its state of motion will remain unaffected."
+      ],
+      "correct_note": "Its direction of motion will change.",
+      "e_en": "The sideways kick adds a force perpendicular to the ball's velocity. The velocity vector turns, so the ball changes direction.",
+      "e_tl": "The sideways kick adds a force perpendicular to the ball's velocity. The velocity vector turns, so the ball changes direction."
+    },
+    {
+      "id": "s2q10",
+      "session": 2,
+      "correct": 2,
+      "q_en": "Which scenario represents an object experiencing an unbalanced net force?",
+      "q_tl": "Which scenario represents an object experiencing an unbalanced net force?",
+      "a_en": [
+        "A book resting flat on a sturdy table",
+        "A car parked safely inside a garage",
+        "An apple falling from a tree branch toward the ground",
+        "A picture hanging securely on a wall"
+      ],
+      "a_tl": [
+        "A book resting flat on a sturdy table",
+        "A car parked safely inside a garage",
+        "An apple falling from a tree branch toward the ground",
+        "A picture hanging securely on a wall"
+      ],
+      "correct_note": "An apple falling from a tree branch toward the ground",
+      "e_en": "The falling apple has gravity acting downward with no support, so the net force is downward and nonzero. The book, car and picture all have balanced forces.",
+      "e_tl": "The falling apple has gravity acting downward with no support, so the net force is downward and nonzero. The book, car and picture all have balanced forces."
+    },
+    {
+      "id": "s2q11",
+      "session": 2,
+      "correct": 1,
+      "q_en": "When calculating net force, what do you do when two forces act in the opposite direction?",
+      "q_tl": "When calculating net force, what do you do when two forces act in the opposite direction?",
+      "a_en": [
+        "Add them together",
+        "Subtract the smaller force from the larger force",
+        "Multiply them by each other",
+        "Divide the larger force by two"
+      ],
+      "a_tl": [
+        "Add them together",
+        "Subtract the smaller force from the larger force",
+        "Multiply them by each other",
+        "Divide the larger force by two"
+      ],
+      "correct_note": "Subtract the smaller force from the larger force",
+      "e_en": "Opposite forces partially cancel, so subtract the smaller magnitude from the larger; the net force points with the larger force.",
+      "e_tl": "Opposite forces partially cancel, so subtract the smaller magnitude from the larger; the net force points with the larger force."
+    },
+    {
+      "id": "s2q12",
+      "session": 2,
+      "correct": 2,
+      "q_en": "A dog pulls a toy to the left with 8 N, and another dog pulls the same toy to the right with 8 N. What is the result?",
+      "q_tl": "A dog pulls a toy to the left with 8 N, and another dog pulls the same toy to the right with 8 N. What is the result?",
+      "a_en": [
+        "The toy moves quickly to the left.",
+        "The toy moves quickly to the right.",
+        "The toy's state of motion does not change.",
+        "The toy floats into the air."
+      ],
+      "a_tl": [
+        "The toy moves quickly to the left.",
+        "The toy moves quickly to the right.",
+        "The toy's state of motion does not change.",
+        "The toy floats into the air."
+      ],
+      "correct_note": "The toy's state of motion does not change.",
+      "e_en": "The two 8 N pulls are equal and opposite, so the net force is zero and the toy's motion does not change.",
+      "e_tl": "The two 8 N pulls are equal and opposite, so the net force is zero and the toy's motion does not change."
+    },
+    {
+      "id": "s2q13",
+      "session": 2,
+      "correct": 1,
+      "q_en": "Why does a rolling ball eventually stop when left alone on flat ground?",
+      "q_tl": "Why does a rolling ball eventually stop when left alone on flat ground?",
+      "a_en": [
+        "Internal forces run out of energy.",
+        "External opposing forces like friction act upon it.",
+        "Gravity pulls it downward into the ground.",
+        "The net force acting on it is always zero."
+      ],
+      "a_tl": [
+        "Internal forces run out of energy.",
+        "External opposing forces like friction act upon it.",
+        "Gravity pulls it downward into the ground.",
+        "The net force acting on it is always zero."
+      ],
+      "correct_note": "External opposing forces like friction act upon it.",
+      "e_en": "Friction and air resistance act opposite the ball's motion. That external net force removes its speed; the ball does not 'run out' of force.",
+      "e_tl": "Friction and air resistance act opposite the ball's motion. That external net force removes its speed; the ball does not 'run out' of force."
+    },
+    {
+      "id": "s2q14",
+      "session": 2,
+      "correct": 3,
+      "q_en": "Which change in motion requires an unbalanced net force?",
+      "q_tl": "Which change in motion requires an unbalanced net force?",
+      "a_en": [
+        "Speeding up",
+        "Slowing down",
+        "Changing direction",
+        "All of the above"
+      ],
+      "a_tl": [
+        "Speeding up",
+        "Slowing down",
+        "Changing direction",
+        "All of the above"
+      ],
+      "correct_note": "All of the above",
+      "e_en": "Speeding up, slowing down and changing direction are all changes in velocity, and each requires a nonzero net force.",
+      "e_tl": "Speeding up, slowing down and changing direction are all changes in velocity, and each requires a nonzero net force."
+    },
+    {
+      "id": "s2q15",
+      "session": 2,
+      "correct": 2,
+      "q_en": "If the total forces acting on a moving airplane equal zero in all directions, what is happening to the airplane's motion?",
+      "q_tl": "If the total forces acting on a moving airplane equal zero in all directions, what is happening to the airplane's motion?",
+      "a_en": [
+        "It is crashing downward.",
+        "It is changing its direction rapidly.",
+        "It is moving at a constant speed in a straight line.",
+        "It is coming to an immediate halt."
+      ],
+      "a_tl": [
+        "It is crashing downward.",
+        "It is changing its direction rapidly.",
+        "It is moving at a constant speed in a straight line.",
+        "It is coming to an immediate halt."
+      ],
+      "correct_note": "It is moving at a constant speed in a straight line.",
+      "e_en": "Zero net force means zero acceleration, so the plane keeps its velocity: constant speed in a straight line.",
+      "e_tl": "Zero net force means zero acceleration, so the plane keeps its velocity: constant speed in a straight line."
+    },
+    {
+      "id": "s3q1",
+      "session": 3,
+      "correct": 1,
+      "q_en": "Acceleration is a change in an object's:",
+      "q_tl": "Acceleration is a change in an object's:",
+      "a_en": [
+        "mass",
+        "speed and/or direction",
+        "weight",
+        "total distance traveled"
+      ],
+      "a_tl": [
+        "mass",
+        "speed and/or direction",
+        "weight",
+        "total distance traveled"
+      ],
+      "correct_note": "speed and/or direction",
+      "e_en": "Acceleration is the rate of change of velocity, and velocity has both speed and direction, so a change in either one is acceleration.",
+      "e_tl": "Acceleration is the rate of change of velocity, and velocity has both speed and direction, so a change in either one is acceleration."
+    },
+    {
+      "id": "s3q2",
+      "session": 3,
+      "correct": 2,
+      "q_en": "A car travels at a constant 40 km/h around a circular track. Is it accelerating?",
+      "q_tl": "A car travels at a constant 40 km/h around a circular track. Is it accelerating?",
+      "a_en": [
+        "No, because its speed is constant",
+        "No, because the net force is zero",
+        "Yes, because its direction keeps changing",
+        "Yes, because its mass is changing"
+      ],
+      "a_tl": [
+        "No, because its speed is constant",
+        "No, because the net force is zero",
+        "Yes, because its direction keeps changing",
+        "Yes, because its mass is changing"
+      ],
+      "correct_note": "Yes, because its direction keeps changing",
+      "e_en": "Even at constant speed, the car's direction changes continuously on a circular track, so its velocity changes and it accelerates toward the centre.",
+      "e_tl": "Even at constant speed, the car's direction changes continuously on a circular track, so its velocity changes and it accelerates toward the centre."
+    },
+    {
+      "id": "s3q3",
+      "session": 3,
+      "correct": 1,
+      "q_en": "A 5 kg cart is pushed with a net force of 20 N. What is its acceleration?",
+      "q_tl": "A 5 kg cart is pushed with a net force of 20 N. What is its acceleration?",
+      "a_en": [
+        "0.25 m/s²",
+        "4 m/s²",
+        "15 m/s²",
+        "100 m/s²"
+      ],
+      "a_tl": [
+        "0.25 m/s²",
+        "4 m/s²",
+        "15 m/s²",
+        "100 m/s²"
+      ],
+      "correct_note": "4 m/s²",
+      "e_en": "a = F/m = 20 N / 5 kg = 4 m/s².",
+      "e_tl": "a = F/m = 20 N / 5 kg = 4 m/s²."
+    },
+    {
+      "id": "s3q4",
+      "session": 3,
+      "correct": 2,
+      "q_en": "When the forces on an object are balanced, the object:",
+      "q_tl": "When the forces on an object are balanced, the object:",
+      "a_en": [
+        "must be at rest only",
+        "accelerates in the direction of the larger force",
+        "has zero net force and does not accelerate",
+        "speeds up steadily"
+      ],
+      "a_tl": [
+        "must be at rest only",
+        "accelerates in the direction of the larger force",
+        "has zero net force and does not accelerate",
+        "speeds up steadily"
+      ],
+      "correct_note": "has zero net force and does not accelerate",
+      "e_en": "Balanced forces give zero net force, and by F = ma zero net force means zero acceleration. The object may still be moving at constant velocity.",
+      "e_tl": "Balanced forces give zero net force, and by F = ma zero net force means zero acceleration. The object may still be moving at constant velocity."
+    },
+    {
+      "id": "s3q5",
+      "session": 3,
+      "correct": 0,
+      "q_en": "A ball rolling across the grass gradually slows down. What causes this?",
+      "q_tl": "A ball rolling across the grass gradually slows down. What causes this?",
+      "a_en": [
+        "A net force (friction) acting opposite to its motion",
+        "The ball \"runs out\" of force",
+        "Balanced forces acting on the ball",
+        "The ball's mass decreasing"
+      ],
+      "a_tl": [
+        "A net force (friction) acting opposite to its motion",
+        "The ball \"runs out\" of force",
+        "Balanced forces acting on the ball",
+        "The ball's mass decreasing"
+      ],
+      "correct_note": "A net force (friction) acting opposite to its motion",
+      "e_en": "Friction acts backward while the ball rolls forward, so the net force opposes the motion and the ball decelerates.",
+      "e_tl": "Friction acts backward while the ball rolls forward, so the net force opposes the motion and the ball decelerates."
+    },
+    {
+      "id": "s3q6",
+      "session": 3,
+      "correct": 1,
+      "q_en": "The same force is applied to a bowling ball and a tennis ball. Which has the greater acceleration?",
+      "q_tl": "The same force is applied to a bowling ball and a tennis ball. Which has the greater acceleration?",
+      "a_en": [
+        "The bowling ball, because it has more mass",
+        "The tennis ball, because it has less mass",
+        "Both are the same",
+        "Neither accelerates"
+      ],
+      "a_tl": [
+        "The bowling ball, because it has more mass",
+        "The tennis ball, because it has less mass",
+        "Both are the same",
+        "Neither accelerates"
+      ],
+      "correct_note": "The tennis ball, because it has less mass",
+      "e_en": "For the same force, a = F/m, so the smaller mass has the larger acceleration: the tennis ball.",
+      "e_tl": "For the same force, a = F/m, so the smaller mass has the larger acceleration: the tennis ball."
+    },
+    {
+      "id": "s3q7",
+      "session": 3,
+      "correct": 2,
+      "q_en": "If the net force on an object is doubled while its mass stays the same, its acceleration:",
+      "q_tl": "If the net force on an object is doubled while its mass stays the same, its acceleration:",
+      "a_en": [
+        "is cut in half",
+        "stays the same",
+        "doubles",
+        "quadruples"
+      ],
+      "a_tl": [
+        "is cut in half",
+        "stays the same",
+        "doubles",
+        "quadruples"
+      ],
+      "correct_note": "doubles",
+      "e_en": "a = F/m is linear in F at constant m, so doubling F doubles a.",
+      "e_tl": "a = F/m is linear in F at constant m, so doubling F doubles a."
+    },
+    {
+      "id": "s3q8",
+      "session": 3,
+      "correct": 3,
+      "q_en": "Which equation correctly expresses Newton's second law?",
+      "q_tl": "Which equation correctly expresses Newton's second law?",
+      "a_en": [
+        "F = a/m",
+        "a = m/F",
+        "m = F × a",
+        "a = F/m"
+      ],
+      "a_tl": [
+        "F = a/m",
+        "a = m/F",
+        "m = F × a",
+        "a = F/m"
+      ],
+      "correct_note": "a = F/m",
+      "e_en": "Newton's second law is F_net = ma, which rearranges to a = F/m.",
+      "e_tl": "Newton's second law is F_net = ma, which rearranges to a = F/m."
+    },
+    {
+      "id": "s3q9",
+      "session": 3,
+      "correct": 2,
+      "q_en": "A skydiver falls at terminal velocity (constant speed). The net force on the skydiver is:",
+      "q_tl": "A skydiver falls at terminal velocity (constant speed). The net force on the skydiver is:",
+      "a_en": [
+        "downward and large",
+        "upward and large",
+        "zero",
+        "equal to the skydiver's weight"
+      ],
+      "a_tl": [
+        "downward and large",
+        "upward and large",
+        "zero",
+        "equal to the skydiver's weight"
+      ],
+      "correct_note": "zero",
+      "e_en": "At terminal velocity the skydiver's speed is constant, so acceleration is zero and the upward drag equals the downward weight: net force zero.",
+      "e_tl": "At terminal velocity the skydiver's speed is constant, so acceleration is zero and the upward drag equals the downward weight: net force zero."
+    },
+    {
+      "id": "s3q10",
+      "session": 3,
+      "correct": 1,
+      "q_en": "A student pushes a box with 30 N to the right. Friction pushes back with 10 N to the left. What is the net force?",
+      "q_tl": "A student pushes a box with 30 N to the right. Friction pushes back with 10 N to the left. What is the net force?",
+      "a_en": [
+        "40 N to the right",
+        "20 N to the right",
+        "20 N to the left",
+        "0 N"
+      ],
+      "a_tl": [
+        "40 N to the right",
+        "20 N to the right",
+        "20 N to the left",
+        "0 N"
+      ],
+      "correct_note": "20 N to the right",
+      "e_en": "Subtract the opposing friction: 30 N − 10 N = 20 N to the right.",
+      "e_tl": "Subtract the opposing friction: 30 N − 10 N = 20 N to the right."
+    },
+    {
+      "id": "s3q11",
+      "session": 3,
+      "correct": 2,
+      "q_en": "Which situation does NOT involve acceleration?",
+      "q_tl": "Which situation does NOT involve acceleration?",
+      "a_en": [
+        "A bus speeding up from a stop",
+        "A bicycle turning a corner at constant speed",
+        "A car moving at a constant 60 km/h in a straight line",
+        "A ball falling from a table"
+      ],
+      "a_tl": [
+        "A bus speeding up from a stop",
+        "A bicycle turning a corner at constant speed",
+        "A car moving at a constant 60 km/h in a straight line",
+        "A ball falling from a table"
+      ],
+      "correct_note": "A car moving at a constant 60 km/h in a straight line",
+      "e_en": "Constant speed in a straight line means constant velocity, so acceleration is zero. The other three all change velocity.",
+      "e_tl": "Constant speed in a straight line means constant velocity, so acceleration is zero. The other three all change velocity."
+    },
+    {
+      "id": "s3q12",
+      "session": 3,
+      "correct": 1,
+      "q_en": "A car brakes to a stop. The direction of its acceleration is:",
+      "q_tl": "A car brakes to a stop. The direction of its acceleration is:",
+      "a_en": [
+        "the same as its motion",
+        "opposite to its motion",
+        "perpendicular to its motion",
+        "zero, because the car is stopping"
+      ],
+      "a_tl": [
+        "the same as its motion",
+        "opposite to its motion",
+        "perpendicular to its motion",
+        "zero, because the car is stopping"
+      ],
+      "correct_note": "opposite to its motion",
+      "e_en": "The car's velocity points forward and decreases, so the change in velocity — and therefore the acceleration — points backward, opposite the motion.",
+      "e_tl": "The car's velocity points forward and decreases, so the change in velocity — and therefore the acceleration — points backward, opposite the motion."
+    },
+    {
+      "id": "s3q13",
+      "session": 3,
+      "correct": 2,
+      "q_en": "Two students push on opposite sides of a box, each with 50 N. The box:",
+      "q_tl": "Two students push on opposite sides of a box, each with 50 N. The box:",
+      "a_en": [
+        "accelerates toward one student",
+        "accelerates at 100 m/s²",
+        "does not accelerate because the net force is zero",
+        "accelerates upward"
+      ],
+      "a_tl": [
+        "accelerates toward one student",
+        "accelerates at 100 m/s²",
+        "does not accelerate because the net force is zero",
+        "accelerates upward"
+      ],
+      "correct_note": "does not accelerate because the net force is zero",
+      "e_en": "The two 50 N pushes cancel, leaving zero net force and therefore zero acceleration.",
+      "e_tl": "The two 50 N pushes cancel, leaving zero net force and therefore zero acceleration."
+    },
+    {
+      "id": "s3q14",
+      "session": 3,
+      "correct": 0,
+      "q_en": "A 2,000 kg truck experiences a net force of 6,000 N. Its acceleration is:",
+      "q_tl": "A 2,000 kg truck experiences a net force of 6,000 N. Its acceleration is:",
+      "a_en": [
+        "3 m/s²",
+        "12 m/s²",
+        "0.33 m/s²",
+        "12,000 m/s²"
+      ],
+      "a_tl": [
+        "3 m/s²",
+        "12 m/s²",
+        "0.33 m/s²",
+        "12,000 m/s²"
+      ],
+      "correct_note": "3 m/s²",
+      "e_en": "a = F/m = 6,000 N / 2,000 kg = 3 m/s².",
+      "e_tl": "a = F/m = 6,000 N / 2,000 kg = 3 m/s²."
+    },
+    {
+      "id": "s3q15",
+      "session": 3,
+      "correct": 3,
+      "q_en": "A satellite orbits Earth at constant speed. It is accelerating because:",
+      "q_tl": "A satellite orbits Earth at constant speed. It is accelerating because:",
+      "a_en": [
+        "its speed is increasing",
+        "no forces act on it",
+        "its mass is changing",
+        "a net force toward Earth constantly changes its direction"
+      ],
+      "a_tl": [
+        "its speed is increasing",
+        "no forces act on it",
+        "its mass is changing",
+        "a net force toward Earth constantly changes its direction"
+      ],
+      "correct_note": "a net force toward Earth constantly changes its direction",
+      "e_en": "The satellite's speed is constant but its direction changes; Earth's gravity supplies the centripetal net force that turns it.",
+      "e_tl": "The satellite's speed is constant but its direction changes; Earth's gravity supplies the centripetal net force that turns it."
+    },
+    {
+      "id": "s3q16",
+      "session": 3,
+      "correct": 1,
+      "q_en": "A hockey puck slides straight across the ice. A player hits it from the side and it moves off in a new direction. What changed?",
+      "q_tl": "A hockey puck slides straight across the ice. A player hits it from the side and it moves off in a new direction. What changed?",
+      "a_en": [
+        "Only its mass",
+        "Its velocity, because of the net force from the stick",
+        "Nothing, since the puck kept moving",
+        "Only its weight"
+      ],
+      "a_tl": [
+        "Only its mass",
+        "Its velocity, because of the net force from the stick",
+        "Nothing, since the puck kept moving",
+        "Only its weight"
+      ],
+      "correct_note": "Its velocity, because of the net force from the stick",
+      "e_en": "The stick's sideways force changes the puck's velocity direction, so the puck's velocity — not its mass or weight — changes.",
+      "e_tl": "The stick's sideways force changes the puck's velocity direction, so the puck's velocity — not its mass or weight — changes."
+    },
+    {
+      "id": "s3q17",
+      "session": 3,
+      "correct": 0,
+      "q_en": "The same net force is applied to a 1 kg object and a 4 kg object. How do their accelerations compare?",
+      "q_tl": "The same net force is applied to a 1 kg object and a 4 kg object. How do their accelerations compare?",
+      "a_en": [
+        "The 1 kg object accelerates 4 times as much",
+        "The 4 kg object accelerates 4 times as much",
+        "Both accelerate equally",
+        "The 1 kg object accelerates half as much"
+      ],
+      "a_tl": [
+        "The 1 kg object accelerates 4 times as much",
+        "The 4 kg object accelerates 4 times as much",
+        "Both accelerate equally",
+        "The 1 kg object accelerates half as much"
+      ],
+      "correct_note": "The 1 kg object accelerates 4 times as much",
+      "e_en": "a = F/m: for the same F, the 1 kg object has 4 times the acceleration of the 4 kg object.",
+      "e_tl": "a = F/m: for the same F, the 1 kg object has 4 times the acceleration of the 4 kg object."
+    },
+    {
+      "id": "s3q18",
+      "session": 3,
+      "correct": 2,
+      "q_en": "A ball is thrown straight up. At the very top of its path, the net force on it is:",
+      "q_tl": "A ball is thrown straight up. At the very top of its path, the net force on it is:",
+      "a_en": [
+        "zero",
+        "upward",
+        "downward (gravity), so it is still accelerating",
+        "sideways"
+      ],
+      "a_tl": [
+        "zero",
+        "upward",
+        "downward (gravity), so it is still accelerating",
+        "sideways"
+      ],
+      "correct_note": "downward (gravity), so it is still accelerating",
+      "e_en": "At the top the ball's velocity is momentarily zero, but gravity still acts, so the net force is downward and the ball is accelerating downward.",
+      "e_tl": "At the top the ball's velocity is momentarily zero, but gravity still acts, so the net force is downward and the ball is accelerating downward."
+    },
+    {
+      "id": "s3q19",
+      "session": 3,
+      "correct": 2,
+      "q_en": "An object starting from rest accelerates at 2 m/s². What is its speed after 3 seconds?",
+      "q_tl": "An object starting from rest accelerates at 2 m/s². What is its speed after 3 seconds?",
+      "a_en": [
+        "1.5 m/s",
+        "5 m/s",
+        "6 m/s",
+        "9 m/s"
+      ],
+      "a_tl": [
+        "1.5 m/s",
+        "5 m/s",
+        "6 m/s",
+        "9 m/s"
+      ],
+      "correct_note": "6 m/s",
+      "e_en": "v = at = 2 m/s² × 3 s = 6 m/s.",
+      "e_tl": "v = at = 2 m/s² × 3 s = 6 m/s."
+    },
+    {
+      "id": "s3q20",
+      "session": 3,
+      "correct": 1,
+      "q_en": "A roller coaster goes around a curve at constant speed. Which statement is correct?",
+      "q_tl": "A roller coaster goes around a curve at constant speed. Which statement is correct?",
+      "a_en": [
+        "It is not accelerating because its speed is constant",
+        "It is accelerating because its direction changes due to a net force",
+        "It has zero net force",
+        "It is accelerating only if it speeds up"
+      ],
+      "a_tl": [
+        "It is not accelerating because its speed is constant",
+        "It is accelerating because its direction changes due to a net force",
+        "It has zero net force",
+        "It is accelerating only if it speeds up"
+      ],
+      "correct_note": "It is accelerating because its direction changes due to a net force",
+      "e_en": "On a curve the direction changes even at constant speed, so the velocity changes and a net force (toward the centre) is acting.",
+      "e_tl": "On a curve the direction changes even at constant speed, so the velocity changes and a net force (toward the centre) is acting."
+    },
+    {
+      "id": "s4q1",
+      "session": 4,
+      "correct": 1,
+      "q_en": "When the mass of an object is constant, increasing the net force on it will:",
+      "q_tl": "When the mass of an object is constant, increasing the net force on it will:",
+      "a_en": [
+        "decrease its acceleration",
+        "increase its acceleration",
+        "not change its acceleration",
+        "decrease its mass"
+      ],
+      "a_tl": [
+        "decrease its acceleration",
+        "increase its acceleration",
+        "not change its acceleration",
+        "decrease its mass"
+      ],
+      "correct_note": "increase its acceleration",
+      "e_en": "F = ma: with m fixed, a increases in direct proportion to the net force.",
+      "e_tl": "F = ma: with m fixed, a increases in direct proportion to the net force."
+    },
+    {
+      "id": "s4q2",
+      "session": 4,
+      "correct": 2,
+      "q_en": "In an experiment, a cart is pulled with 2 N, 4 N, and 6 N of force. Which variable is the independent variable?",
+      "q_tl": "In an experiment, a cart is pulled with 2 N, 4 N, and 6 N of force. Which variable is the independent variable?",
+      "a_en": [
+        "Acceleration",
+        "Mass of the cart",
+        "Applied force",
+        "Time"
+      ],
+      "a_tl": [
+        "Acceleration",
+        "Mass of the cart",
+        "Applied force",
+        "Time"
+      ],
+      "correct_note": "Applied force",
+      "e_en": "The experimenter chooses the applied force (2, 4, 6 N), so it is the independent variable; acceleration is measured in response.",
+      "e_tl": "The experimenter chooses the applied force (2, 4, 6 N), so it is the independent variable; acceleration is measured in response."
+    },
+    {
+      "id": "s4q3",
+      "session": 4,
+      "correct": 0,
+      "q_en": "In the same experiment, which variable is the dependent variable?",
+      "q_tl": "In the same experiment, which variable is the dependent variable?",
+      "a_en": [
+        "Acceleration",
+        "Applied force",
+        "Mass of the cart",
+        "Surface of the table"
+      ],
+      "a_tl": [
+        "Acceleration",
+        "Applied force",
+        "Mass of the cart",
+        "Surface of the table"
+      ],
+      "correct_note": "Acceleration",
+      "e_en": "Acceleration is what the experiment measures as the force changes, so it is the dependent variable.",
+      "e_tl": "Acceleration is what the experiment measures as the force changes, so it is the dependent variable."
+    },
+    {
+      "id": "s4q4",
+      "session": 4,
+      "correct": 2,
+      "q_en": "Which variable should be kept constant when investigating how force affects acceleration?",
+      "q_tl": "Which variable should be kept constant when investigating how force affects acceleration?",
+      "a_en": [
+        "Applied force",
+        "Acceleration",
+        "Mass of the object",
+        "Net force"
+      ],
+      "a_tl": [
+        "Applied force",
+        "Acceleration",
+        "Mass of the object",
+        "Net force"
+      ],
+      "correct_note": "Mass of the object",
+      "e_en": "To isolate the effect of force, the mass must stay the same; otherwise a change in acceleration could be due to either variable.",
+      "e_tl": "To isolate the effect of force, the mass must stay the same; otherwise a change in acceleration could be due to either variable."
+    },
+    {
+      "id": "s4q5",
+      "session": 4,
+      "correct": 1,
+      "q_en": "The relationship between net force and acceleration (at constant mass) is:",
+      "q_tl": "The relationship between net force and acceleration (at constant mass) is:",
+      "a_en": [
+        "inversely proportional",
+        "directly proportional",
+        "not related",
+        "exponential only"
+      ],
+      "a_tl": [
+        "inversely proportional",
+        "directly proportional",
+        "not related",
+        "exponential only"
+      ],
+      "correct_note": "directly proportional",
+      "e_en": "At constant mass, a = F/m, so acceleration is directly proportional to net force.",
+      "e_tl": "At constant mass, a = F/m, so acceleration is directly proportional to net force."
+    },
+    {
+      "id": "s4q6",
+      "session": 4,
+      "correct": 2,
+      "q_en": "If the net force on an object is tripled, its acceleration becomes:",
+      "q_tl": "If the net force on an object is tripled, its acceleration becomes:",
+      "a_en": [
+        "one-third as much",
+        "the same",
+        "three times as much",
+        "nine times as much"
+      ],
+      "a_tl": [
+        "one-third as much",
+        "the same",
+        "three times as much",
+        "nine times as much"
+      ],
+      "correct_note": "three times as much",
+      "e_en": "a = F/m, so tripling F at constant m triples a.",
+      "e_tl": "a = F/m, so tripling F at constant m triples a."
+    },
+    {
+      "id": "s4q7",
+      "session": 4,
+      "correct": 3,
+      "q_en": "A graph of acceleration (y-axis) versus net force (x-axis) for a constant mass is a:",
+      "q_tl": "A graph of acceleration (y-axis) versus net force (x-axis) for a constant mass is a:",
+      "a_en": [
+        "horizontal line",
+        "curve that slopes downward",
+        "vertical line",
+        "straight line passing through the origin"
+      ],
+      "a_tl": [
+        "horizontal line",
+        "curve that slopes downward",
+        "vertical line",
+        "straight line passing through the origin"
+      ],
+      "correct_note": "straight line passing through the origin",
+      "e_en": "a = (1/m)F is a straight line through the origin with slope 1/m.",
+      "e_tl": "a = (1/m)F is a straight line through the origin with slope 1/m."
+    },
+    {
+      "id": "s4q8",
+      "session": 4,
+      "correct": 1,
+      "q_en": "The slope of an acceleration versus force graph represents:",
+      "q_tl": "The slope of an acceleration versus force graph represents:",
+      "a_en": [
+        "mass",
+        "1/mass",
+        "speed",
+        "weight"
+      ],
+      "a_tl": [
+        "mass",
+        "1/mass",
+        "speed",
+        "weight"
+      ],
+      "correct_note": "1/mass",
+      "e_en": "The graph is a versus F, and a = (1/m)F, so the slope is 1/m.",
+      "e_tl": "The graph is a versus F, and a = (1/m)F, so the slope is 1/m."
+    },
+    {
+      "id": "s4q9",
+      "session": 4,
+      "correct": 0,
+      "q_en": "A 2 kg cart is pulled with a net force of 6 N. What is its acceleration?",
+      "q_tl": "A 2 kg cart is pulled with a net force of 6 N. What is its acceleration?",
+      "a_en": [
+        "3 m/s²",
+        "12 m/s²",
+        "0.33 m/s²",
+        "8 m/s²"
+      ],
+      "a_tl": [
+        "3 m/s²",
+        "12 m/s²",
+        "0.33 m/s²",
+        "8 m/s²"
+      ],
+      "correct_note": "3 m/s²",
+      "e_en": "a = F/m = 6 N / 2 kg = 3 m/s².",
+      "e_tl": "a = F/m = 6 N / 2 kg = 3 m/s²."
+    },
+    {
+      "id": "s4q10",
+      "session": 4,
+      "correct": 1,
+      "q_en": "A cart has an acceleration of 1 m/s² when pulled with 3 N. What acceleration will it have with 9 N?",
+      "q_tl": "A cart has an acceleration of 1 m/s² when pulled with 3 N. What acceleration will it have with 9 N?",
+      "a_en": [
+        "1 m/s²",
+        "3 m/s²",
+        "6 m/s²",
+        "9 m/s²"
+      ],
+      "a_tl": [
+        "1 m/s²",
+        "3 m/s²",
+        "6 m/s²",
+        "9 m/s²"
+      ],
+      "correct_note": "3 m/s²",
+      "e_en": "The first trial gives m = F/a = 3 N / 1 m/s² = 3 kg. With 9 N, a = 9/3 = 3 m/s².",
+      "e_tl": "The first trial gives m = F/a = 3 N / 1 m/s² = 3 kg. With 9 N, a = 9/3 = 3 m/s²."
+    },
+    {
+      "id": "s4q11",
+      "session": 4,
+      "correct": 2,
+      "q_en": "Which tool is best for measuring the force applied to a cart?",
+      "q_tl": "Which tool is best for measuring the force applied to a cart?",
+      "a_en": [
+        "Meter stick",
+        "Stopwatch",
+        "Spring scale",
+        "Thermometer"
+      ],
+      "a_tl": [
+        "Meter stick",
+        "Stopwatch",
+        "Spring scale",
+        "Thermometer"
+      ],
+      "correct_note": "Spring scale",
+      "e_en": "A spring scale measures force directly, in newtons; the other tools measure length, time or temperature.",
+      "e_tl": "A spring scale measures force directly, in newtons; the other tools measure length, time or temperature."
+    },
+    {
+      "id": "s4q12",
+      "session": 4,
+      "correct": 1,
+      "q_en": "To find acceleration in a cart experiment, which two measurements are needed?",
+      "q_tl": "To find acceleration in a cart experiment, which two measurements are needed?",
+      "a_en": [
+        "Mass and volume",
+        "Change in velocity and time",
+        "Force and weight",
+        "Distance and mass only"
+      ],
+      "a_tl": [
+        "Mass and volume",
+        "Change in velocity and time",
+        "Force and weight",
+        "Distance and mass only"
+      ],
+      "correct_note": "Change in velocity and time",
+      "e_en": "Acceleration is the change in velocity divided by the time interval, so those are the two measurements needed.",
+      "e_tl": "Acceleration is the change in velocity divided by the time interval, so those are the two measurements needed."
+    },
+    {
+      "id": "s4q13",
+      "session": 4,
+      "correct": 2,
+      "q_en": "In a force and acceleration experiment, a student gets these data: 1 N → 0.5 m/s², 2 N → 1.0 m/s², 3 N → 1.5 m/s². What is the mass of the cart?",
+      "q_tl": "In a force and acceleration experiment, a student gets these data: 1 N → 0.5 m/s², 2 N → 1.0 m/s², 3 N → 1.5 m/s². What is the mass of the cart?",
+      "a_en": [
+        "0.5 kg",
+        "1 kg",
+        "2 kg",
+        "3 kg"
+      ],
+      "a_tl": [
+        "0.5 kg",
+        "1 kg",
+        "2 kg",
+        "3 kg"
+      ],
+      "correct_note": "2 kg",
+      "e_en": "Each row gives m = F/a = 1/0.5 = 2 kg (and 2/1.0 = 2, 3/1.5 = 2), so the cart is 2 kg.",
+      "e_tl": "Each row gives m = F/a = 1/0.5 = 2 kg (and 2/1.0 = 2, 3/1.5 = 2), so the cart is 2 kg."
+    },
+    {
+      "id": "s4q14",
+      "session": 4,
+      "correct": 2,
+      "q_en": "Why should a student repeat each trial several times?",
+      "q_tl": "Why should a student repeat each trial several times?",
+      "a_en": [
+        "To change the mass",
+        "To make the force larger",
+        "To reduce errors and get more reliable results",
+        "To make the cart go faster"
+      ],
+      "a_tl": [
+        "To change the mass",
+        "To make the force larger",
+        "To reduce errors and get more reliable results",
+        "To make the cart go faster"
+      ],
+      "correct_note": "To reduce errors and get more reliable results",
+      "e_en": "Repeated trials let random errors average out and reveal whether a result is consistent, improving reliability.",
+      "e_tl": "Repeated trials let random errors average out and reveal whether a result is consistent, improving reliability."
+    },
+    {
+      "id": "s4q15",
+      "session": 4,
+      "correct": 1,
+      "q_en": "The unit of force is the:",
+      "q_tl": "The unit of force is the:",
+      "a_en": [
+        "joule",
+        "newton",
+        "watt",
+        "kilogram"
+      ],
+      "a_tl": [
+        "joule",
+        "newton",
+        "watt",
+        "kilogram"
+      ],
+      "correct_note": "newton",
+      "e_en": "The SI unit of force is the newton (N), defined as the force that gives 1 kg an acceleration of 1 m/s².",
+      "e_tl": "The SI unit of force is the newton (N), defined as the force that gives 1 kg an acceleration of 1 m/s²."
+    },
+    {
+      "id": "s4q16",
+      "session": 4,
+      "correct": 3,
+      "q_en": "If the net force on an object is zero, its acceleration is:",
+      "q_tl": "If the net force on an object is zero, its acceleration is:",
+      "a_en": [
+        "maximum",
+        "equal to its mass",
+        "negative",
+        "zero"
+      ],
+      "a_tl": [
+        "maximum",
+        "equal to its mass",
+        "negative",
+        "zero"
+      ],
+      "correct_note": "zero",
+      "e_en": "By a = F/m, zero net force gives zero acceleration.",
+      "e_tl": "By a = F/m, zero net force gives zero acceleration."
+    },
+    {
+      "id": "s4q17",
+      "session": 4,
+      "correct": 2,
+      "q_en": "A student applies 10 N to a cart, but 2 N of friction acts against it. The net force that determines acceleration is:",
+      "q_tl": "A student applies 10 N to a cart, but 2 N of friction acts against it. The net force that determines acceleration is:",
+      "a_en": [
+        "12 N",
+        "10 N",
+        "8 N",
+        "2 N"
+      ],
+      "a_tl": [
+        "12 N",
+        "10 N",
+        "8 N",
+        "2 N"
+      ],
+      "correct_note": "8 N",
+      "e_en": "The applied force and friction oppose, so the net force is 10 N − 2 N = 8 N.",
+      "e_tl": "The applied force and friction oppose, so the net force is 10 N − 2 N = 8 N."
+    },
+    {
+      "id": "s4q18",
+      "session": 4,
+      "correct": 2,
+      "q_en": "A 4 kg cart accelerates at 2 m/s². What net force acts on it?",
+      "q_tl": "A 4 kg cart accelerates at 2 m/s². What net force acts on it?",
+      "a_en": [
+        "2 N",
+        "6 N",
+        "8 N",
+        "0.5 N"
+      ],
+      "a_tl": [
+        "2 N",
+        "6 N",
+        "8 N",
+        "0.5 N"
+      ],
+      "correct_note": "8 N",
+      "e_en": "F = ma = 4 kg × 2 m/s² = 8 N.",
+      "e_tl": "F = ma = 4 kg × 2 m/s² = 8 N."
+    },
+    {
+      "id": "s4q19",
+      "session": 4,
+      "correct": 1,
+      "q_en": "Which statement best summarizes the results of the investigation?",
+      "q_tl": "Which statement best summarizes the results of the investigation?",
+      "a_en": [
+        "Acceleration is inversely proportional to net force",
+        "Acceleration is directly proportional to net force when mass is constant",
+        "Acceleration does not depend on net force",
+        "Acceleration depends only on speed"
+      ],
+      "a_tl": [
+        "Acceleration is inversely proportional to net force",
+        "Acceleration is directly proportional to net force when mass is constant",
+        "Acceleration does not depend on net force",
+        "Acceleration depends only on speed"
+      ],
+      "correct_note": "Acceleration is directly proportional to net force when mass is constant",
+      "e_en": "The data show a straight-line graph of a against F at constant mass, which is the statement that a is directly proportional to F.",
+      "e_tl": "The data show a straight-line graph of a against F at constant mass, which is the statement that a is directly proportional to F."
+    },
+    {
+      "id": "s4q20",
+      "session": 4,
+      "correct": 3,
+      "q_en": "A student doubles the force on a cart but also doubles the cart's mass. The acceleration will:",
+      "q_tl": "A student doubles the force on a cart but also doubles the cart's mass. The acceleration will:",
+      "a_en": [
+        "double",
+        "be cut in half",
+        "quadruple",
+        "stay the same"
+      ],
+      "a_tl": [
+        "double",
+        "be cut in half",
+        "quadruple",
+        "stay the same"
+      ],
+      "correct_note": "stay the same",
+      "e_en": "a = F/m: doubling both F and m leaves the ratio unchanged, so the acceleration stays the same.",
+      "e_tl": "a = F/m: doubling both F and m leaves the ratio unchanged, so the acceleration stays the same."
+    },
+    {
+      "id": "s5q1",
+      "session": 5,
+      "correct": 1,
+      "q_en": "What does F stand for in F = ma?",
+      "q_tl": "What does F stand for in F = ma?",
+      "a_en": [
+        "Friction",
+        "Force",
+        "Speed",
+        "Energy"
+      ],
+      "a_tl": [
+        "Friction",
+        "Force",
+        "Speed",
+        "Energy"
+      ],
+      "correct_note": "Force",
+      "e_en": "F stands for Force.",
+      "e_tl": "F stands for Force."
+    },
+    {
+      "id": "s5q2",
+      "session": 5,
+      "correct": 2,
+      "q_en": "What does m stand for in F = ma?",
+      "q_tl": "What does m stand for in F = ma?",
+      "a_en": [
+        "Motion",
+        "Meter",
+        "Mass",
+        "Movement"
+      ],
+      "a_tl": [
+        "Motion",
+        "Meter",
+        "Mass",
+        "Movement"
+      ],
+      "correct_note": "Mass",
+      "e_en": "m stands for Mass.",
+      "e_tl": "m stands for Mass."
+    },
+    {
+      "id": "s5q3",
+      "session": 5,
+      "correct": 0,
+      "q_en": "What does a stand for in F = ma?",
+      "q_tl": "What does a stand for in F = ma?",
+      "a_en": [
+        "Acceleration",
+        "Area",
+        "Angle",
+        "Altitude"
+      ],
+      "a_tl": [
+        "Acceleration",
+        "Area",
+        "Angle",
+        "Altitude"
+      ],
+      "correct_note": "Acceleration",
+      "e_en": "a stands for Acceleration.",
+      "e_tl": "a stands for Acceleration."
+    },
+    {
+      "id": "s5q4",
+      "session": 5,
+      "correct": 1,
+      "q_en": "Which one is the unit of force?",
+      "q_tl": "Which one is the unit of force?",
+      "a_en": [
+        "Kilogram",
+        "Newton",
+        "Meter",
+        "Second"
+      ],
+      "a_tl": [
+        "Kilogram",
+        "Newton",
+        "Meter",
+        "Second"
+      ],
+      "correct_note": "Newton",
+      "e_en": "Force is measured in newtons (N).",
+      "e_tl": "Force is measured in newtons (N)."
+    },
+    {
+      "id": "s5q5",
+      "session": 5,
+      "correct": 1,
+      "q_en": "Which one is the unit of mass?",
+      "q_tl": "Which one is the unit of mass?",
+      "a_en": [
+        "Newton",
+        "Kilogram",
+        "Second",
+        "Meter"
+      ],
+      "a_tl": [
+        "Newton",
+        "Kilogram",
+        "Second",
+        "Meter"
+      ],
+      "correct_note": "Kilogram",
+      "e_en": "Mass is measured in kilograms (kg).",
+      "e_tl": "Mass is measured in kilograms (kg)."
+    },
+    {
+      "id": "s5q6",
+      "session": 5,
+      "correct": 0,
+      "q_en": "If you push a toy car harder, what happens to its acceleration?",
+      "q_tl": "If you push a toy car harder, what happens to its acceleration?",
+      "a_en": [
+        "It gets bigger",
+        "It gets smaller",
+        "It stays the same",
+        "It disappears"
+      ],
+      "a_tl": [
+        "It gets bigger",
+        "It gets smaller",
+        "It stays the same",
+        "It disappears"
+      ],
+      "correct_note": "It gets bigger",
+      "e_en": "More force means more acceleration.",
+      "e_tl": "More force means more acceleration."
+    },
+    {
+      "id": "s5q7",
+      "session": 5,
+      "correct": 1,
+      "q_en": "Which is easier to push and speed up?",
+      "q_tl": "Which is easier to push and speed up?",
+      "a_en": [
+        "A heavy box",
+        "An empty box",
+        "Both are the same",
+        "Neither can move"
+      ],
+      "a_tl": [
+        "A heavy box",
+        "An empty box",
+        "Both are the same",
+        "Neither can move"
+      ],
+      "correct_note": "An empty box",
+      "e_en": "An empty box has less mass, so it speeds up more easily.",
+      "e_tl": "An empty box has less mass, so it speeds up more easily."
+    },
+    {
+      "id": "s5q8",
+      "session": 5,
+      "correct": 1,
+      "q_en": "If the force stays the same, what happens when mass gets bigger?",
+      "q_tl": "If the force stays the same, what happens when mass gets bigger?",
+      "a_en": [
+        "Acceleration gets bigger",
+        "Acceleration gets smaller",
+        "Acceleration stays the same",
+        "Acceleration doubles"
+      ],
+      "a_tl": [
+        "Acceleration gets bigger",
+        "Acceleration gets smaller",
+        "Acceleration stays the same",
+        "Acceleration doubles"
+      ],
+      "correct_note": "Acceleration gets smaller",
+      "e_en": "With the same force, more mass means less acceleration.",
+      "e_tl": "With the same force, more mass means less acceleration."
+    },
+    {
+      "id": "s5q9",
+      "session": 5,
+      "correct": 1,
+      "q_en": "A 2 kg object has an acceleration of 3 m/s². What is the force? (F = ma)",
+      "q_tl": "A 2 kg object has an acceleration of 3 m/s². What is the force? (F = ma)",
+      "a_en": [
+        "5 N",
+        "6 N",
+        "1.5 N",
+        "9 N"
+      ],
+      "a_tl": [
+        "5 N",
+        "6 N",
+        "1.5 N",
+        "9 N"
+      ],
+      "correct_note": "6 N",
+      "e_en": "F = ma = 2 × 3 = 6 N",
+      "e_tl": "F = ma = 2 × 3 = 6 N"
+    },
+    {
+      "id": "s5q10",
+      "session": 5,
+      "correct": 2,
+      "q_en": "A 10 kg object has an acceleration of 2 m/s². What is the force?",
+      "q_tl": "A 10 kg object has an acceleration of 2 m/s². What is the force?",
+      "a_en": [
+        "5 N",
+        "12 N",
+        "20 N",
+        "8 N"
+      ],
+      "a_tl": [
+        "5 N",
+        "12 N",
+        "20 N",
+        "8 N"
+      ],
+      "correct_note": "20 N",
+      "e_en": "F = ma = 10 × 2 = 20 N",
+      "e_tl": "F = ma = 10 × 2 = 20 N"
+    },
+    {
+      "id": "s5q11",
+      "session": 5,
+      "correct": 1,
+      "q_en": "If there is no force on an object that is at rest, what will it do?",
+      "q_tl": "If there is no force on an object that is at rest, what will it do?",
+      "a_en": [
+        "Start moving fast",
+        "Stay at rest",
+        "Move in a circle",
+        "Float away"
+      ],
+      "a_tl": [
+        "Start moving fast",
+        "Stay at rest",
+        "Move in a circle",
+        "Float away"
+      ],
+      "correct_note": "Stay at rest",
+      "e_en": "With no force, an object at rest stays at rest.",
+      "e_tl": "With no force, an object at rest stays at rest."
+    },
+    {
+      "id": "s5q12",
+      "session": 5,
+      "correct": 1,
+      "q_en": "Who discovered the laws of motion?",
+      "q_tl": "Who discovered the laws of motion?",
+      "a_en": [
+        "Albert Einstein",
+        "Isaac Newton",
+        "Galileo Galilei",
+        "Thomas Edison"
+      ],
+      "a_tl": [
+        "Albert Einstein",
+        "Isaac Newton",
+        "Galileo Galilei",
+        "Thomas Edison"
+      ],
+      "correct_note": "Isaac Newton",
+      "e_en": "Isaac Newton discovered the laws of motion.",
+      "e_tl": "Isaac Newton discovered the laws of motion."
+    },
+    {
+      "id": "s5q13",
+      "session": 5,
+      "correct": 0,
+      "q_en": "If the force on an object doubles, its acceleration will:",
+      "q_tl": "If the force on an object doubles, its acceleration will:",
+      "a_en": [
+        "Double",
+        "Be cut in half",
+        "Stay the same",
+        "Become zero"
+      ],
+      "a_tl": [
+        "Double",
+        "Be cut in half",
+        "Stay the same",
+        "Become zero"
+      ],
+      "correct_note": "Double",
+      "e_en": "Acceleration is directly proportional to force, so doubling force doubles acceleration.",
+      "e_tl": "Acceleration is directly proportional to force, so doubling force doubles acceleration."
+    },
+    {
+      "id": "s5q14",
+      "session": 5,
+      "correct": 0,
+      "q_en": "A force of 12 N acts on a 4 kg object. What is its acceleration? (a = F/m)",
+      "q_tl": "A force of 12 N acts on a 4 kg object. What is its acceleration? (a = F/m)",
+      "a_en": [
+        "3 m/s²",
+        "8 m/s²",
+        "16 m/s²",
+        "48 m/s²"
+      ],
+      "a_tl": [
+        "3 m/s²",
+        "8 m/s²",
+        "16 m/s²",
+        "48 m/s²"
+      ],
+      "correct_note": "3 m/s²",
+      "e_en": "a = F/m = 12 ÷ 4 = 3 m/s²",
+      "e_tl": "a = F/m = 12 ÷ 4 = 3 m/s²"
+    },
+    {
+      "id": "s5q15",
+      "session": 5,
+      "correct": 2,
+      "q_en": "Which of these needs the most force to make it accelerate at the same rate?",
+      "q_tl": "Which of these needs the most force to make it accelerate at the same rate?",
+      "a_en": [
+        "A tennis ball",
+        "A bicycle",
+        "A car",
+        "A feather"
+      ],
+      "a_tl": [
+        "A tennis ball",
+        "A bicycle",
+        "A car",
+        "A feather"
+      ],
+      "correct_note": "A car",
+      "e_en": "The car has the most mass, so it needs the most force.",
+      "e_tl": "The car has the most mass, so it needs the most force."
+    },
+    {
+      "id": "s6q1",
+      "session": 6,
+      "correct": 3,
+      "q_en": "According to Newton's Third Law of Motion, when Object A exerts a force on Object B (F_A→B), how does the force exerted by Object B back on Object A (F_B→A) compare?",
+      "q_tl": "According to Newton's Third Law of Motion, when Object A exerts a force on Object B (F_A→B), how does the force exerted by Object B back on Object A (F_B→A) compare?",
+      "a_en": [
+        "Smaller magnitude and opposite direction",
+        "Greater magnitude and same direction",
+        "Equal magnitude and same direction",
+        "Equal magnitude and opposite direction"
+      ],
+      "a_tl": [
+        "Smaller magnitude and opposite direction",
+        "Greater magnitude and same direction",
+        "Equal magnitude and same direction",
+        "Equal magnitude and opposite direction"
+      ],
+      "correct_note": "Equal magnitude and opposite direction",
+      "e_en": "Newton's third-law pair is equal in magnitude and opposite in direction: B pushes back on A exactly as hard as A pushes on B, along the same line.",
+      "e_tl": "Newton's third-law pair is equal in magnitude and opposite in direction: B pushes back on A exactly as hard as A pushes on B, along the same line."
+    },
+    {
+      "id": "s6q2",
+      "session": 6,
+      "correct": 2,
+      "q_en": "Why do action and reaction forces never cancel each other out to produce zero net force on a single moving object?",
+      "q_tl": "Why do action and reaction forces never cancel each other out to produce zero net force on a single moving object?",
+      "a_en": [
+        "They occur at different points in time.",
+        "Friction neutralizes the reaction force.",
+        "They act on two different interacting objects.",
+        "One force is always greater than the other."
+      ],
+      "a_tl": [
+        "They occur at different points in time.",
+        "Friction neutralizes the reaction force.",
+        "They act on two different interacting objects.",
+        "One force is always greater than the other."
+      ],
+      "correct_note": "They act on two different interacting objects.",
+      "e_en": "A third-law pair is split between two bodies, so each body feels only its own force; neither body experiences a zero net force from the pair.",
+      "e_tl": "A third-law pair is split between two bodies, so each body feels only its own force; neither body experiences a zero net force from the pair."
+    },
+    {
+      "id": "s6q3",
+      "session": 6,
+      "correct": 3,
+      "q_en": "At the Hinatuan Enchanted River, a pump boat propeller pushes backward on the water with a force of 250 N. What is the magnitude and direction of the reaction force exerted by the water on the propeller?",
+      "q_tl": "At the Hinatuan Enchanted River, a pump boat propeller pushes backward on the water with a force of 250 N. What is the magnitude and direction of the reaction force exerted by the water on the propeller?",
+      "a_en": [
+        "0 N",
+        "Dependent on the boat's mass",
+        "250 N backward",
+        "250 N forward"
+      ],
+      "a_tl": [
+        "0 N",
+        "Dependent on the boat's mass",
+        "250 N backward",
+        "250 N forward"
+      ],
+      "correct_note": "250 N forward",
+      "e_en": "The propeller pushes the water backward with 250 N, so the water pushes the propeller (and boat) forward with the same 250 N. The boat's mass affects its acceleration, not the size of the reaction.",
+      "e_tl": "The propeller pushes the water backward with 250 N, so the water pushes the propeller (and boat) forward with the same 250 N. The boat's mass affects its acceleration, not the size of the reaction."
+    },
+    {
+      "id": "s6q4",
+      "session": 6,
+      "correct": 3,
+      "q_en": "Which term best describes the timing relationship between an action force and its corresponding reaction force?",
+      "q_tl": "Which term best describes the timing relationship between an action force and its corresponding reaction force?",
+      "a_en": [
+        "Delayed by a fraction of a second",
+        "Intermittent depending on speed",
+        "Sequential (action occurs first, followed by reaction)",
+        "Simultaneous (occurring at the exact same instant)"
+      ],
+      "a_tl": [
+        "Delayed by a fraction of a second",
+        "Intermittent depending on speed",
+        "Sequential (action occurs first, followed by reaction)",
+        "Simultaneous (occurring at the exact same instant)"
+      ],
+      "correct_note": "Simultaneous (occurring at the exact same instant)",
+      "e_en": "The pair exists at the same instant; neither force waits for the other, which is why the interaction is simultaneous.",
+      "e_tl": "The pair exists at the same instant; neither force waits for the other, which is why the interaction is simultaneous."
+    },
+    {
+      "id": "s6q5",
+      "session": 6,
+      "correct": 0,
+      "q_en": "A worker at Tandag Port lifts a copra sack upward, exerting an upward force of 300 N. According to Newton's Third Law, what force does the copra sack exert on the worker's hands?",
+      "q_tl": "A worker at Tandag Port lifts a copra sack upward, exerting an upward force of 300 N. According to Newton's Third Law, what force does the copra sack exert on the worker's hands?",
+      "a_en": [
+        "300 N downward",
+        "0 N because the sack is heavy",
+        "300 N upward",
+        "Greater than 300 N due to gravity"
+      ],
+      "a_tl": [
+        "300 N downward",
+        "0 N because the sack is heavy",
+        "300 N upward",
+        "Greater than 300 N due to gravity"
+      ],
+      "correct_note": "300 N downward",
+      "e_en": "The sack pushes down on the worker's hands with 300 N — equal in size and opposite in direction to the lift. The sack's weight affects whether it rises, not the size of the reaction.",
+      "e_tl": "The sack pushes down on the worker's hands with 300 N — equal in size and opposite in direction to the lift. The sack's weight affects whether it rises, not the size of the reaction."
+    },
+    {
+      "id": "s6q6",
+      "session": 6,
+      "correct": 0,
+      "q_en": "A swimmer pushes water backward with her hands during a training session. What causes the swimmer to move forward?",
+      "q_tl": "A swimmer pushes water backward with her hands during a training session. What causes the swimmer to move forward?",
+      "a_en": [
+        "The water exerts a forward reaction force on the swimmer.",
+        "Air pressure pushes her forward from behind.",
+        "The water creates a vacuum in front of the swimmer.",
+        "The swimmer's muscular effort overcomes her body weight."
+      ],
+      "a_tl": [
+        "The water exerts a forward reaction force on the swimmer.",
+        "Air pressure pushes her forward from behind.",
+        "The water creates a vacuum in front of the swimmer.",
+        "The swimmer's muscular effort overcomes her body weight."
+      ],
+      "correct_note": "The water exerts a forward reaction force on the swimmer.",
+      "e_en": "The hands push water backward; the water's forward reaction on the hands is the external force that drives the swimmer forward.",
+      "e_tl": "The hands push water backward; the water's forward reaction on the hands is the external force that drives the swimmer forward."
+    },
+    {
+      "id": "s6q7",
+      "session": 6,
+      "correct": 3,
+      "q_en": "An apple hangs from a branch in an orchard in Lanuza, pulled downward by Earth's gravity. What is the reaction force to this gravitational pull?",
+      "q_tl": "An apple hangs from a branch in an orchard in Lanuza, pulled downward by Earth's gravity. What is the reaction force to this gravitational pull?",
+      "a_en": [
+        "The branch pushing upward on the apple stem.",
+        "There is no reaction force because the apple is stationary.",
+        "The air pushing down on the top of the apple.",
+        "The apple pulling upward on the Earth with an equal gravitational force."
+      ],
+      "a_tl": [
+        "The branch pushing upward on the apple stem.",
+        "There is no reaction force because the apple is stationary.",
+        "The air pushing down on the top of the apple.",
+        "The apple pulling upward on the Earth with an equal gravitational force."
+      ],
+      "correct_note": "The apple pulling upward on the Earth with an equal gravitational force.",
+      "e_en": "The gravity pair is Earth pulling the apple down and the apple pulling Earth up. The branch's support is a separate contact interaction, not the reaction to weight.",
+      "e_tl": "The gravity pair is Earth pulling the apple down and the apple pulling Earth up. The branch's support is a separate contact interaction, not the reaction to weight."
+    },
+    {
+      "id": "s6q8",
+      "session": 6,
+      "correct": 2,
+      "q_en": "In the Bislig City market, a vendor pushes a durian pushcart forward with a force of 95 N. Why is the vendor able to accelerate the cart forward despite the cart pushing back on the vendor with 95 N?",
+      "q_tl": "In the Bislig City market, a vendor pushes a durian pushcart forward with a force of 95 N. Why is the vendor able to accelerate the cart forward despite the cart pushing back on the vendor with 95 N?",
+      "a_en": [
+        "The mass of the vendor is smaller than the mass of the cart.",
+        "The vendor's push is greater than the cart's reaction force during acceleration.",
+        "The action and reaction forces act on different bodies; the cart accelerates because the net force on the cart includes the forward push minus pavement friction.",
+        "The reaction force cancels out once the cart moves."
+      ],
+      "a_tl": [
+        "The mass of the vendor is smaller than the mass of the cart.",
+        "The vendor's push is greater than the cart's reaction force during acceleration.",
+        "The action and reaction forces act on different bodies; the cart accelerates because the net force on the cart includes the forward push minus pavement friction.",
+        "The reaction force cancels out once the cart moves."
+      ],
+      "correct_note": "The action and reaction forces act on different bodies; the cart accelerates because the net force on the cart includes the forward push minus pavement friction.",
+      "e_en": "The 95 N push and the 95 N reaction act on different bodies. On the cart, the forward push exceeds pavement friction, so the cart's net force is forward.",
+      "e_tl": "The 95 N push and the 95 N reaction act on different bodies. On the cart, the forward push exceeds pavement friction, so the cart's net force is forward."
+    },
+    {
+      "id": "s6q9",
+      "session": 6,
+      "correct": 1,
+      "q_en": "A high-speed delivery truck collides with a stationary parked motorcycle. During the brief collision, how do the forces exerted between them compare?",
+      "q_tl": "A high-speed delivery truck collides with a stationary parked motorcycle. During the brief collision, how do the forces exerted between them compare?",
+      "a_en": [
+        "The truck exerts a much greater force on the motorcycle because its mass is larger.",
+        "The truck exerts a force on the motorcycle that is equal in magnitude to the force the motorcycle exerts on the truck.",
+        "Neither vehicle exerts a force until they bounce apart.",
+        "The motorcycle exerts a greater force because it is stationary and resists impact."
+      ],
+      "a_tl": [
+        "The truck exerts a much greater force on the motorcycle because its mass is larger.",
+        "The truck exerts a force on the motorcycle that is equal in magnitude to the force the motorcycle exerts on the truck.",
+        "Neither vehicle exerts a force until they bounce apart.",
+        "The motorcycle exerts a greater force because it is stationary and resists impact."
+      ],
+      "correct_note": "The truck exerts a force on the motorcycle that is equal in magnitude to the force the motorcycle exerts on the truck.",
+      "e_en": "During the collision the forces are an interaction pair, equal in magnitude. The truck's larger mass gives it a much smaller acceleration, not a larger force.",
+      "e_tl": "During the collision the forces are an interaction pair, equal in magnitude. The truck's larger mass gives it a much smaller acceleration, not a larger force."
+    },
+    {
+      "id": "s6q10",
+      "session": 6,
+      "correct": 0,
+      "q_en": "A model rocket is launched upward from a launchpad as high-pressure exhaust gases are expelled downward. What provides the upward lift for the rocket?",
+      "q_tl": "A model rocket is launched upward from a launchpad as high-pressure exhaust gases are expelled downward. What provides the upward lift for the rocket?",
+      "a_en": [
+        "The upward reaction force exerted by the expelled gases on the rocket interior/nozzle.",
+        "The reduction of gravity directly above the exhaust plume.",
+        "The magnetic repulsion between the launchpad and the metal frame.",
+        "The surrounding atmospheric air pushing upward on the rocket base."
+      ],
+      "a_tl": [
+        "The upward reaction force exerted by the expelled gases on the rocket interior/nozzle.",
+        "The reduction of gravity directly above the exhaust plume.",
+        "The magnetic repulsion between the launchpad and the metal frame.",
+        "The surrounding atmospheric air pushing upward on the rocket base."
+      ],
+      "correct_note": "The upward reaction force exerted by the expelled gases on the rocket interior/nozzle.",
+      "e_en": "The rocket pushes exhaust down; the exhaust pushes the rocket up. That upward reaction on the nozzle is the thrust.",
+      "e_tl": "The rocket pushes exhaust down; the exhaust pushes the rocket up. That upward reaction on the nozzle is the thrust."
+    },
+    {
+      "id": "s6q11",
+      "session": 6,
+      "correct": 3,
+      "q_en": "Two physics students in Bislig City argue about Newton's Third Law. Student A claims, \"If action and reaction forces are always equal and opposite, objects would never move because forces would cancel.\" Student B corrects them by stating:",
+      "q_tl": "Two physics students in Bislig City argue about Newton's Third Law. Student A claims, \"If action and reaction forces are always equal and opposite, objects would never move because forces would cancel.\" Student B corrects them by stating:",
+      "a_en": [
+        "\"They don't cancel because reaction forces have a slight time delay.\"",
+        "\"They cancel only when friction is absent.\"",
+        "\"Action and reaction forces only apply to magnets, not mechanical pushes.\"",
+        "\"They don't cancel because they act on different objects; acceleration depends on the net forces acting on each individual object.\""
+      ],
+      "a_tl": [
+        "\"They don't cancel because reaction forces have a slight time delay.\"",
+        "\"They cancel only when friction is absent.\"",
+        "\"Action and reaction forces only apply to magnets, not mechanical pushes.\"",
+        "\"They don't cancel because they act on different objects; acceleration depends on the net forces acting on each individual object.\""
+      ],
+      "correct_note": "\"They don't cancel because they act on different objects; acceleration depends on the net forces acting on each individual object.\"",
+      "e_en": "The forces cancel only if they act on the same body. Here each force acts on a different object, so each body has its own net force and acceleration.",
+      "e_tl": "The forces cancel only if they act on the same body. Here each force acts on a different object, so each body has its own net force and acceleration."
+    },
+    {
+      "id": "s6q12",
+      "session": 6,
+      "correct": 0,
+      "q_en": "Two ice skaters (Skater A with mass 50 kg and Skater B with mass 70 kg) face each other on an ice rink and push off each other. How do the forces they experience compare during the push?",
+      "q_tl": "Two ice skaters (Skater A with mass 50 kg and Skater B with mass 70 kg) face each other on an ice rink and push off each other. How do the forces they experience compare during the push?",
+      "a_en": [
+        "Skater A and Skater B experience mutual push forces of identical magnitude.",
+        "Skater B experiences a larger force because of greater mass.",
+        "Skater A experiences a larger force because lighter objects move faster.",
+        "Neither skater experiences a force until they separate."
+      ],
+      "a_tl": [
+        "Skater A and Skater B experience mutual push forces of identical magnitude.",
+        "Skater B experiences a larger force because of greater mass.",
+        "Skater A experiences a larger force because lighter objects move faster.",
+        "Neither skater experiences a force until they separate."
+      ],
+      "correct_note": "Skater A and Skater B experience mutual push forces of identical magnitude.",
+      "e_en": "The skaters' push is one interaction, so both feel the same force magnitude. The lighter skater accelerates more because a = F/m.",
+      "e_tl": "The skaters' push is one interaction, so both feel the same force magnitude. The lighter skater accelerates more because a = F/m."
+    },
+    {
+      "id": "s6q13",
+      "session": 6,
+      "correct": 2,
+      "q_en": "A warehouse worker in San Agustin pushes a heavy wooden crate horizontally across a rough floor with a constant force of 50 N. What force does the crate exert on the worker's hands during this motion?",
+      "q_tl": "A warehouse worker in San Agustin pushes a heavy wooden crate horizontally across a rough floor with a constant force of 50 N. What force does the crate exert on the worker's hands during this motion?",
+      "a_en": [
+        "Greater than 50 N due to the inertia of the crate.",
+        "Zero, because the crate is moving forward.",
+        "Exactly 50 N backward, regardless of whether the crate is moving at constant speed or accelerating.",
+        "Less than 50 N because friction reduces the reaction force."
+      ],
+      "a_tl": [
+        "Greater than 50 N due to the inertia of the crate.",
+        "Zero, because the crate is moving forward.",
+        "Exactly 50 N backward, regardless of whether the crate is moving at constant speed or accelerating.",
+        "Less than 50 N because friction reduces the reaction force."
+      ],
+      "correct_note": "Exactly 50 N backward, regardless of whether the crate is moving at constant speed or accelerating.",
+      "e_en": "The crate pushes back on the worker with the same 50 N. Whether the crate moves or not changes its acceleration, not the size of the reaction.",
+      "e_tl": "The crate pushes back on the worker with the same 50 N. Whether the crate moves or not changes its acceleration, not the size of the reaction."
+    },
+    {
+      "id": "s6q14",
+      "session": 6,
+      "correct": 1,
+      "q_en": "A Philippine microsatellite orbits Earth in space. The Earth exerts a gravitational pull on the satellite (F_grav). According to Newton's Third Law, what is the corresponding reaction force?",
+      "q_tl": "A Philippine microsatellite orbits Earth in space. The Earth exerts a gravitational pull on the satellite (F_grav). According to Newton's Third Law, what is the corresponding reaction force?",
+      "a_en": [
+        "Solar radiation pressure acting on the satellite body.",
+        "An equal gravitational pull exerted by the satellite on Earth, directed toward the satellite.",
+        "Atmospheric drag acting on the satellite's solar panels.",
+        "Centrifugal force pushing the satellite outward away from Earth."
+      ],
+      "a_tl": [
+        "Solar radiation pressure acting on the satellite body.",
+        "An equal gravitational pull exerted by the satellite on Earth, directed toward the satellite.",
+        "Atmospheric drag acting on the satellite's solar panels.",
+        "Centrifugal force pushing the satellite outward away from Earth."
+      ],
+      "correct_note": "An equal gravitational pull exerted by the satellite on Earth, directed toward the satellite.",
+      "e_en": "The reaction to Earth pulling the satellite is the satellite pulling Earth, equal in magnitude and opposite in direction.",
+      "e_tl": "The reaction to Earth pulling the satellite is the satellite pulling Earth, equal in magnitude and opposite in direction."
+    },
+    {
+      "id": "s6q15",
+      "session": 6,
+      "correct": 1,
+      "q_en": "A basketball player jumps upward off the hardwood floor. During the brief interval when her sneakers are pushing down against the floor, how does the downward force of her sneakers on the floor relate to the upward force of the floor on her sneakers?",
+      "q_tl": "A basketball player jumps upward off the hardwood floor. During the brief interval when her sneakers are pushing down against the floor, how does the downward force of her sneakers on the floor relate to the upward force of the floor on her sneakers?",
+      "a_en": [
+        "The downward force is greater than the upward force only while she is accelerating upward.",
+        "They are equal in magnitude at every instant, whether she is accelerating upward, standing, or landing.",
+        "The forces are equal only at the exact peak of her jump.",
+        "The upward force is greater because the floor is stationary and rigid."
+      ],
+      "a_tl": [
+        "The downward force is greater than the upward force only while she is accelerating upward.",
+        "They are equal in magnitude at every instant, whether she is accelerating upward, standing, or landing.",
+        "The forces are equal only at the exact peak of her jump.",
+        "The upward force is greater because the floor is stationary and rigid."
+      ],
+      "correct_note": "They are equal in magnitude at every instant, whether she is accelerating upward, standing, or landing.",
+      "e_en": "Sneaker-floor forces are a third-law pair, so they are equal at every instant; the net force on the player comes from adding the floor's force to her weight, not from the pair being unequal.",
+      "e_tl": "Sneaker-floor forces are a third-law pair, so they are equal at every instant; the net force on the player comes from adding the floor's force to her weight, not from the pair being unequal."
+    },
+    {
+      "id": "s6q16",
+      "session": 6,
+      "correct": 2,
+      "q_en": "A heavy wooden cart is pulled along a muddy road in a rural barangay. The horse pulls the cart forward, and the cart pulls the horse backward with equal force. If frictional forces between cart wheels and mud are considered, which of the following accurately describes the interaction pair?",
+      "q_tl": "A heavy wooden cart is pulled along a muddy road in a rural barangay. The horse pulls the cart forward, and the cart pulls the horse backward with equal force. If frictional forces between cart wheels and mud are considered, which of the following accurately describes the interaction pair?",
+      "a_en": [
+        "Friction eliminates Newton's Third Law interaction between horse and cart.",
+        "The horse's pull on the cart and the cart's pull on the horse do not form an action-reaction pair.",
+        "The floor exerts a friction force backward on the cart wheels, and the cart wheels exert an equal forward friction force on the floor.",
+        "The reaction force to the horse's pull is the weight of the cart."
+      ],
+      "a_tl": [
+        "Friction eliminates Newton's Third Law interaction between horse and cart.",
+        "The horse's pull on the cart and the cart's pull on the horse do not form an action-reaction pair.",
+        "The floor exerts a friction force backward on the cart wheels, and the cart wheels exert an equal forward friction force on the floor.",
+        "The reaction force to the horse's pull is the weight of the cart."
+      ],
+      "correct_note": "The floor exerts a friction force backward on the cart wheels, and the cart wheels exert an equal forward friction force on the floor.",
+      "e_en": "The wheel pushes backward on the ground and the ground pushes forward on the wheel; these are the friction pair. The horse-cart pull is a separate pair.",
+      "e_tl": "The wheel pushes backward on the ground and the ground pushes forward on the wheel; these are the friction pair. The horse-cart pull is a separate pair."
+    },
+    {
+      "id": "s6q17",
+      "session": 6,
+      "correct": 1,
+      "q_en": "Two identical smooth steel balls float in a zero-gravity space station module. Ball 1 (m = 2 kg) is hurled directly toward stationary Ball 2 (m = 2 kg), resulting in a head-on elastic collision. During the impact duration, what can be stated about the impulse experienced by both balls?",
+      "q_tl": "Two identical smooth steel balls float in a zero-gravity space station module. Ball 1 (m = 2 kg) is hurled directly toward stationary Ball 2 (m = 2 kg), resulting in a head-on elastic collision. During the impact duration, what can be stated about the impulse experienced by both balls?",
+      "a_en": [
+        "Ball 1 experiences a larger impulse because it was initially moving faster.",
+        "Both balls experience impulses of exactly equal magnitude and opposite direction during the impact.",
+        "Ball 2 experiences a larger impulse because it absorbs the incoming momentum.",
+        "Neither ball experiences an impulse until they separate."
+      ],
+      "a_tl": [
+        "Ball 1 experiences a larger impulse because it was initially moving faster.",
+        "Both balls experience impulses of exactly equal magnitude and opposite direction during the impact.",
+        "Ball 2 experiences a larger impulse because it absorbs the incoming momentum.",
+        "Neither ball experiences an impulse until they separate."
+      ],
+      "correct_note": "Both balls experience impulses of exactly equal magnitude and opposite direction during the impact.",
+      "e_en": "The collision forces are equal and opposite and last the same time, so the impulses J = FΔt are equal in magnitude and opposite in direction.",
+      "e_tl": "The collision forces are equal and opposite and last the same time, so the impulses J = FΔt are equal in magnitude and opposite in direction."
+    },
+    {
+      "id": "s6q18",
+      "session": 6,
+      "correct": 0,
+      "q_en": "Consider a horse pulling a wagon on a flat road. A novice student argues: \"If the horse pulls the wagon forward with force F, the wagon pulls backward on the horse with an equal force -F. Therefore, the net force is zero, and the wagon can never move.\" How is this paradox resolved in physics?",
+      "q_tl": "Consider a horse pulling a wagon on a flat road. A novice student argues: \"If the horse pulls the wagon forward with force F, the wagon pulls backward on the horse with an equal force -F. Therefore, the net force is zero, and the wagon can never move.\" How is this paradox resolved in physics?",
+      "a_en": [
+        "The horse-wagon interaction forces are equal and opposite, but the system accelerates because the external forward friction force from the ground on the horse's hooves exceeds the backward friction on the wagon wheels.",
+        "The wagon's inertia eliminates the reaction force when motion begins.",
+        "The horse's pull temporarily exceeds the wagon's backward pull during start-up due to animal muscle reflexes.",
+        "Newton's Third Law does not apply to biological systems like horses and wagons."
+      ],
+      "a_tl": [
+        "The horse-wagon interaction forces are equal and opposite, but the system accelerates because the external forward friction force from the ground on the horse's hooves exceeds the backward friction on the wagon wheels.",
+        "The wagon's inertia eliminates the reaction force when motion begins.",
+        "The horse's pull temporarily exceeds the wagon's backward pull during start-up due to animal muscle reflexes.",
+        "Newton's Third Law does not apply to biological systems like horses and wagons."
+      ],
+      "correct_note": "The horse-wagon interaction forces are equal and opposite, but the system accelerates because the external forward friction force from the ground on the horse's hooves exceeds the backward friction on the wagon wheels.",
+      "e_en": "The horse-cart pair is internal to the horse+cart system. The external friction from the ground on the hooves is larger than the backward friction on the wheels, so the system accelerates.",
+      "e_tl": "The horse-cart pair is internal to the horse+cart system. The external friction from the ground on the hooves is larger than the backward friction on the wheels, so the system accelerates."
+    },
+    {
+      "id": "s6q19",
+      "session": 6,
+      "correct": 1,
+      "q_en": "An inflated rubber balloon is released with its open neck downward. As air rushes out, the balloon zips upward. Which detailed breakdown correctly identifies the interaction forces driving this motion?",
+      "q_tl": "An inflated rubber balloon is released with its open neck downward. As air rushes out, the balloon zips upward. Which detailed breakdown correctly identifies the interaction forces driving this motion?",
+      "a_en": [
+        "Gravity is momentarily inverted inside the rubber membrane during deflation.",
+        "The rubber walls push the escaping air backward, and the escaping air pushes the balloon walls forward with equal magnitude.",
+        "Air pressure outside the balloon pushes it upward because the escaping air creates a vacuum inside.",
+        "The reaction force is solely caused by the friction between escaping air and room air molecules."
+      ],
+      "a_tl": [
+        "Gravity is momentarily inverted inside the rubber membrane during deflation.",
+        "The rubber walls push the escaping air backward, and the escaping air pushes the balloon walls forward with equal magnitude.",
+        "Air pressure outside the balloon pushes it upward because the escaping air creates a vacuum inside.",
+        "The reaction force is solely caused by the friction between escaping air and room air molecules."
+      ],
+      "correct_note": "The rubber walls push the escaping air backward, and the escaping air pushes the balloon walls forward with equal magnitude.",
+      "e_en": "The balloon pushes air backward; the air pushes the balloon forward. The pair is balloon-air, not the outside air pressure.",
+      "e_tl": "The balloon pushes air backward; the air pushes the balloon forward. The pair is balloon-air, not the outside air pressure."
+    },
+    {
+      "id": "s6q20",
+      "session": 6,
+      "correct": 2,
+      "q_en": "A heavy filing cabinet rests on an office floor. A worker applies a horizontal push P. The cabinet remains stationary (static equilibrium). Which of the following correctly maps all horizontal forces and their Newton's Third Law reaction counterparts?",
+      "q_tl": "A heavy filing cabinet rests on an office floor. A worker applies a horizontal push P. The cabinet remains stationary (static equilibrium). Which of the following correctly maps all horizontal forces and their Newton's Third Law reaction counterparts?",
+      "a_en": [
+        "Worker's push pairs directly with the static friction force from the floor.",
+        "All four horizontal forces form a single four-way action-reaction network.",
+        "Worker's push on cabinet pairs with cabinet's push on worker's hands; static friction force of floor on cabinet pairs with equal and opposite friction force of cabinet on the floor.",
+        "The weight of the cabinet pairs with the normal force from the floor."
+      ],
+      "a_tl": [
+        "Worker's push pairs directly with the static friction force from the floor.",
+        "All four horizontal forces form a single four-way action-reaction network.",
+        "Worker's push on cabinet pairs with cabinet's push on worker's hands; static friction force of floor on cabinet pairs with equal and opposite friction force of cabinet on the floor.",
+        "The weight of the cabinet pairs with the normal force from the floor."
+      ],
+      "correct_note": "Worker's push on cabinet pairs with cabinet's push on worker's hands; static friction force of floor on cabinet pairs with equal and opposite friction force of cabinet on the floor.",
+      "e_en": "Each interaction has its own pair: worker-cabinet and cabinet-floor. Weight and normal force are separate forces on the cabinet, not a third-law pair.",
+      "e_tl": "Each interaction has its own pair: worker-cabinet and cabinet-floor. Weight and normal force are separate forces on the cabinet, not a third-law pair."
+    },
+    {
+      "id": "s7q1",
+      "session": 7,
+      "correct": 3,
+      "q_en": "When applying the \"A on B, B on A\" test to identify a true Newton's Third Law pair, which of the following conditions must be satisfied?",
+      "q_tl": "When applying the \"A on B, B on A\" test to identify a true Newton's Third Law pair, which of the following conditions must be satisfied?",
+      "a_en": [
+        "One force must be gravitational while the other is frictional.",
+        "Both forces must act on the exact same object to produce equilibrium.",
+        "The forces must occur at different times in a sequential order.",
+        "If Object A exerts a force on Object B, the reaction is Object B exerting a force of the same type on Object A."
+      ],
+      "a_tl": [
+        "One force must be gravitational while the other is frictional.",
+        "Both forces must act on the exact same object to produce equilibrium.",
+        "The forces must occur at different times in a sequential order.",
+        "If Object A exerts a force on Object B, the reaction is Object B exerting a force of the same type on Object A."
+      ],
+      "correct_note": "If Object A exerts a force on Object B, the reaction is Object B exerting a force of the same type on Object A.",
+      "e_en": "The test is A on B and B on A: the reaction is the same type of force, exerted by the second body back on the first.",
+      "e_tl": "The test is A on B and B on A: the reaction is the same type of force, exerted by the second body back on the first."
+    },
+    {
+      "id": "s7q2",
+      "session": 7,
+      "correct": 2,
+      "q_en": "A heavy coconut rests on a wooden table in a market stall in Tandag City. Gravity pulls the coconut downward, and the table exerts an upward normal force on the coconut. Why are these two forces NOT an action-reaction pair?",
+      "q_tl": "A heavy coconut rests on a wooden table in a market stall in Tandag City. Gravity pulls the coconut downward, and the table exerts an upward normal force on the coconut. Why are these two forces NOT an action-reaction pair?",
+      "a_en": [
+        "Because their magnitudes are unequal.",
+        "Because the table force occurs a few seconds after the coconut lands.",
+        "Because both forces act on the same object (the coconut).",
+        "Because gravity is a contact force while the normal force is non-contact."
+      ],
+      "a_tl": [
+        "Because their magnitudes are unequal.",
+        "Because the table force occurs a few seconds after the coconut lands.",
+        "Because both forces act on the same object (the coconut).",
+        "Because gravity is a contact force while the normal force is non-contact."
+      ],
+      "correct_note": "Because both forces act on the same object (the coconut).",
+      "e_en": "Both gravity and the normal force act on the coconut, so they can balance but cannot be a third-law pair. The partners are the coconut on Earth and the coconut on the table.",
+      "e_tl": "Both gravity and the normal force act on the coconut, so they can balance but cannot be a third-law pair. The partners are the coconut on Earth and the coconut on the table."
+    },
+    {
+      "id": "s7q3",
+      "session": 7,
+      "correct": 3,
+      "q_en": "A fisherman in Hinatuan steps forward out of a wooden pump boat onto the concrete pier. As his foot pushes backward against the boat, what is the authentic action-reaction partner to his foot's push?",
+      "q_tl": "A fisherman in Hinatuan steps forward out of a wooden pump boat onto the concrete pier. As his foot pushes backward against the boat, what is the authentic action-reaction partner to his foot's push?",
+      "a_en": [
+        "The pier pulling the boat toward the shore.",
+        "Water resistance pushing against the boat hull.",
+        "Gravity pulling the fisherman downward.",
+        "The boat pushing forward against the fisherman's foot."
+      ],
+      "a_tl": [
+        "The pier pulling the boat toward the shore.",
+        "Water resistance pushing against the boat hull.",
+        "Gravity pulling the fisherman downward.",
+        "The boat pushing forward against the fisherman's foot."
+      ],
+      "correct_note": "The boat pushing forward against the fisherman's foot.",
+      "e_en": "The foot pushes the boat backward; the boat pushes the foot forward. That is the pair.",
+      "e_tl": "The foot pushes the boat backward; the boat pushes the foot forward. That is the pair."
+    },
+    {
+      "id": "s7q4",
+      "session": 7,
+      "correct": 2,
+      "q_en": "According to the principles of identifying action-reaction pairs, what must be true about the type of forces involved in a third-law pair?",
+      "q_tl": "According to the principles of identifying action-reaction pairs, what must be true about the type of forces involved in a third-law pair?",
+      "a_en": [
+        "They can be entirely different types of forces as long as their magnitudes match.",
+        "A magnetic force can pair with a normal force.",
+        "They must be the exact same type of force (e.g., both gravitational, both frictional, or both contact/normal).",
+        "Frictional forces always pair with gravitational forces."
+      ],
+      "a_tl": [
+        "They can be entirely different types of forces as long as their magnitudes match.",
+        "A magnetic force can pair with a normal force.",
+        "They must be the exact same type of force (e.g., both gravitational, both frictional, or both contact/normal).",
+        "Frictional forces always pair with gravitational forces."
+      ],
+      "correct_note": "They must be the exact same type of force (e.g., both gravitational, both frictional, or both contact/normal).",
+      "e_en": "A third-law pair must be the same interaction type — both gravitational, both contact, both friction — because it is one interaction seen from each body.",
+      "e_tl": "A third-law pair must be the same interaction type — both gravitational, both contact, both friction — because it is one interaction seen from each body."
+    },
+    {
+      "id": "s7q5",
+      "session": 7,
+      "correct": 3,
+      "q_en": "A tourist walking along the fine white sand of Britania Islets in San Agustin leaves footprints. When the tourist's foot exerts a backward force on the sand, what is the corresponding reaction force?",
+      "q_tl": "A tourist walking along the fine white sand of Britania Islets in San Agustin leaves footprints. When the tourist's foot exerts a backward force on the sand, what is the corresponding reaction force?",
+      "a_en": [
+        "The wind blowing sand particles over the footprint.",
+        "The Earth pulling the tourist downward with gravity.",
+        "The water washing away the sand grains.",
+        "The sand exerting a forward force on the tourist's foot."
+      ],
+      "a_tl": [
+        "The wind blowing sand particles over the footprint.",
+        "The Earth pulling the tourist downward with gravity.",
+        "The water washing away the sand grains.",
+        "The sand exerting a forward force on the tourist's foot."
+      ],
+      "correct_note": "The sand exerting a forward force on the tourist's foot.",
+      "e_en": "The foot pushes sand backward; the sand pushes the foot forward. That forward reaction is what lets the tourist walk.",
+      "e_tl": "The foot pushes sand backward; the sand pushes the foot forward. That forward reaction is what lets the tourist walk."
+    },
+    {
+      "id": "s7q6",
+      "session": 7,
+      "correct": 3,
+      "q_en": "Which of the following common misconceptions is explicitly addressed when learning to identify action-reaction pairs?",
+      "q_tl": "Which of the following common misconceptions is explicitly addressed when learning to identify action-reaction pairs?",
+      "a_en": [
+        "Believing that forces can exist entirely in isolation without any interaction.",
+        "Thinking that mass changes depending on geographical location.",
+        "Assuming that friction only exists in outer space.",
+        "Confusing third-law pairs with balanced forces acting on a single object."
+      ],
+      "a_tl": [
+        "Believing that forces can exist entirely in isolation without any interaction.",
+        "Thinking that mass changes depending on geographical location.",
+        "Assuming that friction only exists in outer space.",
+        "Confusing third-law pairs with balanced forces acting on a single object."
+      ],
+      "correct_note": "Confusing third-law pairs with balanced forces acting on a single object.",
+      "e_en": "The common error is treating a third-law pair as two forces on one object that cancel. A pair always sits on two different bodies.",
+      "e_tl": "The common error is treating a third-law pair as two forces on one object that cancel. A pair always sits on two different bodies."
+    },
+    {
+      "id": "s7q7",
+      "session": 7,
+      "correct": 2,
+      "q_en": "When a magnet attracts a piece of iron on a study table in Lanuza, the magnet exerts a magnetic attraction force on the iron. What is the exact action-reaction pair according to Newton's Third Law?",
+      "q_tl": "When a magnet attracts a piece of iron on a study table in Lanuza, the magnet exerts a magnetic attraction force on the iron. What is the exact action-reaction pair according to Newton's Third Law?",
+      "a_en": [
+        "Gravity pulling the magnet downward toward the floor.",
+        "The table exerting an upward normal force on the iron.",
+        "The iron exerting an equal and opposite magnetic attraction force on the magnet.",
+        "Air resistance pushing against the magnet."
+      ],
+      "a_tl": [
+        "Gravity pulling the magnet downward toward the floor.",
+        "The table exerting an upward normal force on the iron.",
+        "The iron exerting an equal and opposite magnetic attraction force on the magnet.",
+        "Air resistance pushing against the magnet."
+      ],
+      "correct_note": "The iron exerting an equal and opposite magnetic attraction force on the magnet.",
+      "e_en": "The magnet pulls the iron; the iron pulls the magnet with an equal magnetic force in the opposite direction.",
+      "e_tl": "The magnet pulls the iron; the iron pulls the magnet with an equal magnetic force in the opposite direction."
+    },
+    {
+      "id": "s7q8",
+      "session": 7,
+      "correct": 2,
+      "q_en": "A delivery van loaded with fresh abaca fiber travels along the highway in Bislig City. The tires of the van push backward against the asphalt road. Using the \"A on B, B on A\" test, what is the correct reaction force?",
+      "q_tl": "A delivery van loaded with fresh abaca fiber travels along the highway in Bislig City. The tires of the van push backward against the asphalt road. Using the \"A on B, B on A\" test, what is the correct reaction force?",
+      "a_en": [
+        "The van engine pushes the chassis forward.",
+        "Gravity pulls the abaca fiber downward toward the road.",
+        "The asphalt road pushes forward against the van tires.",
+        "Air resistance pushes backward against the windshield."
+      ],
+      "a_tl": [
+        "The van engine pushes the chassis forward.",
+        "Gravity pulls the abaca fiber downward toward the road.",
+        "The asphalt road pushes forward against the van tires.",
+        "Air resistance pushes backward against the windshield."
+      ],
+      "correct_note": "The asphalt road pushes forward against the van tires.",
+      "e_en": "The tires push the road backward; the road pushes the tires forward. The engine is internal to the van and is not the reaction.",
+      "e_tl": "The tires push the road backward; the road pushes the tires forward. The engine is internal to the van and is not the reaction."
+    },
+    {
+      "id": "s7q9",
+      "session": 7,
+      "correct": 0,
+      "q_en": "Consider a textbook resting on a desk. The Earth pulls the textbook downward with a gravitational force W. What is the true Newton's Third Law reaction partner to this gravitational pull?",
+      "q_tl": "Consider a textbook resting on a desk. The Earth pulls the textbook downward with a gravitational force W. What is the true Newton's Third Law reaction partner to this gravitational pull?",
+      "a_en": [
+        "The textbook pulling the Earth upward with an equal gravitational force.",
+        "The floor pushing the desk upward.",
+        "The desk pushing the textbook upward with a normal force.",
+        "The air pressure pressing down on the textbook cover."
+      ],
+      "a_tl": [
+        "The textbook pulling the Earth upward with an equal gravitational force.",
+        "The floor pushing the desk upward.",
+        "The desk pushing the textbook upward with a normal force.",
+        "The air pressure pressing down on the textbook cover."
+      ],
+      "correct_note": "The textbook pulling the Earth upward with an equal gravitational force.",
+      "e_en": "The partner to Earth pulling the book down is the book pulling Earth up. The desk's normal force is a separate contact force on the book.",
+      "e_tl": "The partner to Earth pulling the book down is the book pulling Earth up. The desk's normal force is a separate contact force on the book."
+    },
+    {
+      "id": "s7q10",
+      "session": 7,
+      "correct": 2,
+      "q_en": "During a stormy day in Surigao del Sur, strong wind blows horizontally against the wall of a nipa hut, exerting a force. Which of the following correctly identifies the reaction force in this interaction?",
+      "q_tl": "During a stormy day in Surigao del Sur, strong wind blows horizontally against the wall of a nipa hut, exerting a force. Which of the following correctly identifies the reaction force in this interaction?",
+      "a_en": [
+        "The roof experiencing an upward lift force due to Bernoulli's principle.",
+        "Gravity pulling the nipa hut downward.",
+        "The wall exerting an equal and opposite horizontal force against the wind molecules.",
+        "The ground holding the wooden posts upward."
+      ],
+      "a_tl": [
+        "The roof experiencing an upward lift force due to Bernoulli's principle.",
+        "Gravity pulling the nipa hut downward.",
+        "The wall exerting an equal and opposite horizontal force against the wind molecules.",
+        "The ground holding the wooden posts upward."
+      ],
+      "correct_note": "The wall exerting an equal and opposite horizontal force against the wind molecules.",
+      "e_en": "The wind pushes the wall; the wall pushes the air back with an equal horizontal force. The roof lift is a different interaction.",
+      "e_tl": "The wind pushes the wall; the wall pushes the air back with an equal horizontal force. The roof lift is a different interaction."
+    },
+    {
+      "id": "s7q11",
+      "session": 7,
+      "correct": 3,
+      "q_en": "A student analyzes a hanging pendant light in a classroom in Tandag. The cord pulls upward on the lamp with a tension force T. A classmate claims the reaction force is the gravity acting on the lamp. Why is this classmate incorrect?",
+      "q_tl": "A student analyzes a hanging pendant light in a classroom in Tandag. The cord pulls upward on the lamp with a tension force T. A classmate claims the reaction force is the gravity acting on the lamp. Why is this classmate incorrect?",
+      "a_en": [
+        "Because the lamp is stationary, meaning Newton's laws do not apply.",
+        "Because tension is a contact force and gravity is magnetic.",
+        "Because gravity is always greater than tension in classrooms.",
+        "Because tension and gravity both act on the same object (the lamp), whereas action-reaction pairs must act on two different interacting objects."
+      ],
+      "a_tl": [
+        "Because the lamp is stationary, meaning Newton's laws do not apply.",
+        "Because tension is a contact force and gravity is magnetic.",
+        "Because gravity is always greater than tension in classrooms.",
+        "Because tension and gravity both act on the same object (the lamp), whereas action-reaction pairs must act on two different interacting objects."
+      ],
+      "correct_note": "Because tension and gravity both act on the same object (the lamp), whereas action-reaction pairs must act on two different interacting objects.",
+      "e_en": "Tension and weight both act on the lamp, so they are not a pair. The partners are the lamp on the cord and the cord on the lamp.",
+      "e_tl": "Tension and weight both act on the lamp, so they are not a pair. The partners are the lamp on the cord and the cord on the lamp."
+    },
+    {
+      "id": "s7q12",
+      "session": 7,
+      "correct": 3,
+      "q_en": "A farmer in Barobo uses a rope to pull a wooden sled loaded with harvested corn. The rope exerts a tension force T on the sled. What is the correct action-reaction pair for this tension force?",
+      "q_tl": "A farmer in Barobo uses a rope to pull a wooden sled loaded with harvested corn. The rope exerts a tension force T on the sled. What is the correct action-reaction pair for this tension force?",
+      "a_en": [
+        "Gravity pulls the corn downward toward the center of the Earth.",
+        "The ground pushes upward with a normal force equal to the sled's weight.",
+        "Friction exerts a backward force on the sled runners.",
+        "The sled exerts an equal and opposite tension force T back on the rope/farmer."
+      ],
+      "a_tl": [
+        "Gravity pulls the corn downward toward the center of the Earth.",
+        "The ground pushes upward with a normal force equal to the sled's weight.",
+        "Friction exerts a backward force on the sled runners.",
+        "The sled exerts an equal and opposite tension force T back on the rope/farmer."
+      ],
+      "correct_note": "The sled exerts an equal and opposite tension force T back on the rope/farmer.",
+      "e_en": "The rope pulls the sled; the sled pulls the rope back with the same tension. Gravity and normal force are separate.",
+      "e_tl": "The rope pulls the sled; the sled pulls the rope back with the same tension. Gravity and normal force are separate."
+    },
+    {
+      "id": "s7q13",
+      "session": 7,
+      "correct": 2,
+      "q_en": "When a gymnast hangs stationary from a high bar with both hands, her hands pull downward on the bar. According to the \"A on B, B on A\" rule, what represents the action-reaction pair?",
+      "q_tl": "When a gymnast hangs stationary from a high bar with both hands, her hands pull downward on the bar. According to the \"A on B, B on A\" rule, what represents the action-reaction pair?",
+      "a_en": [
+        "Bar's tension / Gymnast's muscle contraction.",
+        "Gymnast's weight / Bar's normal force.",
+        "Hands pull down on bar / Bar pushes up on hands with equal normal/contact force.",
+        "Gymnast's grip friction / Earth's gravitational pull."
+      ],
+      "a_tl": [
+        "Bar's tension / Gymnast's muscle contraction.",
+        "Gymnast's weight / Bar's normal force.",
+        "Hands pull down on bar / Bar pushes up on hands with equal normal/contact force.",
+        "Gymnast's grip friction / Earth's gravitational pull."
+      ],
+      "correct_note": "Hands pull down on bar / Bar pushes up on hands with equal normal/contact force.",
+      "e_en": "The hands pull the bar down; the bar pushes the hands up. That contact pair supports the gymnast.",
+      "e_tl": "The hands pull the bar down; the bar pushes the hands up. That contact pair supports the gymnast."
+    },
+    {
+      "id": "s7q14",
+      "session": 7,
+      "correct": 3,
+      "q_en": "An electric fan sits on a teacher's desk. The fan blades push air forward. What is the direct reaction force to the blades pushing the air?",
+      "q_tl": "An electric fan sits on a teacher's desk. The fan blades push air forward. What is the direct reaction force to the blades pushing the air?",
+      "a_en": [
+        "The motor pulls electrical current from the outlet.",
+        "Room air temperature drops due to circulation.",
+        "The desk pushes upward against the fan base.",
+        "The air pushes backward against the fan blades with equal magnitude."
+      ],
+      "a_tl": [
+        "The motor pulls electrical current from the outlet.",
+        "Room air temperature drops due to circulation.",
+        "The desk pushes upward against the fan base.",
+        "The air pushes backward against the fan blades with equal magnitude."
+      ],
+      "correct_note": "The air pushes backward against the fan blades with equal magnitude.",
+      "e_en": "The blades push air forward; the air pushes the blades backward. The motor torque is internal.",
+      "e_tl": "The blades push air forward; the air pushes the blades backward. The motor torque is internal."
+    },
+    {
+      "id": "s7q15",
+      "session": 7,
+      "correct": 0,
+      "q_en": "A physics instructor sets up a cart-pulling demonstration in a Surigao del Sur high school. Student 1 pulls a spring scale attached to Student 2. Student 1 reads 45 N on their scale, and Student 2 reads 45 N on their scale. Which analysis correctly explains why both scales read the exact same value?",
+      "q_tl": "A physics instructor sets up a cart-pulling demonstration in a Surigao del Sur high school. Student 1 pulls a spring scale attached to Student 2. Student 1 reads 45 N on their scale, and Student 2 reads 45 N on their scale. Which analysis correctly explains why both scales read the exact same value?",
+      "a_en": [
+        "Tension force in a connecting cord is a single magnitude experienced equally by both interacting ends (Newton's Third Law: pull of 1 on 2 equals pull of 2 on 1).",
+        "Student 1 is stronger, so their scale forced Student 2's scale to match.",
+        "Friction from the school floor artificially inflated Student 2's reading.",
+        "Atmospheric pressure equalizes the internal springs of both devices."
+      ],
+      "a_tl": [
+        "Tension force in a connecting cord is a single magnitude experienced equally by both interacting ends (Newton's Third Law: pull of 1 on 2 equals pull of 2 on 1).",
+        "Student 1 is stronger, so their scale forced Student 2's scale to match.",
+        "Friction from the school floor artificially inflated Student 2's reading.",
+        "Atmospheric pressure equalizes the internal springs of both devices."
+      ],
+      "correct_note": "Tension force in a connecting cord is a single magnitude experienced equally by both interacting ends (Newton's Third Law: pull of 1 on 2 equals pull of 2 on 1).",
+      "e_en": "A taut spring scale transmits one tension magnitude; each end pulls the other with that same force, so both read 45 N.",
+      "e_tl": "A taut spring scale transmits one tension magnitude; each end pulls the other with that same force, so both read 45 N."
+    },
+    {
+      "id": "s7q16",
+      "session": 7,
+      "correct": 1,
+      "q_en": "A wooden crate is pushed across a warehouse floor in Tandag Port, experiencing kinetic friction f_k between the crate bottom and the floor surface. Which of the following represents the complete action-reaction pair for this frictional force?",
+      "q_tl": "A wooden crate is pushed across a warehouse floor in Tandag Port, experiencing kinetic friction f_k between the crate bottom and the floor surface. Which of the following represents the complete action-reaction pair for this frictional force?",
+      "a_en": [
+        "Crate's inertia / Floor's roughness coefficient.",
+        "Crate exerts a backward sliding friction force on the floor / Floor exerts a forward sliding friction force on the crate.",
+        "Gravity acting on the crate / Normal force from the floor.",
+        "Worker's push force / Kinetic friction force f_k."
+      ],
+      "a_tl": [
+        "Crate's inertia / Floor's roughness coefficient.",
+        "Crate exerts a backward sliding friction force on the floor / Floor exerts a forward sliding friction force on the crate.",
+        "Gravity acting on the crate / Normal force from the floor.",
+        "Worker's push force / Kinetic friction force f_k."
+      ],
+      "correct_note": "Crate exerts a backward sliding friction force on the floor / Floor exerts a forward sliding friction force on the crate.",
+      "e_en": "Friction is an interaction between crate and floor: the floor's friction on the crate and the crate's friction on the floor are the pair.",
+      "e_tl": "Friction is an interaction between crate and floor: the floor's friction on the crate and the crate's friction on the floor are the pair."
+    },
+    {
+      "id": "s7q17",
+      "session": 7,
+      "correct": 3,
+      "q_en": "Consider an artificial satellite orbiting Earth in a stable circular orbit. The Earth's gravitational field exerts a centripetal force on the satellite. Applying rigorous force classification, what is the true reaction force to Earth's gravitational pull on the satellite?",
+      "q_tl": "Consider an artificial satellite orbiting Earth in a stable circular orbit. The Earth's gravitational field exerts a centripetal force on the satellite. Applying rigorous force classification, what is the true reaction force to Earth's gravitational pull on the satellite?",
+      "a_en": [
+        "The centrifugal force pushing outward from the orbit center.",
+        "Solar radiation pressure acting on the satellite body.",
+        "The orbital velocity vector tangent to the trajectory path.",
+        "The satellite's gravitational pull on the entire Earth, directed toward the satellite."
+      ],
+      "a_tl": [
+        "The centrifugal force pushing outward from the orbit center.",
+        "Solar radiation pressure acting on the satellite body.",
+        "The orbital velocity vector tangent to the trajectory path.",
+        "The satellite's gravitational pull on the entire Earth, directed toward the satellite."
+      ],
+      "correct_note": "The satellite's gravitational pull on the entire Earth, directed toward the satellite.",
+      "e_en": "The reaction to Earth's pull on the satellite is the satellite's pull on Earth, equal and opposite.",
+      "e_tl": "The reaction to Earth's pull on the satellite is the satellite's pull on Earth, equal and opposite."
+    },
+    {
+      "id": "s7q18",
+      "session": 7,
+      "correct": 2,
+      "q_en": "A heavy iron anchor rests on the seabed of Lagonoy Gulf. Water pressure exerts equal compressive forces on all sides of the anchor. A student claims that water pressure forces form action-reaction pairs. How should this claim be evaluated using Newton's Third Law?",
+      "q_tl": "A heavy iron anchor rests on the seabed of Lagonoy Gulf. Water pressure exerts equal compressive forces on all sides of the anchor. A student claims that water pressure forces form action-reaction pairs. How should this claim be evaluated using Newton's Third Law?",
+      "a_en": [
+        "Correct; Pascal's principle dictates that water pressure automatically generates third-law pairs.",
+        "Incorrect; water pressure is not a force and cannot be analyzed using Newton's laws.",
+        "Incorrect; pressure forces on different sides of an object act on the same body and represent balanced net pressure differentials, whereas third-law pairs always involve two distinct interacting bodies.",
+        "Correct; submerged objects experience balanced reactions from water molecules."
+      ],
+      "a_tl": [
+        "Correct; Pascal's principle dictates that water pressure automatically generates third-law pairs.",
+        "Incorrect; water pressure is not a force and cannot be analyzed using Newton's laws.",
+        "Incorrect; pressure forces on different sides of an object act on the same body and represent balanced net pressure differentials, whereas third-law pairs always involve two distinct interacting bodies.",
+        "Correct; submerged objects experience balanced reactions from water molecules."
+      ],
+      "correct_note": "Incorrect; pressure forces on different sides of an object act on the same body and represent balanced net pressure differentials, whereas third-law pairs always involve two distinct interacting bodies.",
+      "e_en": "Pressure forces on different faces act on the same anchor, so they are not third-law pairs; the pair for each water molecule is the anchor pushing back on the water.",
+      "e_tl": "Pressure forces on different faces act on the same anchor, so they are not third-law pairs; the pair for each water molecule is the anchor pushing back on the water."
+    },
+    {
+      "id": "s7q19",
+      "session": 7,
+      "correct": 3,
+      "q_en": "During a tug-of-war competition during a municipal fiesta in Surigao del Sur, Team A and Team B pull fiercely on opposite ends of a hemp rope. At a specific instant, the rope remains completely stationary between them. Which statement accurately identifies the force pairs acting at the rope's center?",
+      "q_tl": "During a tug-of-war competition during a municipal fiesta in Surigao del Sur, Team A and Team B pull fiercely on opposite ends of a hemp rope. At a specific instant, the rope remains completely stationary between them. Which statement accurately identifies the force pairs acting at the rope's center?",
+      "a_en": [
+        "Tension in the rope cancels out all external interactions.",
+        "Friction from the grass acts as the reaction force to both teams.",
+        "Team A's pull and Team B's pull form a direct action-reaction pair because they act in opposite directions.",
+        "The pull of Team A on the rope and the pull of the rope on Team A form one third-law pair; the pull of Team B on the rope and the pull of the rope on Team B form a second distinct third-law pair."
+      ],
+      "a_tl": [
+        "Tension in the rope cancels out all external interactions.",
+        "Friction from the grass acts as the reaction force to both teams.",
+        "Team A's pull and Team B's pull form a direct action-reaction pair because they act in opposite directions.",
+        "The pull of Team A on the rope and the pull of the rope on Team A form one third-law pair; the pull of Team B on the rope and the pull of the rope on Team B form a second distinct third-law pair."
+      ],
+      "correct_note": "The pull of Team A on the rope and the pull of the rope on Team A form one third-law pair; the pull of Team B on the rope and the pull of the rope on Team B form a second distinct third-law pair.",
+      "e_en": "There are two separate pairs: A-rope and B-rope. Team A's pull and Team B's pull are not a pair because they act on the same rope.",
+      "e_tl": "There are two separate pairs: A-rope and B-rope. Team A's pull and Team B's pull are not a pair because they act on the same rope."
+    },
+    {
+      "id": "s7q20",
+      "session": 7,
+      "correct": 0,
+      "q_en": "A car accelerates forward along a straight provincial road. A novice physics student writes down four force pairs: (1) Engine force and air resistance, (2) Normal force and gravity, (3) Tire-road static friction and road-tire static friction, (4) Brake pad normal force and rotor normal force. Using the \"A on B, B on A\" test and force type classification, which pairs are VALID Newton's Third Law action-reaction pairs?",
+      "q_tl": "A car accelerates forward along a straight provincial road. A novice physics student writes down four force pairs: (1) Engine force and air resistance, (2) Normal force and gravity, (3) Tire-road static friction and road-tire static friction, (4) Brake pad normal force and rotor normal force. Using the \"A on B, B on A\" test and force type classification, which pairs are VALID Newton's Third Law action-reaction pairs?",
+      "a_en": [
+        "Pairs (3) and (4) only, because they involve two distinct objects interacting with the exact same type of force.",
+        "Pairs (1) and (2) only, because they balance the car's motion.",
+        "All four pairs are valid third-law interactions.",
+        "None of the pairs are valid because the car is accelerating."
+      ],
+      "a_tl": [
+        "Pairs (3) and (4) only, because they involve two distinct objects interacting with the exact same type of force.",
+        "Pairs (1) and (2) only, because they balance the car's motion.",
+        "All four pairs are valid third-law interactions.",
+        "None of the pairs are valid because the car is accelerating."
+      ],
+      "correct_note": "Pairs (3) and (4) only, because they involve two distinct objects interacting with the exact same type of force.",
+      "e_en": "Pairs (3) and (4) each involve the same interaction type on two different bodies. Engine force/air resistance and normal/gravity are not pairs of the same interaction.",
+      "e_tl": "Pairs (3) and (4) each involve the same interaction type on two different bodies. Engine force/air resistance and normal/gravity are not pairs of the same interaction."
+    },
+    {
+      "id": "s8q1",
+      "session": 8,
+      "correct": 3,
+      "q_en": "When constructing Free-Body Diagrams (FBDs) for two interacting objects (Object A and Object B), why must you draw separate diagrams for each object?",
+      "q_tl": "When constructing Free-Body Diagrams (FBDs) for two interacting objects (Object A and Object B), why must you draw separate diagrams for each object?",
+      "a_en": [
+        "Because vector arrows cannot point in opposite directions on one page.",
+        "Because drawing them together cancels out gravity.",
+        "Because Newton's First Law requires separate paper for each mass.",
+        "Because action and reaction forces act on different bodies; placing them on the same FBD violates isolation principles."
+      ],
+      "a_tl": [
+        "Because vector arrows cannot point in opposite directions on one page.",
+        "Because drawing them together cancels out gravity.",
+        "Because Newton's First Law requires separate paper for each mass.",
+        "Because action and reaction forces act on different bodies; placing them on the same FBD violates isolation principles."
+      ],
+      "correct_note": "Because action and reaction forces act on different bodies; placing them on the same FBD violates isolation principles.",
+      "e_en": "An FBD isolates one body, so it shows only forces on that body. A third-law partner belongs on the other body's diagram.",
+      "e_tl": "An FBD isolates one body, so it shows only forces on that body. A third-law partner belongs on the other body's diagram."
+    },
+    {
+      "id": "s8q2",
+      "session": 8,
+      "correct": 0,
+      "q_en": "In a vector force diagram, what do the length and orientation of an arrow represent respectively?",
+      "q_tl": "In a vector force diagram, what do the length and orientation of an arrow represent respectively?",
+      "a_en": [
+        "Relative magnitude (strength) and direction of the force vector.",
+        "Friction coefficient and surface temperature.",
+        "Acceleration rate and time duration.",
+        "Object mass and velocity."
+      ],
+      "a_tl": [
+        "Relative magnitude (strength) and direction of the force vector.",
+        "Friction coefficient and surface temperature.",
+        "Acceleration rate and time duration.",
+        "Object mass and velocity."
+      ],
+      "correct_note": "Relative magnitude (strength) and direction of the force vector.",
+      "e_en": "Arrow length encodes relative magnitude, and the arrow's direction encodes the force's direction.",
+      "e_tl": "Arrow length encodes relative magnitude, and the arrow's direction encodes the force's direction."
+    },
+    {
+      "id": "s8q3",
+      "session": 8,
+      "correct": 1,
+      "q_en": "At Tagbina Market, a passenger pushes a heavy Canter truck with 500 N, and the truck simultaneously pushes the passenger back with 500 N. How do the magnitudes of these two impact forces compare?",
+      "q_tl": "At Tagbina Market, a passenger pushes a heavy Canter truck with 500 N, and the truck simultaneously pushes the passenger back with 500 N. How do the magnitudes of these two impact forces compare?",
+      "a_en": [
+        "The truck's push is much greater because of its massive weight.",
+        "They are exactly equal in magnitude (500 N each).",
+        "Both forces are zero because the truck is parked.",
+        "The passenger's push is greater because they initiated contact."
+      ],
+      "a_tl": [
+        "The truck's push is much greater because of its massive weight.",
+        "They are exactly equal in magnitude (500 N each).",
+        "Both forces are zero because the truck is parked.",
+        "The passenger's push is greater because they initiated contact."
+      ],
+      "correct_note": "They are exactly equal in magnitude (500 N each).",
+      "e_en": "The contact is one interaction; each body pushes the other with 500 N, so the magnitudes are equal.",
+      "e_tl": "The contact is one interaction; each body pushes the other with 500 N, so the magnitudes are equal."
+    },
+    {
+      "id": "s8q4",
+      "session": 8,
+      "correct": 3,
+      "q_en": "What does proper subscript notation (e.g., F_passenger on truck and F_truck on passenger) allow a physics student to trace accurately?",
+      "q_tl": "What does proper subscript notation (e.g., F_passenger on truck and F_truck on passenger) allow a physics student to trace accurately?",
+      "a_en": [
+        "The fuel efficiency of the vehicle.",
+        "The scalar energy loss due to sound waves.",
+        "The exact air temperature during the event.",
+        "The distinct interaction pairs and the specific object experiencing each force."
+      ],
+      "a_tl": [
+        "The fuel efficiency of the vehicle.",
+        "The scalar energy loss due to sound waves.",
+        "The exact air temperature during the event.",
+        "The distinct interaction pairs and the specific object experiencing each force."
+      ],
+      "correct_note": "The distinct interaction pairs and the specific object experiencing each force.",
+      "e_en": "Subscripts name the agent and the receiver, so a reader can see which body each force acts on and match its partner.",
+      "e_tl": "Subscripts name the agent and the receiver, so a reader can see which body each force acts on and match its partner."
+    },
+    {
+      "id": "s8q5",
+      "session": 8,
+      "correct": 3,
+      "q_en": "Consider a habal-habal accelerating along Barobo trails where the tire pushes the mud backward with 500 N, and the mud pushes the tire forward with 500 N. Which law governs why the vehicle accelerates forward despite these opposing interactions?",
+      "q_tl": "Consider a habal-habal accelerating along Barobo trails where the tire pushes the mud backward with 500 N, and the mud pushes the tire forward with 500 N. Which law governs why the vehicle accelerates forward despite these opposing interactions?",
+      "a_en": [
+        "Newton's Third Law action-reaction cancellation.",
+        "The law of universal gravitation.",
+        "Archimedes' principle of buoyancy.",
+        "Newton's Second Law applied to the net force acting on the motorcycle alone (F_net = ma)."
+      ],
+      "a_tl": [
+        "Newton's Third Law action-reaction cancellation.",
+        "The law of universal gravitation.",
+        "Archimedes' principle of buoyancy.",
+        "Newton's Second Law applied to the net force acting on the motorcycle alone (F_net = ma)."
+      ],
+      "correct_note": "Newton's Second Law applied to the net force acting on the motorcycle alone (F_net = ma).",
+      "e_en": "The third-law pair does not cancel because the forces are on different bodies. The motorcycle accelerates according to the net force on it, F = ma.",
+      "e_tl": "The third-law pair does not cancel because the forces are on different bodies. The motorcycle accelerates according to the net force on it, F = ma."
+    },
+    {
+      "id": "s8q6",
+      "session": 8,
+      "correct": 3,
+      "q_en": "At Bislig Eco-Park, a tourist and harness of combined mass 60 kg experience a gravitational pull (weight) of 588 N downward on a zipline. What supporting upward cable tension is required for vertical equilibrium?",
+      "q_tl": "At Bislig Eco-Park, a tourist and harness of combined mass 60 kg experience a gravitational pull (weight) of 588 N downward on a zipline. What supporting upward cable tension is required for vertical equilibrium?",
+      "a_en": [
+        "9.8 N upward.",
+        "0 N because ziplines do not support weight.",
+        "35,280 N upward.",
+        "588 N upward."
+      ],
+      "a_tl": [
+        "9.8 N upward.",
+        "0 N because ziplines do not support weight.",
+        "35,280 N upward.",
+        "588 N upward."
+      ],
+      "correct_note": "588 N upward.",
+      "e_en": "For vertical equilibrium the upward tension must balance the 588 N weight, so T = 588 N.",
+      "e_tl": "For vertical equilibrium the upward tension must balance the 588 N weight, so T = 588 N."
+    },
+    {
+      "id": "s8q7",
+      "session": 8,
+      "correct": 1,
+      "q_en": "When sketching force vectors in an FBD, what is the effective and visual objective emphasized in force diagram analysis?",
+      "q_tl": "When sketching force vectors in an FBD, what is the effective and visual objective emphasized in force diagram analysis?",
+      "a_en": [
+        "Omitting coordinate axes to save drawing time.",
+        "Displaying precision, neatness, and visual clarity when constructing physical phenomena.",
+        "Using as many bright colors as possible regardless of scale.",
+        "Drawing all force arrows of identical length regardless of magnitude."
+      ],
+      "a_tl": [
+        "Omitting coordinate axes to save drawing time.",
+        "Displaying precision, neatness, and visual clarity when constructing physical phenomena.",
+        "Using as many bright colors as possible regardless of scale.",
+        "Drawing all force arrows of identical length regardless of magnitude."
+      ],
+      "correct_note": "Displaying precision, neatness, and visual clarity when constructing physical phenomena.",
+      "e_en": "A force diagram should be precise, neat and clear: labelled arrows with lengths proportional to the magnitudes.",
+      "e_tl": "A force diagram should be precise, neat and clear: labelled arrows with lengths proportional to the magnitudes."
+    },
+    {
+      "id": "s8q8",
+      "session": 8,
+      "correct": 1,
+      "q_en": "Referring to the Tagbina Market scenario where a 60 kg passenger and a 6000 kg truck experience a mutual impact force of 500 N, calculate the acceleration of the passenger (a_p = F / m_p).",
+      "q_tl": "Referring to the Tagbina Market scenario where a 60 kg passenger and a 6000 kg truck experience a mutual impact force of 500 N, calculate the acceleration of the passenger (a_p = F / m_p).",
+      "a_en": [
+        "500 m/s² downward.",
+        "8.33 m/s² backward (rapid acceleration).",
+        "9.8 m/s² upward.",
+        "0.083 m/s² forward."
+      ],
+      "a_tl": [
+        "500 m/s² downward.",
+        "8.33 m/s² backward (rapid acceleration).",
+        "9.8 m/s² upward.",
+        "0.083 m/s² forward."
+      ],
+      "correct_note": "8.33 m/s² backward (rapid acceleration).",
+      "e_en": "a = F/m = 500/60 = 8.33 m/s². The passenger's small mass gives a large acceleration in the direction of the truck's push.",
+      "e_tl": "a = F/m = 500/60 = 8.33 m/s². The passenger's small mass gives a large acceleration in the direction of the truck's push."
+    },
+    {
+      "id": "s8q9",
+      "session": 8,
+      "correct": 0,
+      "q_en": "Using the same Tagbina Market data (impact force of 500 N on a 6000 kg truck), calculate the acceleration of the truck (a_t = F / m_t).",
+      "q_tl": "Using the same Tagbina Market data (impact force of 500 N on a 6000 kg truck), calculate the acceleration of the truck (a_t = F / m_t).",
+      "a_en": [
+        "0.083 m/s² forward (negligible acceleration).",
+        "6000 m/s² downward.",
+        "8.33 m/s² backward.",
+        "500 m/s² forward."
+      ],
+      "a_tl": [
+        "0.083 m/s² forward (negligible acceleration).",
+        "6000 m/s² downward.",
+        "8.33 m/s² backward.",
+        "500 m/s² forward."
+      ],
+      "correct_note": "0.083 m/s² forward (negligible acceleration).",
+      "e_en": "a = F/m = 500/6000 = 0.083 m/s². The same force gives the much heavier truck a much smaller acceleration.",
+      "e_tl": "a = F/m = 500/6000 = 0.083 m/s². The same force gives the much heavier truck a much smaller acceleration."
+    },
+    {
+      "id": "s8q10",
+      "session": 8,
+      "correct": 2,
+      "q_en": "On Barobo muddy trails, a motorcycle and driver with a combined mass of 250 kg experience a forward reaction force of 500 N from the mud (assuming negligible rolling resistance). What is the resulting acceleration of the motorcycle?",
+      "q_tl": "On Barobo muddy trails, a motorcycle and driver with a combined mass of 250 kg experience a forward reaction force of 500 N from the mud (assuming negligible rolling resistance). What is the resulting acceleration of the motorcycle?",
+      "a_en": [
+        "0.5 m/s² backward.",
+        "125,000 m/s² forward.",
+        "2 m/s² forward.",
+        "9.8 m/s² downward."
+      ],
+      "a_tl": [
+        "0.5 m/s² backward.",
+        "125,000 m/s² forward.",
+        "2 m/s² forward.",
+        "9.8 m/s² downward."
+      ],
+      "correct_note": "2 m/s² forward.",
+      "e_en": "a = F/m = 500/250 = 2 m/s² forward; the mud's reaction is the net driving force.",
+      "e_tl": "a = F/m = 500/250 = 2 m/s² forward; the mud's reaction is the net driving force."
+    },
+    {
+      "id": "s8q11",
+      "session": 8,
+      "correct": 0,
+      "q_en": "Why does a muddy road in Barobo cause tires to spin uselessly compared to dry concrete pavement?",
+      "q_tl": "Why does a muddy road in Barobo cause tires to spin uselessly compared to dry concrete pavement?",
+      "a_en": [
+        "Loose mud cannot provide sufficient static friction reaction (500 N) for the tire to push against, causing acceleration to drop.",
+        "Mud increases the mass of the motorcycle infinitely.",
+        "Third-law forces stop operating in wet conditions.",
+        "Gravity becomes inverted in muddy environments."
+      ],
+      "a_tl": [
+        "Loose mud cannot provide sufficient static friction reaction (500 N) for the tire to push against, causing acceleration to drop.",
+        "Mud increases the mass of the motorcycle infinitely.",
+        "Third-law forces stop operating in wet conditions.",
+        "Gravity becomes inverted in muddy environments."
+      ],
+      "correct_note": "Loose mud cannot provide sufficient static friction reaction (500 N) for the tire to push against, causing acceleration to drop.",
+      "e_en": "The mud cannot supply enough static friction for the tire to push against, so the reaction force (and acceleration) is smaller than on concrete.",
+      "e_tl": "The mud cannot supply enough static friction for the tire to push against, so the reaction force (and acceleration) is smaller than on concrete."
+    },
+    {
+      "id": "s8q12",
+      "session": 8,
+      "correct": 0,
+      "q_en": "At Bislig Eco-Park zipline, what component of forces causes the tourist and trolley to accelerate down the sloping cable path?",
+      "q_tl": "At Bislig Eco-Park zipline, what component of forces causes the tourist and trolley to accelerate down the sloping cable path?",
+      "a_en": [
+        "The parallel component of gravity along the slope (W sin(θ)) minus air resistance.",
+        "The total perpendicular normal force.",
+        "The complete absence of gravitational interaction.",
+        "Magnetic repulsion from the waterfall below."
+      ],
+      "a_tl": [
+        "The parallel component of gravity along the slope (W sin(θ)) minus air resistance.",
+        "The total perpendicular normal force.",
+        "The complete absence of gravitational interaction.",
+        "Magnetic repulsion from the waterfall below."
+      ],
+      "correct_note": "The parallel component of gravity along the slope (W sin(θ)) minus air resistance.",
+      "e_en": "Only the component of weight along the cable, W sin θ, accelerates the trolley; the perpendicular component is balanced by the cable.",
+      "e_tl": "Only the component of weight along the cable, W sin θ, accelerates the trolley; the perpendicular component is balanced by the cable."
+    },
+    {
+      "id": "s8q13",
+      "session": 8,
+      "correct": 3,
+      "q_en": "When analyzing the trolley-cable interaction at Bislig Eco-Park, the trolley pulls the cable down with 588 N, and the cable pulls the trolley up with 588 N. What do these two vectors represent?",
+      "q_tl": "When analyzing the trolley-cable interaction at Bislig Eco-Park, the trolley pulls the cable down with 588 N, and the cable pulls the trolley up with 588 N. What do these two vectors represent?",
+      "a_en": [
+        "Centripetal acceleration vectors.",
+        "Frictional drag coefficients.",
+        "Balanced forces acting on a single stationary object.",
+        "An action-reaction force pair acting on two different bodies (trolley and cable)."
+      ],
+      "a_tl": [
+        "Centripetal acceleration vectors.",
+        "Frictional drag coefficients.",
+        "Balanced forces acting on a single stationary object.",
+        "An action-reaction force pair acting on two different bodies (trolley and cable)."
+      ],
+      "correct_note": "An action-reaction force pair acting on two different bodies (trolley and cable).",
+      "e_en": "The trolley-cable pull is one interaction: the trolley pulls the cable down and the cable pulls the trolley up with the same 588 N.",
+      "e_tl": "The trolley-cable pull is one interaction: the trolley pulls the cable down and the cable pulls the trolley up with the same 588 N."
+    },
+    {
+      "id": "s8q14",
+      "session": 8,
+      "correct": 3,
+      "q_en": "If a student draws an FBD for a falling object and includes both the Earth's gravity on the object AND the object's gravity on the Earth in the same single diagram, what fundamental rule of FBD construction has been violated?",
+      "q_tl": "If a student draws an FBD for a falling object and includes both the Earth's gravity on the object AND the object's gravity on the Earth in the same single diagram, what fundamental rule of FBD construction has been violated?",
+      "a_en": [
+        "Using metric units instead of imperial units.",
+        "Drawing vector arrows with sharp arrowheads.",
+        "Failing to include atmospheric pressure in Newtons.",
+        "Isolating a single object; action and reaction forces must never be placed on the same FBD because they act on different bodies."
+      ],
+      "a_tl": [
+        "Using metric units instead of imperial units.",
+        "Drawing vector arrows with sharp arrowheads.",
+        "Failing to include atmospheric pressure in Newtons.",
+        "Isolating a single object; action and reaction forces must never be placed on the same FBD because they act on different bodies."
+      ],
+      "correct_note": "Isolating a single object; action and reaction forces must never be placed on the same FBD because they act on different bodies.",
+      "e_en": "An FBD must isolate one body. Earth's pull on the object belongs on the object's diagram; the object's pull on Earth belongs on Earth's diagram.",
+      "e_tl": "An FBD must isolate one body. Earth's pull on the object belongs on the object's diagram; the object's pull on Earth belongs on Earth's diagram."
+    },
+    {
+      "id": "s8q15",
+      "session": 8,
+      "correct": 1,
+      "q_en": "A 75 kg logger in Tandag pushes against a stationary 1500 kg log loader with 300 N of force. Comparing their FBDs and resulting kinematics, which conclusion is rigorously correct?",
+      "q_tl": "A 75 kg logger in Tandag pushes against a stationary 1500 kg log loader with 300 N of force. Comparing their FBDs and resulting kinematics, which conclusion is rigorously correct?",
+      "a_en": [
+        "Both experience identical accelerations because forces are equal.",
+        "Both experience 300 N of force, but the logger accelerates at 4 m/s² while the loader accelerates at 0.2 m/s² due to mass inversion.",
+        "The loader experiences 300 N while the logger experiences 6000 N.",
+        "The loader accelerates faster because it is made of heavy steel."
+      ],
+      "a_tl": [
+        "Both experience identical accelerations because forces are equal.",
+        "Both experience 300 N of force, but the logger accelerates at 4 m/s² while the loader accelerates at 0.2 m/s² due to mass inversion.",
+        "The loader experiences 300 N while the logger experiences 6000 N.",
+        "The loader accelerates faster because it is made of heavy steel."
+      ],
+      "correct_note": "Both experience 300 N of force, but the logger accelerates at 4 m/s² while the loader accelerates at 0.2 m/s² due to mass inversion.",
+      "e_en": "Both feel 300 N, but a = F/m: the 75 kg logger gets 4 m/s² and the 1500 kg loader gets 0.2 m/s².",
+      "e_tl": "Both feel 300 N, but a = F/m: the 75 kg logger gets 4 m/s² and the 1500 kg loader gets 0.2 m/s²."
+    },
+    {
+      "id": "s8q16",
+      "session": 8,
+      "correct": 3,
+      "q_en": "In a vector force diagram resolving forces on an inclined zipline at Bislig Eco-Park (θ = 15°), a combined mass of 60 kg (W = 588 N) slides down. What is the magnitude of the parallel driving force (F_parallel = W sin(θ))? (Given sin(15°) ≈ 0.2588)",
+      "q_tl": "In a vector force diagram resolving forces on an inclined zipline at Bislig Eco-Park (θ = 15°), a combined mass of 60 kg (W = 588 N) slides down. What is the magnitude of the parallel driving force (F_parallel = W sin(θ))? (Given sin(15°) ≈ 0.2588)",
+      "a_en": [
+        "567.8 N perpendicular.",
+        "0.0 N in equilibrium.",
+        "588.0 N vertically.",
+        "Approximately 152.2 N down the slope."
+      ],
+      "a_tl": [
+        "567.8 N perpendicular.",
+        "0.0 N in equilibrium.",
+        "588.0 N vertically.",
+        "Approximately 152.2 N down the slope."
+      ],
+      "correct_note": "Approximately 152.2 N down the slope.",
+      "e_en": "F_parallel = W sin 15° = 588 × 0.2588 ≈ 152.2 N down the slope.",
+      "e_tl": "F_parallel = W sin 15° = 588 × 0.2588 ≈ 152.2 N down the slope."
+    },
+    {
+      "id": "s8q17",
+      "session": 8,
+      "correct": 0,
+      "q_en": "Two blocks (Block A: m₁ = 10 kg, Block B: m₂ = 30 kg) rest on a frictionless surface in Tandag, connected by a light string. A horizontal force of 120 N is pulled on Block B. What is the tension T in the connecting string?",
+      "q_tl": "Two blocks (Block A: m₁ = 10 kg, Block B: m₂ = 30 kg) rest on a frictionless surface in Tandag, connected by a light string. A horizontal force of 120 N is pulled on Block B. What is the tension T in the connecting string?",
+      "a_en": [
+        "30 N",
+        "90 N",
+        "40 N",
+        "120 N"
+      ],
+      "a_tl": [
+        "30 N",
+        "90 N",
+        "40 N",
+        "120 N"
+      ],
+      "correct_note": "30 N",
+      "e_en": "The system accelerates at a = 120/40 = 3 m/s²; the string only has to accelerate the 10 kg block, so T = 10 × 3 = 30 N.",
+      "e_tl": "The system accelerates at a = 120/40 = 3 m/s²; the string only has to accelerate the 10 kg block, so T = 10 × 3 = 30 N."
+    },
+    {
+      "id": "s8q18",
+      "session": 8,
+      "correct": 2,
+      "q_en": "A heavy crate of abaca fiber (m = 100 kg) is towed across a warehouse floor in Tandag Port with a horizontal force of 400 N. If the coefficient of kinetic friction is μₖ = 0.3 (g = 9.8 m/s²), what is the net force and resulting acceleration on the crate?",
+      "q_tl": "A heavy crate of abaca fiber (m = 100 kg) is towed across a warehouse floor in Tandag Port with a horizontal force of 400 N. If the coefficient of kinetic friction is μₖ = 0.3 (g = 9.8 m/s²), what is the net force and resulting acceleration on the crate?",
+      "a_en": [
+        "Net force = 294 N; Acceleration = 2.94 m/s² forward.",
+        "Net force = 0 N; Acceleration = 0 m/s².",
+        "Net force = 106 N; Acceleration = 1.06 m/s² forward.",
+        "Net force = 400 N; Acceleration = 4.00 m/s² forward."
+      ],
+      "a_tl": [
+        "Net force = 294 N; Acceleration = 2.94 m/s² forward.",
+        "Net force = 0 N; Acceleration = 0 m/s².",
+        "Net force = 106 N; Acceleration = 1.06 m/s² forward.",
+        "Net force = 400 N; Acceleration = 4.00 m/s² forward."
+      ],
+      "correct_note": "Net force = 106 N; Acceleration = 1.06 m/s² forward.",
+      "e_en": "Friction = μmg = 0.3 × 100 × 9.8 = 294 N; net = 400 − 294 = 106 N; a = 106/100 = 1.06 m/s².",
+      "e_tl": "Friction = μmg = 0.3 × 100 × 9.8 = 294 N; net = 400 − 294 = 106 N; a = 106/100 = 1.06 m/s²."
+    },
+    {
+      "id": "s8q19",
+      "session": 8,
+      "correct": 2,
+      "q_en": "An elevator carrying passengers in a Surigao del Sur commercial building has a total mass of 1000 kg. If the elevator cable pulls upward with a tension of 11,800 N (g = 9.8 m/s²), what is the acceleration of the elevator?",
+      "q_tl": "An elevator carrying passengers in a Surigao del Sur commercial building has a total mass of 1000 kg. If the elevator cable pulls upward with a tension of 11,800 N (g = 9.8 m/s²), what is the acceleration of the elevator?",
+      "a_en": [
+        "1.8 m/s² downward.",
+        "9.8 m/s² upward.",
+        "2.0 m/s² upward.",
+        "0.0 m/s² (constant velocity)."
+      ],
+      "a_tl": [
+        "1.8 m/s² downward.",
+        "9.8 m/s² upward.",
+        "2.0 m/s² upward.",
+        "0.0 m/s² (constant velocity)."
+      ],
+      "correct_note": "2.0 m/s² upward.",
+      "e_en": "Net upward force = 11,800 − 9,800 = 2,000 N; a = 2,000/1,000 = 2.0 m/s² upward.",
+      "e_tl": "Net upward force = 11,800 − 9,800 = 2,000 N; a = 2,000/1,000 = 2.0 m/s² upward."
+    },
+    {
+      "id": "s8q20",
+      "session": 8,
+      "correct": 2,
+      "q_en": "A physics student analyzes a multi-body system in Barobo: a tractor (M = 2000 kg) pulls a trailer (m = 500 kg) with a forward engine force of 10,000 N against a total rolling friction of 2500 N. Treating the tractor-trailer as a coupled system, what is the tension force T in the rigid hitch connecting the tractor to the trailer (ignoring trailer friction)?",
+      "q_tl": "A physics student analyzes a multi-body system in Barobo: a tractor (M = 2000 kg) pulls a trailer (m = 500 kg) with a forward engine force of 10,000 N against a total rolling friction of 2500 N. Treating the tractor-trailer as a coupled system, what is the tension force T in the rigid hitch connecting the tractor to the trailer (ignoring trailer friction)?",
+      "a_en": [
+        "10,000 N",
+        "5000 N",
+        "2500 N",
+        "7500 N"
+      ],
+      "a_tl": [
+        "10,000 N",
+        "5000 N",
+        "2500 N",
+        "7500 N"
+      ],
+      "correct_note": "2500 N",
+      "e_en": "The coupled system accelerates at a = (10,000 − 2,500)/2,500 = 3 m/s². The hitch only pulls the 500 kg trailer, so T = 500 × 3 = 1,500 N. No option matches; the keyed 2,500 N is inconsistent with the given data.",
+      "e_tl": "The coupled system accelerates at a = (10,000 − 2,500)/2,500 = 3 m/s². The hitch only pulls the 500 kg trailer, so T = 500 × 3 = 1,500 N. No option matches; the keyed 2,500 N is inconsistent with the given data."
+    },
+    {
+      "id": "s2q16",
+      "session": 2,
+      "correct": 1,
+      "q_en": "In a force vector diagram, what does the LENGTH of an arrow show?",
+      "q_tl": "In a force vector diagram, what does the LENGTH of an arrow show?",
+      "a_en": [
+        "The mass of the object",
+        "The magnitude (size or strength) of the force",
+        "The temperature of the surface",
+        "The color of the object"
+      ],
+      "a_tl": [
+        "The mass of the object",
+        "The magnitude (size or strength) of the force",
+        "The temperature of the surface",
+        "The color of the object"
+      ],
+      "correct_note": "Longer vector arrows represent stronger forces; shorter arrows represent weaker forces.",
+      "e_en": "Longer vector arrows represent stronger forces; shorter arrows represent weaker forces.",
+      "e_tl": "Longer vector arrows represent stronger forces; shorter arrows represent weaker forces."
+    },
+    {
+      "id": "s2q17",
+      "session": 2,
+      "correct": 2,
+      "q_en": "[Vector Diagram] Two students push a heavy box in the SAME direction across a classroom in Maglambing: Student A pushes right with 25 N, and Student B pushes right with 35 N, while floor friction pushes left with 15 N. What is the net force?",
+      "q_tl": "[Vector Diagram] Two students push a heavy box in the SAME direction across a classroom in Maglambing: Student A pushes right with 25 N, and Student B pushes right with 35 N, while floor friction pushes left with 15 N. What is the net force?",
+      "a_en": [
+        "75 N to the right",
+        "60 N to the right",
+        "45 N to the right",
+        "10 N to the left"
+      ],
+      "a_tl": [
+        "75 N to the right",
+        "60 N to the right",
+        "45 N to the right",
+        "10 N to the left"
+      ],
+      "correct_note": "Combine rightward forces (25 N + 35 N = 60 N) and subtract leftward friction (60 N - 15 N = 45 N to the right).",
+      "e_en": "Combine rightward forces (25 N + 35 N = 60 N) and subtract leftward friction (60 N - 15 N = 45 N to the right).",
+      "e_tl": "Combine rightward forces (25 N + 35 N = 60 N) and subtract leftward friction (60 N - 15 N = 45 N to the right)."
+    },
+    {
+      "id": "s2q18",
+      "session": 2,
+      "correct": 1,
+      "q_en": "[Vector Diagram] During a school Tug-of-War in Tandag, Team Blue pulls LEFT with 240 N while Team Red pulls RIGHT with 215 N. What is the net force and direction of the rope?",
+      "q_tl": "[Vector Diagram] During a school Tug-of-War in Tandag, Team Blue pulls LEFT with 240 N while Team Red pulls RIGHT with 215 N. What is the net force and direction of the rope?",
+      "a_en": [
+        "455 N to the left",
+        "25 N to the left",
+        "25 N to the right",
+        "0 N (equilibrium)"
+      ],
+      "a_tl": [
+        "455 N to the left",
+        "25 N to the left",
+        "25 N to the right",
+        "0 N (equilibrium)"
+      ],
+      "correct_note": "240 N (left) - 215 N (right) = 25 N net force to the left.",
+      "e_en": "240 N (left) - 215 N (right) = 25 N net force to the left.",
+      "e_tl": "240 N (left) - 215 N (right) = 25 N net force to the left."
+    },
+    {
+      "id": "s2q19",
+      "session": 2,
+      "correct": 1,
+      "q_en": "In the Net Force & Vector Lab, a cart is moving right with a 20 N push and 20 N friction. If you reduce the push force to 10 N while friction stays at 20 N, what happens next?",
+      "q_tl": "In the Net Force & Vector Lab, a cart is moving right with a 20 N push and 20 N friction. If you reduce the push force to 10 N while friction stays at 20 N, what happens next?",
+      "a_en": [
+        "The cart immediately reverses direction to the left.",
+        "The cart continues moving right while slowing down because the net force is 10 N to the left.",
+        "The cart keeps moving right at the same constant speed.",
+        "The cart stops instantaneously."
+      ],
+      "a_tl": [
+        "The cart immediately reverses direction to the left.",
+        "The cart continues moving right while slowing down because the net force is 10 N to the left.",
+        "The cart keeps moving right at the same constant speed.",
+        "The cart stops instantaneously."
+      ],
+      "correct_note": "A 10 N net force opposing the rightward motion causes the moving cart to decelerate while still moving right.",
+      "e_en": "A 10 N net force opposing the rightward motion causes the moving cart to decelerate while still moving right.",
+      "e_tl": "A 10 N net force opposing the rightward motion causes the moving cart to decelerate while still moving right."
+    },
+    {
+      "id": "s2q20",
+      "session": 2,
+      "correct": 1,
+      "q_en": "A tennis ball travels toward a player and is struck by a racket at a 45° angle. Which statement best explains why both the ball's speed and direction change?",
+      "q_tl": "A tennis ball travels toward a player and is struck by a racket at a 45° angle. Which statement best explains why both the ball's speed and direction change?",
+      "a_en": [
+        "The ball's internal inertia changed its path.",
+        "The racket exerted an external unbalanced net force at an angle to the ball's motion.",
+        "Balanced forces acted on the ball during contact.",
+        "Air resistance vanished during the swing."
+      ],
+      "a_tl": [
+        "The ball's internal inertia changed its path.",
+        "The racket exerted an external unbalanced net force at an angle to the ball's motion.",
+        "Balanced forces acted on the ball during contact.",
+        "Air resistance vanished during the swing."
+      ],
+      "correct_note": "An angled external unbalanced force changes both the speed and direction of the ball.",
+      "e_en": "An angled external unbalanced force changes both the speed and direction of the ball.",
+      "e_tl": "An angled external unbalanced force changes both the speed and direction of the ball."
+    },
+    {
+      "id": "s5q16",
+      "session": 5,
+      "correct": 2,
+      "q_en": "In Fnet = ma, what does Fnet represent?",
+      "q_tl": "In Fnet = ma, what does Fnet represent?",
+      "a_en": [
+        "Distance",
+        "Friction only",
+        "Net force",
+        "Speed"
+      ],
+      "a_tl": [
+        "Distance",
+        "Friction only",
+        "Net force",
+        "Speed"
+      ],
+      "correct_note": "Net force",
+      "e_en": "Fnet is the net force: the sum of all the forces acting on the object, in the direction of motion.",
+      "e_tl": "Ang Fnet ang net force: ang kabuuan ng lahat ng puwersang kumikilos sa isang bagay, sa direksyon ng galaw nito."
+    },
+    {
+      "id": "s5q17",
+      "session": 5,
+      "correct": 0,
+      "q_en": "What is the SI unit of mass?",
+      "q_tl": "What is the SI unit of mass?",
+      "a_en": [
+        "Kilogram",
+        "Metre",
+        "Newton",
+        "Second"
+      ],
+      "a_tl": [
+        "Kilogram",
+        "Metre",
+        "Newton",
+        "Second"
+      ],
+      "correct_note": "Kilogram",
+      "e_en": "The SI unit of mass is the kilogram (kg).",
+      "e_tl": "Ang SI unit ng masa ay ang kilogram (kg)."
+    },
+    {
+      "id": "s5q18",
+      "session": 5,
+      "correct": 2,
+      "q_en": "If the same mass experiences a greater net force, what happens to its acceleration?",
+      "q_tl": "If the same mass experiences a greater net force, what happens to its acceleration?",
+      "a_en": [
+        "Acceleration becomes zero.",
+        "Acceleration decreases.",
+        "Acceleration increases.",
+        "Acceleration remains unchanged."
+      ],
+      "a_tl": [
+        "Acceleration becomes zero.",
+        "Acceleration decreases.",
+        "Acceleration increases.",
+        "Acceleration remains unchanged."
+      ],
+      "correct_note": "Acceleration increases.",
+      "e_en": "It increases: with the same mass, a larger net force gives a larger acceleration, because a = F / m.",
+      "e_tl": "Damiin ito: sa parehong masa, mas malaki ang net force, mas malaki ang acceleration, dahil a = F / m."
+    },
+    {
+      "id": "s5q19",
+      "session": 5,
+      "correct": 1,
+      "q_en": "A 3 kg object accelerates at 4 m/s². What is the net force acting on it?",
+      "q_tl": "A 3 kg object accelerates at 4 m/s². What is the net force acting on it?",
+      "a_en": [
+        "1.3 N",
+        "12 N",
+        "24 N",
+        "7 N"
+      ],
+      "a_tl": [
+        "1.3 N",
+        "12 N",
+        "24 N",
+        "7 N"
+      ],
+      "correct_note": "12 N",
+      "e_en": "F = m x a = 3 kg x 4 m/s2 = 12 N.",
+      "e_tl": "F = m x a = 3 kg x 4 m/s2 = 12 N."
+    },
+    {
+      "id": "s5q20",
+      "session": 5,
+      "correct": 0,
+      "q_en": "Two carts have the same mass. Cart A experiences a net force of 10 N, while Cart B experiences a net force of 30 N. How does Cart B's acceleration compare to Cart A's?",
+      "q_tl": "Two carts have the same mass. Cart A experiences a net force of 10 N, while Cart B experiences a net force of 30 N. How does Cart B's acceleration compare to Cart A's?",
+      "a_en": [
+        "Cart B has three times the acceleration of Cart A.",
+        "Cart B has half the acceleration of Cart A.",
+        "Both carts have the same acceleration.",
+        "Cart B has zero acceleration."
+      ],
+      "a_tl": [
+        "Cart B has three times the acceleration of Cart A.",
+        "Cart B has half the acceleration of Cart A.",
+        "Both carts have the same acceleration.",
+        "Cart B has zero acceleration."
+      ],
+      "correct_note": "Cart B has three times the acceleration of Cart A.",
+      "e_en": "Cart B acceleration is three times Cart A acceleration: with the same mass, a = F / m, and 30 N is three times 10 N.",
+      "e_tl": "Tatlong beses ang pagbilis ni Cart B kumpara sa pagbilis ni Cart A: sa parehong masa, a = F / m, at ang 30 N ay tatlong beses ng 10 N."
+    },
+    {
+      "id": "s5q21",
+      "session": 5,
+      "correct": 3,
+      "q_en": "A 24 N net force acts on an 8 kg cart. What is its acceleration?",
+      "q_tl": "A 24 N net force acts on an 8 kg cart. What is its acceleration?",
+      "a_en": [
+        "16 m/s²",
+        "2 m/s²",
+        "32 m/s²",
+        "3 m/s²"
+      ],
+      "a_tl": [
+        "16 m/s²",
+        "2 m/s²",
+        "32 m/s²",
+        "3 m/s²"
+      ],
+      "correct_note": "24 N / 8 kg = 3.0 m/s² (F = ma); correct option D.",
+      "e_en": "Using F = ma: a = F/m = 24 N / 8 kg = 3.0 m/s². The net force of 24 N on an 8 kg cart yields an acceleration of 3.0 m/s².",
+      "e_tl": "Using F = ma: a = F/m = 24 N / 8 kg = 3.0 m/s². The net force of 24 N on an 8 kg cart yields an acceleration of 3.0 m/s²."
+    }
+  ]
+}

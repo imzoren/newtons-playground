@@ -1,0 +1,26 @@
+{
+  "name": "newtons-playground-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers + D1 port of the Newton's Playground backend. Same API contracts, same security rules, new runtime.",
+  "scripts": {
+    "build:assets": "node scripts/build-assets.mjs",
+    "seed": "node scripts/seed-bank.mjs",
+    "create-teacher": "node scripts/create-teacher.mjs",
+    "test": "node --test --test-force-exit --test-concurrency=1 --test-timeout=600000 \"test/*.test.js\"",
+    "dev": "wrangler dev",
+    "deploy": "npm run build:assets && wrangler deploy",
+    "deploy:dry": "npm run build:assets && wrangler deploy --dry-run",
+    "migrate:local": "wrangler d1 migrations apply newtons_playground --local",
+    "migrate:remote": "wrangler d1 migrations apply newtons_playground --remote"
+  },
+  "devDependencies": {
+    "miniflare": "^4.20260730.0",
+    "wrangler": "^4.0.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true
+  }
+}

@@ -1,0 +1,38 @@
+# Wrangler / Node
+node_modules/
+
+# Wrangler's local D1 state and build output. This is a local SQLite database
+# built by `wrangler d1 migrations apply --local`; it must never be committed,
+# and it is NOT backend/tmp/phase3a.db, which this migration does not touch.
+.wrangler/
+
+# Local development variables. Plaintext, working-tree, gitignored.
+# Credentials belong in `wrangler secret put`, not here.
+.dev.vars
+.dev.vars.*
+
+# The generated first-teacher password (scripts/create-teacher output written
+# for the operator). Plaintext, working-tree, gitignored. Never committed,
+# never printed into a report.
+.teacher-secret.local
+
+# Fixtures for the Godot `--e2e-verify` harness, created by
+# `node scripts/make-e2e-fixtures.mjs` against a LIVE server. They hold real
+# class, roster and classroom PINs for a throwaway class, so they are secrets in
+# exactly the way the teacher password is.
+.e2e-fixtures.local.json
+
+# A local copy of every row removed by scripts/cleanup-fixtures.sql, kept as a
+# recovery aid in case a fixture is found to have been misidentified. It contains
+# real credential HASHES and PIN hashes, so it is never committed.
+.fixture-backup-*.local.json
+
+# Generated dashboard bundle. Regenerate with `npm run build:assets` and commit
+# the result - wrangler does not run the build automatically, because a build
+# step that rewrites a tracked file on every deploy makes `git status` useless.
+# src/assets.js is therefore NOT ignored.
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp

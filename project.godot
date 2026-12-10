@@ -1,0 +1,67 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Newton's Playground"
+config/description="Learn. Explore. Accelerate. A 2D educational physics game for Grade 9."
+config/version="1.1"
+run/main_scene="res://scenes/splash/splash.tscn"
+config/features=PackedStringArray("4.7")
+boot_splash/bg_color=Color(0.051, 0.075, 0.176, 1)
+boot_splash/show_image=false
+boot_splash/stretch_mode=0
+config/icon="res://assets/branding/mascot/icon_main_192.png"
+config/np_api_base_url="https://newtons-playground-staging.mondigozoren6.workers.dev"
+
+[autoload]
+
+Router="*res://scripts/core/router.gd"
+SaveStore="*res://scripts/core/save_store.gd"
+Profiles="*res://scripts/core/profiles.gd"
+GameState="*res://scripts/core/game_state.gd"
+AttemptStore="*res://scripts/core/attempt_store.gd"
+LearningActivityStore="*res://scripts/core/learning_activity_store.gd"
+SyncQueue="*res://scripts/core/sync_queue.gd"
+AudioManager="*res://scripts/audio/audio_manager.gd"
+Localization="*res://scripts/core/localization.gd"
+DevTools="*res://scripts/core/dev_tools.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[gui]
+
+theme/custom_theme="res://assets/branding/theme.tres"
+
+[input]
+
+ui_back={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194305,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="compatibility"
+renderer/rendering_method.mobile="compatibility"
+textures/vram_compression/import_etc2_astc=true
+renderer/2d/snap/snap_2d_transforms_to_pixel=false

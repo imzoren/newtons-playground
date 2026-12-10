@@ -1,0 +1,609 @@
+{
+  "_note": "Vocabulary example sentences in English and Filipino, keyed by term id.",
+  "terms": {
+    "s1_inertia": {
+      "example_en": "A passenger keeps moving forward when a bus stops suddenly because of inertia.",
+      "example_tl": "Ang isang passenger ay patuloy na umuusad kapag ang isang bus ay biglang huminto dahil sa inertia."
+    },
+    "s1_inertial": {
+      "example_en": "An inertial frame is one that is not accelerating, so Newton's first law holds in it.",
+      "example_tl": "Ang inertial frame ay isa na hindi bumibilis, kaya nananatili ang Newton's first law dito."
+    },
+    "s1_persistence": {
+      "example_en": "The persistence of the puck's motion on frictionless ice shows Newton's first law.",
+      "example_tl": "Ang pagtitiyaga ng galaw ng pak sa walang frictionless na yelo ay nagpapakita ng Newton's first law."
+    },
+    "s1_impediment": {
+      "example_en": "Friction is an impediment that eventually slows a rolling ball.",
+      "example_tl": "Ang Friction ay isang hadlang na kalaunan ay nagpapabagal sa pag-ikot ball."
+    },
+    "s1_resistance": {
+      "example_en": "Air resistance opposes the motion of a falling leaf.",
+      "example_tl": "Sinasalungat ng Air resistance ang galaw ng nalalagas na dahon."
+    },
+    "s1_stationary": {
+      "example_en": "A book on a table is stationary until an unbalanced force acts on it.",
+      "example_tl": "Ang isang libro sa isang table ay nakatigil hanggang sa isang unbalanced force ay kumilos dito."
+    },
+    "s1_equilibrium": {
+      "example_en": "A hanging lamp is in equilibrium because its weight and the tension balance.",
+      "example_tl": "Ang isang hanging lamp ay nasa equilibrium dahil ang weight at ang tension balanse nito."
+    },
+    "s2_force": {
+      "example_en": "A force is a push or pull, such as a hand pushing a door.",
+      "example_tl": "Ang force ay isang pagtulak o paghila, tulad ng isang kamay na tumutulak sa isang pinto."
+    },
+    "s2_state_of_motion": {
+      "example_en": "A car moving at a steady 50 km/h keeps the same state of motion.",
+      "example_tl": "Ang isang car na gumagalaw sa isang steady 50 km/h ay nagpapanatili ng parehong state of motion."
+    },
+    "s2_balanced_forces": {
+      "example_en": "The two teams pull with equal force, so the rope has balanced forces and does not move.",
+      "example_tl": "Ang dalawang koponan ay humihila nang may katumbas na force, kaya ang rope ay may balanced forces at hindi gumagalaw."
+    },
+    "s2_net_force": {
+      "example_en": "A 10 N push to the right and a 4 N push to the left give a net force of 6 N to the right.",
+      "example_tl": "Isang 10 N itulak sa kanan at isang 4 N na itulak sa kaliwa ay nagbibigay ng net force ng 6 N sa kanan."
+    },
+    "s2_unbalanced_forces": {
+      "example_en": "An unbalanced force changes the cart's motion.",
+      "example_tl": "Binabago ng unbalanced force ang galaw ng cart."
+    },
+    "s2_friction": {
+      "example_en": "Friction between the brake pads and the wheel slows the bicycle.",
+      "example_tl": "Ang Friction sa pagitan ng mga brake pad at ng gulong ay nagpapabagal sa bicycle."
+    },
+    "s3_acceleration": {
+      "example_en": "A car speeding up from 0 to 20 m/s in 5 s has an acceleration of 4 m/s2.",
+      "example_tl": "Ang isang car na bumibilis mula sa 0 hanggang 20 m/s sa 5 s ay mayroong acceleration ng 4 m/s2."
+    },
+    "s3_unbalanced_force": {
+      "example_en": "An unbalanced force of 12 N gives a 3 kg cart an acceleration of 4 m/s2.",
+      "example_tl": "Ang unbalanced force ng 12 N ay nagbibigay ng 3 kg cart ng acceleration ng 4 m/s2."
+    },
+    "s3_speed": {
+      "example_en": "The runner's speed is 8 m/s if she covers 40 m in 5 s.",
+      "example_tl": "Ang speed ng runner ay 8 m/s kung saklaw niya ang 40 m sa 5 s."
+    },
+    "s3_direction": {
+      "example_en": "The direction of the force determines whether the box moves left or right.",
+      "example_tl": "Tinutukoy ng direction ng force kung lilipat pakaliwa o pakanan ang box."
+    },
+    "s3_resultant_force": {
+      "example_en": "Adding a 6 N force east and an 8 N force north gives a resultant force of 10 N.",
+      "example_tl": "Ang pagdaragdag ng 6 N force silangan at isang 8 N force hilaga ay nagbibigay ng resultant force ng 10 N."
+    },
+    "s4_momentum": {
+      "example_en": "A 2 kg ball moving at 3 m/s has a momentum of 6 kg m/s.",
+      "example_tl": "Ang isang 2 kg ball na gumagalaw sa 3 m/s ay may momentum na 6 kg m/s."
+    },
+    "s4_impulse": {
+      "example_en": "A longer collision time reduces the impulse force on a passenger.",
+      "example_tl": "Ang mas mahabang banggaan time ay binabawasan ang impulse force sa isang passenger."
+    },
+    "s4_gravity": {
+      "example_en": "Gravity pulls the dropped stone toward Earth.",
+      "example_tl": "Hinihila ni Gravity ang nahulog na bato patungo sa Earth."
+    },
+    "s4_velocity": {
+      "example_en": "Velocity includes both speed and direction, such as 15 m/s north.",
+      "example_tl": "Kasama sa Velocity ang speed at direction, gaya ng 15 m/s hilaga."
+    },
+    "s4_balanced_force": {
+      "example_en": "A balanced force on a moving train keeps its velocity constant.",
+      "example_tl": "Pinapanatili ng isang balanced force sa isang gumagalaw na train na pare-pareho ang velocity."
+    },
+    "s5_weight": {
+      "example_en": "A 5 kg bag has a weight of about 49 N on Earth.",
+      "example_tl": "Ang isang 5 kg bag ay may weight na humigit-kumulang 49 N sa Earth."
+    },
+    "s5_variable": {
+      "example_en": "In the experiment, the applied force is the variable the student changes.",
+      "example_tl": "Sa eksperimento, ang inilapat na force ay ang variable na binago ng student."
+    },
+    "s5_measurement": {
+      "example_en": "Accurate measurement of time is needed to calculate acceleration.",
+      "example_tl": "Ang tumpak na pagsukat ng time ay kailangan upang calculate acceleration."
+    },
+    "s5_magnitude": {
+      "example_en": "The magnitude of the force is 20 N, even though its direction is west.",
+      "example_tl": "Ang magnitude ng force ay 20 N, kahit na ang direction nito ay nasa kanluran."
+    },
+    "s5_dynamics": {
+      "example_en": "Dynamics explains why the same force moves a light cart more than a heavy one.",
+      "example_tl": "Ipinapaliwanag ng Dynamics kung bakit ang parehong force ay nagpapagalaw ng magaan cart nang higit pa sa isang mabigat."
+    },
+    "s5_independent_variable": {
+      "example_en": "The student changes the independent variable, the mass, while keeping the force constant.",
+      "example_tl": "Binabago ng student ang independent variable, ang mass, habang pinapanatili ang pare-pareho ang force."
+    },
+    "s5_dependent_variable": {
+      "example_en": "The acceleration is the dependent variable because it changes when the mass changes.",
+      "example_tl": "Ang acceleration ay ang dependent variable dahil nagbabago ito kapag nagbago ang mass."
+    },
+    "s6_recoil": {
+      "example_en": "The rifle's recoil is the backward force the rifle exerts as it pushes the bullet forward.",
+      "example_tl": "Ang pag-urong ng rifle ay ang paatras na force na ginagawa ng rifle habang tinutulak nito ang bullet pasulong."
+    },
+    "s6_symmetry": {
+      "example_en": "The symmetry of the action-reaction pair means the two force arrows are equal and opposite.",
+      "example_tl": "Ang simetrya ng action-reaction pair ay nangangahulugan na ang dalawang force arrow ay magkapantay at magkasalungat."
+    },
+    "s6_propulsion": {
+      "example_en": "The squid's propulsion comes from pushing water backward.",
+      "example_tl": "Ang propulsion ng pusit ay nagmumula sa pagtulak ng tubig pabalik."
+    },
+    "s6_vector": {
+      "example_en": "A force vector shows both size and direction with an arrow.",
+      "example_tl": "Ang isang force vector ay nagpapakita ng parehong laki at direction na may isang arrow."
+    },
+    "s6_juxtaposition": {
+      "example_en": "The juxtaposition of the two free-body diagrams shows that the forces act on different objects.",
+      "example_tl": "Ang paghahambing ng dalawang free-body diagram ay nagpapakita na ang mga puwersa ay kumikilos sa iba't ibang mga bagay."
+    },
+    "s7_apparatus": {
+      "example_en": "The laboratory apparatus includes a pulley, a string, and two hanging masses.",
+      "example_tl": "Kasama sa laboratoryo apparatus ang isang pulley, isang string, at dalawang hanging mass."
+    },
+    "s7_disembarkation": {
+      "example_en": "The passenger's disembarkation from the boat pushes the boat backward.",
+      "example_tl": "Ang pagbaba ng passenger mula sa boat ay nagtutulak sa boat paatras."
+    },
+    "s7_anomalous": {
+      "example_en": "An anomalous result did not fit the pattern and was checked again.",
+      "example_tl": "Ang isang maanomalyang resulta ay hindi umangkop sa pattern at muling sinuri."
+    },
+    "s7_substantiate": {
+      "example_en": "The force readings substantiate the claim that the pair is equal and opposite.",
+      "example_tl": "Ang force na mga pagbabasa ay nagpapatunay sa pag-aangkin na ang pares ay pantay at kabaligtaran."
+    },
+    "s7_delineate": {
+      "example_en": "The diagram delineates the force on the cart from the force on the vendor.",
+      "example_tl": "Inilalarawan ng diagram ang force sa cart mula sa force sa vendor."
+    },
+    "s7_interface": {
+      "example_en": "The foot and the sand meet at an interface where friction acts.",
+      "example_tl": "Nagtatagpo ang paa at buhangin sa isang interface kung saan kumikilos ang friction."
+    },
+    "s7_buoyancy": {
+      "example_en": "Buoyancy helps the boat float by pushing upward on it.",
+      "example_tl": "Tinutulungan ng buoyancy ang boat na lumutang sa pamamagitan ng pagtulak pataas dito."
+    },
+    "s8_schematic": {
+      "example_en": "The schematic uses arrows instead of a realistic drawing to show the forces.",
+      "example_tl": "Gumagamit ang eskematiko ng mga arrow sa halip na isang makatotohanang pagguhit upang ipakita ang mga puwersa."
+    },
+    "s8_orthogonal": {
+      "example_en": "The horizontal and vertical components are orthogonal, meeting at 90 degrees.",
+      "example_tl": "Ang pahalang at patayong mga bahagi ay orthogonal, na nagtatagpo sa 90 degrees."
+    },
+    "s8_collinear": {
+      "example_en": "The two forces are collinear because they act along the same straight line.",
+      "example_tl": "Ang dalawang pwersa ay collinear dahil kumikilos sila sa parehong tuwid na linya."
+    },
+    "s8_resolution": {
+      "example_en": "Resolution of the 10 N force gives a 6 N horizontal component and an 8 N vertical component.",
+      "example_tl": "Ang resolution ng 10 N force ay nagbibigay ng 6 N horizontal component at isang 8 N vertical component."
+    },
+    "s8_configuration": {
+      "example_en": "Changing the rope's configuration changes the tension in each rope.",
+      "example_tl": "Ang pagpapalit ng configuration ng rope ay nagbabago sa tension sa bawat rope."
+    },
+    "s8_extrapolate": {
+      "example_en": "We can extrapolate the graph to predict the force at a larger mass.",
+      "example_tl": "Maaari nating i-extrapolate ang graph upang mahulaan ang force sa mas malaking mass."
+    },
+    "s8_empirical": {
+      "example_en": "The empirical evidence comes from the force sensor's readings.",
+      "example_tl": "Ang empirikal na ebidensya ay nagmula sa force sensor."
+    },
+    "vocab_ambiguous": {
+      "example_en": "The instruction was ambiguous, so the students measured the force twice.",
+      "example_tl": "Ang pagtuturo ay malabo, kaya dalawang beses na sinukat ng students ang force."
+    },
+    "vocab_analytic": {
+      "example_en": "An analytic solution uses equations rather than only a graph.",
+      "example_tl": "Gumagamit ang isang analytic na solusyon ng mga equation sa halip na isang graph."
+    },
+    "vocab_asymmetry": {
+      "example_en": "The asymmetry of the two masses explains why their accelerations differ.",
+      "example_tl": "Ang kawalaan ng simetrya ng dalawang masa ay nagpapaliwanag kung bakit naiiba ang kanilang mga acceleration."
+    },
+    "vocab_augment": {
+      "example_en": "Adding a second spring will augment the applied force.",
+      "example_tl": "Ang pagdaragdag ng pangalawang spring ay magpapalaki sa inilapat na force."
+    },
+    "vocab_calibration": {
+      "example_en": "Calibration of the force sensor makes its readings reliable.",
+      "example_tl": "Ang pagkakalibrate ng force sensor ay ginagawang maaasahan ang mga pagbabasa nito."
+    },
+    "vocab_component": {
+      "example_en": "The vertical component of the tension supports the hanging mass.",
+      "example_tl": "Ang patayong component ng tension ay sumusuporta sa nakabitin na mass."
+    },
+    "vocab_compulsion": {
+      "example_en": "The compulsion to keep moving is the passenger's inertia, not a force pushing forward.",
+      "example_tl": "Ang pagpilit na patuloy na gumalaw ay ang inertia ng passenger, hindi isang force na sumusulong."
+    },
+    "vocab_correlation": {
+      "example_en": "There is a correlation between greater mass and smaller acceleration under the same force.",
+      "example_tl": "Mayroong ugnayan sa pagitan ng mas malaki mass at mas maliit na acceleration sa ilalim ng parehong force."
+    },
+    "vocab_counterpart": {
+      "example_en": "The reaction force is the counterpart of the action force.",
+      "example_tl": "Ang reaction force ay ang katapat ng action force."
+    },
+    "vocab_criterion": {
+      "example_en": "The main criterion for a valid third-law pair is that the forces act on different objects.",
+      "example_tl": "Ang pangunahing pamantayan para sa isang wastong pares ng ikatlong batas ay ang pagkilos ng mga puwersa sa iba't ibang bagay."
+    },
+    "vocab_denominator": {
+      "example_en": "In a = F/m, the mass is the denominator.",
+      "example_tl": "Sa a = F/m, ang mass ay ang denominator."
+    },
+    "vocab_denotation": {
+      "example_en": "The denotation of acceleration is a change in velocity, not just a change in speed.",
+      "example_tl": "Ang denotasyon ng acceleration ay isang pagbabago sa velocity, hindi lamang isang pagbabago sa speed."
+    },
+    "vocab_discrepancy": {
+      "example_en": "The discrepancy between the measured and predicted force was 2 N.",
+      "example_tl": "Ang pagkakaiba sa pagitan ng sinusukat at hinulaang force ay 2 N."
+    },
+    "vocab_displacement": {
+      "example_en": "The displacement from the starting line to the finish line is 100 m east.",
+      "example_tl": "Ang displacement mula sa panimulang linya hanggang sa finish line ay 100 m silangan."
+    },
+    "vocab_dominance": {
+      "example_en": "The larger mass's dominance in the collision makes it accelerate less.",
+      "example_tl": "Ang mas malaking pangingibabaw ng mass sa banggaan ay nagpapabilis nito."
+    },
+    "vocab_formulation": {
+      "example_en": "The formulation of Newton's second law is F = ma.",
+      "example_tl": "Ang pormulasyon ng Newton's second law ay F = ma."
+    },
+    "vocab_immutable": {
+      "example_en": "The law of action-reaction is immutable; it holds in every interaction.",
+      "example_tl": "Ang batas ng action-reaction ay hindi nababago; taglay nito sa bawat pakikipag-ugnayan."
+    },
+    "vocab_interdependence": {
+      "example_en": "The interdependence of the two blocks means the motion of one affects the other.",
+      "example_tl": "Ang pagtutulungan ng dalawang bloke ay nangangahulugan na ang paggalaw ng isa ay nakakaapekto sa isa pa."
+    },
+    "vocab_inversely": {
+      "example_en": "Acceleration is inversely proportional to mass when the force is constant.",
+      "example_tl": "Ang Acceleration ay inversely proportional sa mass kapag ang force ay pare-pareho."
+    },
+    "vocab_isolate": {
+      "example_en": "To analyze the forces, isolate each body and draw its own free-body diagram.",
+      "example_tl": "Upang pag-aralan ang mga puwersa, ihiwalay ang bawat katawan at iguhit ang sarili nitong free-body diagram."
+    },
+    "vocab_kinetic": {
+      "example_en": "Kinetic friction acts on the sliding crate.",
+      "example_tl": "Gumagana ang Kinetic friction sa sliding crate."
+    },
+    "vocab_manifestation": {
+      "example_en": "The equal force arrows are a manifestation of Newton's third law.",
+      "example_tl": "Ang pantay na force na mga arrow ay isang pagpapakita ng Newton's third law."
+    },
+    "vocab_parameter": {
+      "example_en": "The mass is a parameter that the student can change in the simulation.",
+      "example_tl": "Ang mass ay isang parameter na maaaring baguhin ng student sa simulation."
+    },
+    "vocab_perturbation": {
+      "example_en": "A small perturbation pushed the balanced beam away from equilibrium.",
+      "example_tl": "Ang isang maliit na kaguluhan ay nagtulak sa balanseng sinag palayo sa equilibrium."
+    },
+    "vocab_pertinent": {
+      "example_en": "Only the pertinent forces are drawn on the free-body diagram.",
+      "example_tl": "Tanging ang mga nauugnay na puwersa lamang ang iginuhit sa free-body diagram."
+    },
+    "vocab_proportionality": {
+      "example_en": "The proportionality between force and acceleration is shown by the straight-line graph.",
+      "example_tl": "Ang proporsyonalidad sa pagitan ng force at acceleration ay ipinapakita ng straight-line graph."
+    },
+    "vocab_quantify": {
+      "example_en": "The sensor lets us quantify the force in newtons.",
+      "example_tl": "Hinahayaan tayo ng sensor na mabilang ang force sa mga newton."
+    },
+    "vocab_quiescence": {
+      "example_en": "The quiescence of the box ended when the push exceeded friction.",
+      "example_tl": "Natapos ang katahimikan ng box nang lumampas ang push sa friction."
+    },
+    "vocab_rebound": {
+      "example_en": "The ball's rebound shows the reaction force from the wall.",
+      "example_tl": "Ang rebound ng ball ay nagpapakita ng reaction force mula sa wall."
+    },
+    "vocab_reciprocal": {
+      "example_en": "Action and reaction are reciprocal forces.",
+      "example_tl": "Ang pagkilos at reaksyon ay magkatuwang pwersa."
+    },
+    "vocab_representation": {
+      "example_en": "The force diagram is a representation of the real interaction.",
+      "example_tl": "Ang diagram ng force ay isang representasyon ng tunay na pakikipag-ugnayan."
+    },
+    "vocab_resilience": {
+      "example_en": "The bridge's resilience depends on the forces its materials can withstand.",
+      "example_tl": "Ang katatagan ng tulay ay nakasalalay sa mga puwersang kayang tiisin ng mga materyales nito."
+    },
+    "vocab_resultant": {
+      "example_en": "The resultant of the two forces points along the diagonal.",
+      "example_tl": "Ang resultant ng dalawang pwersa ay tumuturo sa kahabaan ng dayagonal."
+    },
+    "vocab_rigorous": {
+      "example_en": "A rigorous test compares the prediction with several measurements.",
+      "example_tl": "Inihahambing ng isang mahigpit na pagsubok ang hula sa ilang mga sukat."
+    },
+    "vocab_simultaneous": {
+      "example_en": "The action and reaction forces occur simultaneously.",
+      "example_tl": "Ang mga puwersa ng aksyon at reaksyon ay nangyayari nang sabay-sabay."
+    },
+    "vocab_stasis": {
+      "example_en": "The box remains in stasis while the forces are balanced.",
+      "example_tl": "Ang box ay nananatili sa stasis habang ang mga puwersa ay balanse."
+    },
+    "vocab_subsequent": {
+      "example_en": "The subsequent motion of the cart depends on the net force.",
+      "example_tl": "Ang kasunod na paggalaw ng cart ay nakasalalay sa net force."
+    },
+    "vocab_symmetrical": {
+      "example_en": "The symmetrical force arrows show equal magnitudes.",
+      "example_tl": "Ang simetriko force na mga arrow ay nagpapakita ng pantay na magnitude."
+    },
+    "vocab_synthesis": {
+      "example_en": "The synthesis of the evidence supports Newton's third law.",
+      "example_tl": "Ang synthesis ng ebidensya ay sumusuporta sa Newton's third law."
+    },
+    "vocab_tangible": {
+      "example_en": "The stretched spring gives tangible evidence of the force.",
+      "example_tl": "Ang nakaunat na spring ay nagbibigay ng nakikitang ebidensya ng force."
+    },
+    "vocab_trajectory": {
+      "example_en": "The ball's trajectory curves downward because of gravity.",
+      "example_tl": "Ang tilapon ng ball ay bumababa dahil sa gravity."
+    },
+    "vocab_transient": {
+      "example_en": "The transient force lasted only during the short collision.",
+      "example_tl": "Ang lumilipas na force ay tumagal lamang sa maikling banggaan."
+    },
+    "vocab_ubiquitous": {
+      "example_en": "Friction is ubiquitous in everyday motion.",
+      "example_tl": "Ang Friction ay nasa lahat ng dako sa pang-araw-araw na paggalaw."
+    },
+    "s4_acceleration": {
+      "example_en": "A jeepney speeding up from rest to 10 m/s in 4 seconds has an acceleration of 2.5 m/s².",
+      "example_tl": "Ang jeepney na bumibilis mula sa pagtigil hanggang 10 m/s sa loob ng 4 na segundo ay may acceleration na 2.5 m/s²."
+    },
+    "s4_force": {
+      "example_en": "You apply a force when you push a cart to make it move.",
+      "example_tl": "Naglalapat ka ng puwersa kapag itinutulak mo ang isang cart upang gumalaw ito."
+    },
+    "s4_independent_variable": {
+      "example_en": "In a friction experiment, the investigator deliberately changes the ramp's height, which is the independent variable.",
+      "example_tl": "Sa eksperimento sa friction, sadyang binabago ng nagsisiyasat ang taas ng ramp, na siyang independent variable."
+    },
+    "s4_dependent_variable": {
+      "example_en": "The distance the cart travels on the floor is measured as the dependent variable in the ramp experiment.",
+      "example_tl": "Ang distansyang nilakbay ng cart sa sahig ang sinusukat bilang dependent variable sa eksperimento ng ramp."
+    },
+    "s4_controlled_variable": {
+      "example_en": "The same cart and the same floor are used in every run, keeping them as controlled variables.",
+      "example_tl": "Ang parehong cart at parehong sahig ang ginagamit sa bawat pagsubok, kaya sila ang mga controlled variable."
+    },
+    "s4_net_force": {
+      "example_en": "A 20 N push to the right and a 5 N pull to the left produce a net force of 15 N to the right.",
+      "example_tl": "Ang 20 N na tulak pakanan at 5 N na hila pakaliwa ay nagbibigay ng net force na 15 N pakanan."
+    },
+    "s4_direct_proportionality": {
+      "example_en": "Doubling the force on a cart doubles its acceleration, showing direct proportionality.",
+      "example_tl": "Ang pagdodoble ng puwersa sa isang cart ay nagdodoble ng acceleration nito, na nagpapakita ng direct proportionality."
+    },
+    "s4_data": {
+      "example_en": "The class records the cart's travel times in a table; those recorded values are the data.",
+      "example_tl": "Itinatala ng klase ang mga oras ng paglalakbay ng cart sa isang talaan; ang mga itinalang halaga ang data."
+    },
+    "s4_measurement": {
+      "example_en": "Measuring the ramp's length with a meter stick is a measurement of distance.",
+      "example_tl": "Ang pagsukat ng haba ng ramp gamit ang metro ay isang measurement ng distansya."
+    },
+    "s4_trial": {
+      "example_en": "Each complete run of the cart down the ramp is called one trial.",
+      "example_tl": "Ang bawat buong pagtakbo ng cart pababa sa ramp ay tinatawag na isang trial."
+    },
+    "s4_variable": {
+      "example_en": "The height of the ramp is a variable because it can be set to different values.",
+      "example_tl": "Ang taas ng ramp ay isang variable dahil maaari itong itakda sa iba't ibang halaga."
+    },
+    "s5_acceleration": {
+      "example_en": "A ball dropped from a roof gains about 9.8 m/s of speed every second, so it is accelerating.",
+      "example_tl": "Ang bola na ibinagsak mula sa bubong ay bumibilis nang humigit-kumulang 9.8 m/s bawat segundo, kaya ito ay nag-a-accelerate."
+    },
+    "s5_applied_force": {
+      "example_en": "Your hand's push on a door is an applied force.",
+      "example_tl": "Ang tulak ng iyong kamay sa pinto ay isang applied force."
+    },
+    "s5_balanced_forces": {
+      "example_en": "A book resting on a table stays still because gravity and the table's support are balanced forces.",
+      "example_tl": "Nananatiling nakapirmi ang isang aklat sa mesa dahil ang gravity at suporta ng mesa ay balanced forces."
+    },
+    "s5_force": {
+      "example_en": "A 50 N force pulls the sled forward across the ice.",
+      "example_tl": "Ang puwersang 50 N ay humihila sa sled pasulong sa yelo."
+    },
+    "s5_friction": {
+      "example_en": "Friction between the brake pads and the wheel slows the bicycle down.",
+      "example_tl": "Ang friction sa pagitan ng brake pads at gulong ang nagpapabagal sa bisikleta."
+    },
+    "s5_inertia": {
+      "example_en": "A rolling ball keeps rolling on a smooth floor because of its inertia.",
+      "example_tl": "Patuloy na gumugulong ang isang bola sa makinis na sahig dahil sa inertia nito."
+    },
+    "s5_mass": {
+      "example_en": "A 2 kg mass has more matter than a 1 kg mass.",
+      "example_tl": "Ang 2 kg na masa ay may mas maraming materya kaysa sa 1 kg na masa."
+    },
+    "s5_net_force": {
+      "example_en": "When two students push a cabinet from opposite sides, the net force decides which way it moves.",
+      "example_tl": "Kapag ang dalawang mag-aaral ay tumutulak sa kabinet mula sa magkabilang panig, ang net force ang nagpapasya kung aling direksyon ito gagalaw."
+    },
+    "s5_newton": {
+      "example_en": "A force of 10 newtons is written as 10 N.",
+      "example_tl": "Ang puwersang 10 newtons ay isinusulat bilang 10 N."
+    },
+    "s5_newton_second_law": {
+      "example_en": "Pushing an empty cart and a loaded cart with the same force shows Newton's second law: the empty cart accelerates faster.",
+      "example_tl": "Ang pagtulak sa walang laman na cart at sa punong cart nang may parehong puwersa ay nagpapakita ng Newton's second law: mas mabilis na bumibilis ang walang laman na cart."
+    },
+    "s5_si_units": {
+      "example_en": "Meters, kilograms, and seconds are SI units used to report measurements in science.",
+      "example_tl": "Ang metro, kilo, at segundo ay SI units na ginagamit sa pag-uulat ng mga sukat sa agham."
+    },
+    "s5_unbalanced_forces": {
+      "example_en": "Because the pull to the right is stronger, the unbalanced forces make the boat move right.",
+      "example_tl": "Dahil mas malakas ang hila pakanan, ang unbalanced forces ang nagpapagalaw sa bangka pakanan."
+    },
+    "s5_velocity": {
+      "example_en": "The bus travels north at 15 m/s, and that speed with direction is its velocity.",
+      "example_tl": "Naglalakbay ang bus patungong hilaga nang 15 m/s, at ang bilis na may direksyon na iyon ang velocity nito."
+    },
+    "s1_air_resistance": {
+      "example_en": "A falling feather slows down because air resistance pushes up against it.",
+      "example_tl": "Bumabagal ang isang nahuhulog na balahibo dahil tinutulak ito pataas ng air resistance."
+    },
+    "s1_at_rest": {
+      "example_en": "A parked bicycle is at rest because it is not moving at all.",
+      "example_tl": "Ang nakaparadang bisikleta ay at rest dahil hindi ito gumagalaw."
+    },
+    "s1_constant_velocity": {
+      "example_en": "A car cruising steadily along a straight highway at 80 km/h has constant velocity.",
+      "example_tl": "Ang kotse na tuloy-tuloy na naglalakbay sa tuwid na highway nang 80 km/h ay may constant velocity."
+    },
+    "s1_external_force": {
+      "example_en": "The wind is an external force that pushes a sailboat forward.",
+      "example_tl": "Ang hangin ay isang external force na nagtutulak pasulong sa isang bangkang de-layo."
+    },
+    "s1_friction": {
+      "example_en": "Rubbing your hands together produces friction between your palms.",
+      "example_tl": "Ang paghagod ng iyong mga kamay ay lumilikha ng friction sa pagitan ng iyong mga palad."
+    },
+    "s1_frictionless": {
+      "example_en": "An ice skater glides far on smooth ice, which is nearly frictionless.",
+      "example_tl": "Ang skater sa yelo ay malayo ang nadudulas dahil halos walang friction ang yelo."
+    },
+    "s1_gravity": {
+      "example_en": "Gravity pulls a dropped pencil straight down to the floor.",
+      "example_tl": "Hinihila ng gravity ang nahulog na lapis nang diretso pababa sa sahig."
+    },
+    "s1_mass": {
+      "example_en": "A sack of rice has a mass of 5 kg, so it has more inertia than a 1 kg bag.",
+      "example_tl": "Ang isang sako ng bigas ay may mass na 5 kg, kaya mas malaki ang inertia nito kaysa sa 1 kg na bag."
+    },
+    "s1_uniform_motion": {
+      "example_en": "An escalator step moves upward in uniform motion at a steady speed.",
+      "example_tl": "Ang baitang ng escalator ay umaakyat sa uniform motion nang may pantay na bilis."
+    },
+    "s2_constant_speed": {
+      "example_en": "A conveyor belt moves parcels at a constant speed, covering the same distance every second.",
+      "example_tl": "Ang conveyor belt ay nagdadala ng mga parsela nang constant speed, na sumasaklaw ng parehong distansya bawat segundo."
+    },
+    "s2_direction": {
+      "example_en": "The arrow in the diagram points north, showing the direction of the force.",
+      "example_tl": "Ang palaso sa dayagram ay nakaturo sa hilaga, na nagpapakita ng direction ng puwersa."
+    },
+    "s2_magnitude": {
+      "example_en": "A 120 N pull has a greater magnitude than an 80 N pull.",
+      "example_tl": "Ang 120 N na hila ay may mas malaking magnitude kaysa sa 80 N na hila."
+    },
+    "s2_vector_arrow": {
+      "example_en": "In the vector arrow diagram, a longer arrow means a stronger force, and its tip points where the force acts.",
+      "example_tl": "Sa dayagram ng vector arrow, ang mas mahabang palaso ay nangangahulugang mas malakas na puwersa, at ang dulo nito ay nakaturo kung saan kumikilos ang puwersa."
+    },
+    "s3_balanced_forces": {
+      "example_en": "A hanging sign stays in place because the rope's upward pull balances its weight.",
+      "example_tl": "Nananatili sa lugar ang nakasabit na karatula dahil binabalanse ng hila pataas ng lubid ang bigat nito."
+    },
+    "s3_circular_motion": {
+      "example_en": "A satellite in orbit around Earth is in circular motion.",
+      "example_tl": "Ang satellite na umiikot sa Earth ay nasa circular motion."
+    },
+    "s3_deceleration": {
+      "example_en": "A cyclist squeezes the brakes and decelerates before a corner.",
+      "example_tl": "Pinipiga ng siklista ang preno at bumabagal siya bago ang kanto."
+    },
+    "s3_friction": {
+      "example_en": "Rubber soles grip the road through friction so the shoes do not slide.",
+      "example_tl": "Kumakapit ang goma ng sapatos sa kalsada sa pamamagitan ng friction kaya hindi ito dumudulas."
+    },
+    "s3_terminal_velocity": {
+      "example_en": "A skydiver reaches terminal velocity when air resistance equals her weight.",
+      "example_tl": "Naabot ng skydiver ang terminal velocity kapag katumbas na ng bigat niya ang air resistance."
+    },
+    "s3_velocity": {
+      "example_en": "The runner's velocity is 6 m/s eastward, not just 6 m/s.",
+      "example_tl": "Ang velocity ng runner ay 6 m/s patungong silangan, hindi lamang 6 m/s."
+    },
+    "s6_interaction": {
+      "example_en": "When a foot pushes the ground, the ground pushes back on the foot — that mutual action is an interaction.",
+      "example_tl": "Kapag itinulak ng paa ang lupa, tinutulak pabalik ng lupa ang paa — ang kapalitang pagkilos na iyon ay isang interaction."
+    },
+    "s6_reciprocal": {
+      "example_en": "The ball exerts a force on the glove, and the glove exerts an equal reciprocal force back on the ball.",
+      "example_tl": "Naglalapat ang bola ng puwersa sa glove, at ang glove ay nagbabalik ng katumbas na reciprocal force sa bola."
+    },
+    "s6_exert": {
+      "example_en": "The horse exerts a pulling force on the carriage to move it.",
+      "example_tl": "Naglalapat ang kabayo ng puwersang humihila sa karwahe upang ito ay gumalaw."
+    },
+    "s6_simultaneous": {
+      "example_en": "The action and reaction forces in a collision happen simultaneously, at the same instant.",
+      "example_tl": "Ang action at reaction forces sa isang banggaan ay nangyayari nang sabay, sa parehong sandali."
+    },
+    "s6_friction": {
+      "example_en": "The chalk's friction with the blackboard lets it leave marks as it writes.",
+      "example_tl": "Ang friction ng tsok sa pisara ang nag-iiwan ng mga marka habang ito ay nagsusulat."
+    },
+    "s7_vectors": {
+      "example_en": "Velocity is a vector because it needs both a speed and a direction to describe it fully.",
+      "example_tl": "Ang velocity ay isang vector dahil kailangan nito ng bilis at direksyon upang ganap itong mailarawan."
+    },
+    "s7_free_body_diagram": {
+      "example_en": "In a free-body diagram, the box is drawn alone with arrows for its weight and the floor's push.",
+      "example_tl": "Sa free-body diagram, ang kahon ay iginuhit nang mag-isa na may mga palaso para sa bigat nito at sa tulak ng sahig."
+    },
+    "s7_misconceptions": {
+      "example_en": "Believing that heavier objects fall faster is one common misconception in physics.",
+      "example_tl": "Ang paniniwalang mas mabilis mahulog ang mas mabibigat na bagay ay isang karaniwang misconception sa pisika."
+    },
+    "s7_normal_force": {
+      "example_en": "The table exerts a normal force upward that keeps the book resting on it.",
+      "example_tl": "Naglalapat ang mesa ng normal force na pataas na pumipigil sa aklat na mahulog."
+    },
+    "s7_gravitational_pull": {
+      "example_en": "Earth's gravitational pull keeps the Moon in orbit around it.",
+      "example_tl": "Pinananatili ng gravitational pull ng Earth ang Buwan sa orbit nito."
+    },
+    "s8_force_diagram": {
+      "example_en": "A force diagram shows the weight arrow and the normal arrow acting on the crate.",
+      "example_tl": "Ipinapakita ng force diagram ang arrow ng bigat at ang arrow ng normal force na kumikilos sa kahon."
+    },
+    "s8_isolate_an_object": {
+      "example_en": "To isolate an object, draw only the crate and the forces acting on it, leaving everything else out.",
+      "example_tl": "Upang i-isolate ang isang bagay, iguhit lamang ang kahon at ang mga puwersang kumikilos dito at iwanan ang lahat ng iba pa."
+    },
+    "s8_external_forces": {
+      "example_en": "Gravity and friction are external forces acting on the sliding box.",
+      "example_tl": "Ang gravity at friction ay external forces na kumikilos sa dumudulas na kahon."
+    },
+    "s8_arrow_length": {
+      "example_en": "A longer arrow in the diagram means a stronger force than a shorter arrow.",
+      "example_tl": "Ang mas mahabang arrow sa dayagram ay nangangahulugang mas malakas na puwersa kaysa sa mas maikling arrow."
+    },
+    "s8_force_label": {
+      "example_en": "The label 'Fg' beside the downward arrow tells readers that the force is gravity.",
+      "example_tl": "Ang label na 'Fg' sa tabi ng arrow na pababa ay nagsasabi sa mga mambabasa na ang puwersa ay gravity."
+    },
+    "s8_acceleration": {
+      "example_en": "The motorcycle's acceleration increases its speed from 5 m/s to 15 m/s in four seconds.",
+      "example_tl": "Ang acceleration ng motorsiklo ay nagpapataas ng bilis nito mula 5 m/s hanggang 15 m/s sa loob ng apat na segundo."
+    }
+  }
+}

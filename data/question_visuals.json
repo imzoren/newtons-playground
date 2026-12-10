@@ -1,0 +1,7676 @@
+{
+  "schema": 1,
+  "note": "Per-question illustration scenes for the 161 official Progress Check questions. Rendered by scripts/ui/physics_visual.gd. Coordinates are fractions of the panel; y = 0.84 is the ground.",
+  "visuals": {
+    "s1q1": {
+      "env": "classroom",
+      "tag": "INERTIA",
+      "caption": "A ball at rest, and the same ball moving steadily",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.24,
+          "y": 0.84,
+          "r": 0.07,
+          "c": "orange"
+        },
+        {
+          "t": "label",
+          "x": 0.24,
+          "y": 0.62,
+          "text": "at rest",
+          "size": 0.045,
+          "c": "ink",
+          "bold": true
+        },
+        {
+          "t": "ball",
+          "x": 0.7,
+          "y": 0.48,
+          "r": 0.07,
+          "c": "orange"
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.48,
+          "x2": 0.9,
+          "y2": 0.48,
+          "label": "motion",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.7,
+          "y": 0.34,
+          "text": "steady speed, straight line",
+          "size": 0.035,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s1q2": {
+      "env": "grass",
+      "tag": "MASS & INERTIA",
+      "caption": "A light ball and a heavy ball on the same ground",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.28,
+          "y": 0.84,
+          "r": 0.05,
+          "c": "orange"
+        },
+        {
+          "t": "label",
+          "x": 0.28,
+          "y": 0.66,
+          "text": "light",
+          "size": 0.045,
+          "c": "ink",
+          "bold": true
+        },
+        {
+          "t": "ball",
+          "x": 0.7,
+          "y": 0.84,
+          "r": 0.11,
+          "c": "blue"
+        },
+        {
+          "t": "label",
+          "x": 0.7,
+          "y": 0.55,
+          "text": "heavy",
+          "size": 0.045,
+          "c": "ink",
+          "bold": true
+        }
+      ]
+    },
+    "s1q3": {
+      "env": "classroom",
+      "tag": "EQUILIBRIUM",
+      "caption": "Equal forces push a box from opposite sides",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.2,
+          "h": 0.15,
+          "c": "wood",
+          "label": "box"
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.78,
+          "x2": 0.06,
+          "y2": 0.78,
+          "label": "40 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.7,
+          "y": 0.78,
+          "x2": 0.94,
+          "y2": 0.78,
+          "label": "40 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.58,
+          "text": "F_net = 0",
+          "size": 0.05,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s1q4": {
+      "env": "grass",
+      "tag": "INERTIA (TL)",
+      "caption": "A body keeps its state of rest or steady motion",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.24,
+          "text": "INERTIA",
+          "size": 0.1,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "ball",
+          "x": 0.26,
+          "y": 0.84,
+          "r": 0.06,
+          "c": "orange"
+        },
+        {
+          "t": "label",
+          "x": 0.26,
+          "y": 0.64,
+          "text": "at rest",
+          "size": 0.045,
+          "c": "ink",
+          "bold": true
+        },
+        {
+          "t": "ball",
+          "x": 0.74,
+          "y": 0.84,
+          "r": 0.06,
+          "c": "orange"
+        },
+        {
+          "t": "arrow",
+          "x": 0.6,
+          "y": 0.76,
+          "x2": 0.9,
+          "y2": 0.76,
+          "label": "motion",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.74,
+          "y": 0.64,
+          "text": "steady motion",
+          "size": 0.045,
+          "c": "ink",
+          "bold": true
+        }
+      ]
+    },
+    "s1q5": {
+      "env": "grass",
+      "tag": "1ST LAW",
+      "caption": "A ball sits on the ground with no net force",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.84,
+          "r": 0.08,
+          "c": "orange"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.56,
+          "text": "F_net = 0",
+          "size": 0.05,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "at rest",
+          "size": 0.045,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s1q6": {
+      "env": "court",
+      "tag": "INERTIA IN MOTION",
+      "caption": "A sepak takraw ball in flight across the court",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.2,
+          "y": 0.52,
+          "r": 0.06,
+          "c": "yellow",
+          "anim": {
+            "kind": "move",
+            "dx": 0.28,
+            "dy": -0.02,
+            "dur": 1.8,
+            "delay": 0.1,
+            "ease": "linear"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.52,
+          "x2": 0.66,
+          "y2": 0.52,
+          "label": "motion",
+          "c": "blue",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.4,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "person",
+          "x": 0.86,
+          "y": 0.84,
+          "h": 0.34,
+          "pose": "kick",
+          "facing": -1,
+          "label": "",
+          "c": "blue"
+        }
+      ]
+    },
+    "s1q7": {
+      "env": "classroom",
+      "tag": "INERTIA",
+      "caption": "A card pulled quickly from under a heavy book",
+      "props": [
+        {
+          "t": "table",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.46,
+          "h": 0.3
+        },
+        {
+          "t": "card",
+          "x": 0.5,
+          "y": 0.54,
+          "w": 0.28,
+          "anim": {
+            "kind": "move",
+            "dx": 0.3,
+            "dy": 0.0,
+            "dur": 0.45,
+            "delay": 0.15,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.54,
+          "w": 0.16,
+          "h": 0.13,
+          "c": "blue",
+          "label": "book",
+          "anim": {
+            "kind": "move",
+            "dx": 0.0,
+            "dy": 0.11,
+            "dur": 0.3,
+            "delay": 0.6,
+            "ease": "in"
+          }
+        },
+        {
+          "t": "person",
+          "x": 0.84,
+          "y": 0.84,
+          "h": 0.28,
+          "pose": "pull",
+          "facing": -1,
+          "label": "hand",
+          "c": "blue"
+        }
+      ]
+    },
+    "s1q8": {
+      "env": "road",
+      "tag": "INERTIA",
+      "caption": "A tricycle braking with a passenger aboard",
+      "props": [
+        {
+          "t": "tricycle",
+          "x": 0.46,
+          "y": 0.84,
+          "w": 0.36
+        },
+        {
+          "t": "person",
+          "x": 0.54,
+          "y": 0.84,
+          "h": 0.18,
+          "pose": "stand",
+          "facing": 1,
+          "label": "passenger",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.74,
+          "x2": 0.88,
+          "y2": 0.74,
+          "label": "motion",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s1q9": {
+      "env": "road",
+      "tag": "INERTIA",
+      "caption": "A bus starting from rest with a passenger standing",
+      "props": [
+        {
+          "t": "bus",
+          "x": 0.46,
+          "y": 0.84,
+          "w": 0.5,
+          "c": "yellow",
+          "anim": {
+            "kind": "move",
+            "dx": 0.22,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.15,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "person",
+          "x": 0.42,
+          "y": 0.84,
+          "h": 0.12,
+          "pose": "stand",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "person",
+          "x": 0.52,
+          "y": 0.84,
+          "h": 0.12,
+          "pose": "stand",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "label",
+          "x": 0.47,
+          "y": 0.64,
+          "text": "passengers",
+          "size": 0.033,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s1q10": {
+      "env": "road",
+      "tag": "SAFETY",
+      "caption": "A seatbelt holding a passenger during a sudden stop",
+      "props": [
+        {
+          "t": "car",
+          "x": 0.56,
+          "y": 0.84,
+          "w": 0.44,
+          "c": "red"
+        },
+        {
+          "t": "person",
+          "x": 0.56,
+          "y": 0.84,
+          "h": 0.22,
+          "pose": "stand",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "rope",
+          "x": 0.48,
+          "y": 0.54,
+          "x2": 0.64,
+          "y2": 0.72,
+          "width": 0.012,
+          "c": "red"
+        },
+        {
+          "t": "label",
+          "x": 0.56,
+          "y": 0.34,
+          "text": "seatbelt",
+          "size": 0.04,
+          "c": "red",
+          "bold": true
+        }
+      ]
+    },
+    "s1q11": {
+      "env": "classroom",
+      "tag": "INERTIA",
+      "caption": "A coin resting on a card over a glass",
+      "props": [
+        {
+          "t": "glass",
+          "x": 0.5,
+          "y": 0.84,
+          "h": 0.22
+        },
+        {
+          "t": "card",
+          "x": 0.5,
+          "y": 0.62,
+          "w": 0.26,
+          "anim": {
+            "kind": "move",
+            "dx": 0.3,
+            "dy": 0.0,
+            "dur": 0.4,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "coin",
+          "x": 0.5,
+          "y": 0.622,
+          "r": 0.038,
+          "anim": {
+            "kind": "move",
+            "dx": 0.0,
+            "dy": 0.13,
+            "dur": 0.35,
+            "delay": 0.55,
+            "ease": "in"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.38,
+          "text": "coin on card",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s1q12": {
+      "env": "road",
+      "tag": "INERTIA IN MOTION",
+      "caption": "A bicycle coasting along a flat road",
+      "props": [
+        {
+          "t": "bicycle",
+          "x": 0.4,
+          "y": 0.84,
+          "w": 0.36,
+          "anim": {
+            "kind": "move",
+            "dx": 0.22,
+            "dy": 0.0,
+            "dur": 2.0,
+            "delay": 0.1,
+            "ease": "linear"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.72,
+          "x2": 0.84,
+          "y2": 0.72,
+          "label": "coasting",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.4,
+          "y": 0.5,
+          "text": "no pedalling",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s1q13": {
+      "env": "market",
+      "tag": "MASS & INERTIA",
+      "caption": "An empty cart and the same cart loaded with sacks",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.28,
+          "label": "empty"
+        },
+        {
+          "t": "cart",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.34,
+          "label": "loaded"
+        },
+        {
+          "t": "box",
+          "x": 0.68,
+          "y": 0.76,
+          "w": 0.12,
+          "h": 0.09,
+          "c": "wood",
+          "label": ""
+        },
+        {
+          "t": "box",
+          "x": 0.76,
+          "y": 0.76,
+          "w": 0.1,
+          "h": 0.08,
+          "c": "wood",
+          "label": ""
+        },
+        {
+          "t": "label",
+          "x": 0.72,
+          "y": 0.56,
+          "text": "heavier load",
+          "size": 0.04,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s1q14": {
+      "env": "court",
+      "tag": "FRICTION",
+      "caption": "A player sliding to a stop on the court",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.46,
+          "y": 0.84,
+          "h": 0.36,
+          "pose": "stand",
+          "facing": 1,
+          "label": "",
+          "c": "blue",
+          "anim": {
+            "kind": "move",
+            "dx": 0.16,
+            "dy": 0.0,
+            "dur": 1.3,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.9,
+          "y": 0.78,
+          "x2": 0.62,
+          "y2": 0.78,
+          "label": "friction",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.24,
+          "y": 0.62,
+          "x2": 0.52,
+          "y2": 0.62,
+          "label": "motion",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s1q15": {
+      "env": "space",
+      "tag": "NO FRICTION",
+      "caption": "A ball moving through empty space",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.22,
+          "y": 0.58,
+          "r": 0.07,
+          "c": "orange",
+          "anim": {
+            "kind": "move",
+            "dx": 0.34,
+            "dy": 0.0,
+            "dur": 2.4,
+            "delay": 0.1,
+            "ease": "linear"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.32,
+          "y": 0.58,
+          "x2": 0.86,
+          "y2": 0.58,
+          "label": "constant velocity",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.3,
+          "text": "no contact forces",
+          "size": 0.042,
+          "c": "white",
+          "bold": true
+        }
+      ]
+    },
+    "s1q16": {
+      "env": "grass",
+      "tag": "VOCABULARY",
+      "caption": "A rolling ball meets an obstacle",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.24,
+          "y": 0.84,
+          "r": 0.06,
+          "c": "orange"
+        },
+        {
+          "t": "arrow",
+          "x": 0.32,
+          "y": 0.74,
+          "x2": 0.58,
+          "y2": 0.74,
+          "label": "motion",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "wall",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.1,
+          "h": 0.22
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.4,
+          "text": "IMPEDIMENT",
+          "size": 0.065,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.49,
+          "text": "something that resists motion",
+          "size": 0.035,
+          "c": "dark",
+          "bold": true
+        }
+      ]
+    },
+    "s1q17": {
+      "env": "grass",
+      "tag": "VOCABULARY",
+      "caption": "An object that is not moving",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.84,
+          "r": 0.08,
+          "c": "orange"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.52,
+          "text": "STATIONARY",
+          "size": 0.075,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.42,
+          "text": "v = 0",
+          "size": 0.05,
+          "c": "blue",
+          "bold": true
+        }
+      ]
+    },
+    "s1q18": {
+      "env": "lab",
+      "tag": "FRICTION",
+      "caption": "The same block pushed on concrete and on ice",
+      "props": [
+        {
+          "t": "rope",
+          "x": 0.05,
+          "y": 0.55,
+          "x2": 0.95,
+          "y2": 0.55,
+          "c": "steel",
+          "width": 0.005
+        },
+        {
+          "t": "label",
+          "x": 0.14,
+          "y": 0.36,
+          "text": "concrete",
+          "size": 0.038,
+          "c": "ink",
+          "bold": true
+        },
+        {
+          "t": "box",
+          "x": 0.16,
+          "y": 0.55,
+          "w": 0.13,
+          "h": 0.1,
+          "c": "wood",
+          "label": ""
+        },
+        {
+          "t": "arrow",
+          "x": 0.26,
+          "y": 0.5,
+          "x2": 0.54,
+          "y2": 0.5,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.44,
+          "y": 0.43,
+          "text": "stops sooner",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.14,
+          "y": 0.64,
+          "text": "ice",
+          "size": 0.038,
+          "c": "ink",
+          "bold": true
+        },
+        {
+          "t": "box",
+          "x": 0.16,
+          "y": 0.84,
+          "w": 0.13,
+          "h": 0.1,
+          "c": "wood",
+          "label": ""
+        },
+        {
+          "t": "arrow",
+          "x": 0.26,
+          "y": 0.79,
+          "x2": 0.86,
+          "y2": 0.79,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.66,
+          "y": 0.72,
+          "text": "slides farther",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s1q19": {
+      "env": "court",
+      "tag": "INERTIA AT REST",
+      "caption": "A sepak takraw ball waiting on the court",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.46,
+          "y": 0.84,
+          "r": 0.08,
+          "c": "yellow"
+        },
+        {
+          "t": "label",
+          "x": 0.46,
+          "y": 0.55,
+          "text": "at rest",
+          "size": 0.045,
+          "c": "ink",
+          "bold": true
+        },
+        {
+          "t": "person",
+          "x": 0.82,
+          "y": 0.84,
+          "h": 0.32,
+          "pose": "kick",
+          "facing": -1,
+          "label": "",
+          "c": "blue"
+        }
+      ]
+    },
+    "s1q20": {
+      "env": "market",
+      "tag": "MASS & INERTIA",
+      "caption": "The same push on a heavy box and a light box",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.12,
+          "y": 0.84,
+          "h": 0.32,
+          "pose": "push",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "box",
+          "x": 0.32,
+          "y": 0.84,
+          "w": 0.2,
+          "h": 0.16,
+          "c": "wood",
+          "label": "heavy"
+        },
+        {
+          "t": "arrow",
+          "x": 0.18,
+          "y": 0.76,
+          "x2": 0.26,
+          "y2": 0.76,
+          "label": "push",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "box",
+          "x": 0.74,
+          "y": 0.84,
+          "w": 0.12,
+          "h": 0.09,
+          "c": "wood",
+          "label": "light"
+        },
+        {
+          "t": "label",
+          "x": 0.74,
+          "y": 0.58,
+          "text": "light",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s2q1": {
+      "env": "grass",
+      "tag": "BALANCED FORCES",
+      "caption": "Two equal forces on one box, opposite directions",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.2,
+          "h": 0.15,
+          "c": "wood",
+          "label": "box"
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.78,
+          "x2": 0.08,
+          "y2": 0.78,
+          "label": "10 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.7,
+          "y": 0.78,
+          "x2": 0.92,
+          "y2": 0.78,
+          "label": "10 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.56,
+          "text": "balanced",
+          "size": 0.05,
+          "c": "green",
+          "bold": true
+        }
+      ]
+    },
+    "s2q2": {
+      "env": "grass",
+      "tag": "UNBALANCED FORCE",
+      "caption": "A small push left and a large push right on a box",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.42,
+          "y": 0.84,
+          "w": 0.18,
+          "h": 0.14,
+          "c": "blue",
+          "label": "box",
+          "anim": {
+            "kind": "move",
+            "dx": 0.16,
+            "dy": 0.0,
+            "dur": 1.0,
+            "delay": 0.25,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.34,
+          "y": 0.78,
+          "x2": 0.16,
+          "y2": 0.78,
+          "label": "8 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.52,
+          "y": 0.66,
+          "x2": 0.88,
+          "y2": 0.66,
+          "label": "20 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.42,
+          "text": "net force?",
+          "size": 0.05,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s2q3": {
+      "env": "grass",
+      "tag": "NET FORCE",
+      "caption": "Opposing forces of 15 N and 10 N on a box",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.42,
+          "y": 0.84,
+          "w": 0.18,
+          "h": 0.14,
+          "c": "wood",
+          "label": "box"
+        },
+        {
+          "t": "arrow",
+          "x": 0.34,
+          "y": 0.78,
+          "x2": 0.12,
+          "y2": 0.78,
+          "label": "10 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.5,
+          "y": 0.66,
+          "x2": 0.9,
+          "y2": 0.66,
+          "label": "15 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.44,
+          "text": "net force = ?",
+          "size": 0.05,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s2q4": {
+      "env": "court",
+      "tag": "FORCE FROM REST",
+      "caption": "A foot kicks a ball that is sitting still",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.14,
+          "y": 0.84,
+          "h": 0.34,
+          "pose": "kick",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "ball",
+          "x": 0.56,
+          "y": 0.84,
+          "r": 0.07,
+          "c": "yellow",
+          "anim": {
+            "kind": "move",
+            "dx": 0.24,
+            "dy": -0.02,
+            "dur": 1.0,
+            "delay": 0.45,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.34,
+          "y": 0.76,
+          "x2": 0.48,
+          "y2": 0.76,
+          "label": "F",
+          "c": "red",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.3,
+            "delay": 0.05,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.56,
+          "y": 0.56,
+          "text": "at rest",
+          "size": 0.042,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s2q5": {
+      "env": "road",
+      "tag": "PUSH",
+      "caption": "A moving car pushed from behind",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.12,
+          "y": 0.84,
+          "h": 0.3,
+          "pose": "push",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "car",
+          "x": 0.52,
+          "y": 0.84,
+          "w": 0.34,
+          "c": "blue",
+          "anim": {
+            "kind": "move",
+            "dx": 0.22,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.2,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.24,
+          "y": 0.72,
+          "x2": 0.4,
+          "y2": 0.72,
+          "label": "push",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.46,
+          "y": 0.62,
+          "x2": 0.68,
+          "y2": 0.62,
+          "label": "motion",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s2q6": {
+      "env": "court",
+      "tag": "BALANCED FORCES",
+      "caption": "Two teams pulling a rope with equal force",
+      "props": [
+        {
+          "t": "rope",
+          "x": 0.12,
+          "y": 0.56,
+          "x2": 0.88,
+          "y2": 0.56,
+          "c": "red",
+          "width": 0.006
+        },
+        {
+          "t": "person",
+          "x": 0.05,
+          "y": 0.84,
+          "h": 0.3,
+          "pose": "pull",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "person",
+          "x": 0.95,
+          "y": 0.84,
+          "h": 0.3,
+          "pose": "pull",
+          "facing": -1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.2,
+          "y": 0.5,
+          "x2": 0.06,
+          "y2": 0.5,
+          "label": "100 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.8,
+          "y": 0.5,
+          "x2": 0.94,
+          "y2": 0.5,
+          "label": "100 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.42,
+          "text": "ribbon steady",
+          "size": 0.04,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s2q7": {
+      "env": "road",
+      "tag": "BRAKING",
+      "caption": "A bicycle slowing down on a straight road",
+      "props": [
+        {
+          "t": "bicycle",
+          "x": 0.44,
+          "y": 0.84,
+          "w": 0.34,
+          "anim": {
+            "kind": "move",
+            "dx": 0.18,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.72,
+          "x2": 0.88,
+          "y2": 0.72,
+          "label": "brakes",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.34,
+          "y": 0.6,
+          "x2": 0.08,
+          "y2": 0.6,
+          "label": "motion",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s2q8": {
+      "env": "ice",
+      "tag": "FRICTION",
+      "caption": "A puck sliding and slowing on rough ice",
+      "props": [
+        {
+          "t": "puck",
+          "x": 0.36,
+          "y": 0.84,
+          "r": 0.045,
+          "anim": {
+            "kind": "move",
+            "dx": 0.24,
+            "dy": 0.0,
+            "dur": 1.6,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.78,
+          "x2": 0.46,
+          "y2": 0.78,
+          "label": "friction",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.36,
+          "y": 0.58,
+          "text": "sliding",
+          "size": 0.04,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s2q9": {
+      "env": "court",
+      "tag": "CHANGING DIRECTION",
+      "caption": "A ball kicked sideways while already moving",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.42,
+          "y": 0.58,
+          "r": 0.07,
+          "c": "yellow",
+          "anim": {
+            "kind": "move",
+            "dx": 0.16,
+            "dy": -0.16,
+            "dur": 1.2,
+            "delay": 0.4,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.5,
+          "y": 0.58,
+          "x2": 0.86,
+          "y2": 0.58,
+          "label": "forward",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.42,
+          "y": 0.5,
+          "x2": 0.42,
+          "y2": 0.26,
+          "label": "kick",
+          "c": "red",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.3,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.62,
+          "y": 0.34,
+          "text": "new path",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s2q10": {
+      "env": "grass",
+      "tag": "UNBALANCED FORCE",
+      "caption": "A fruit falling from a branch",
+      "props": [
+        {
+          "t": "tree",
+          "x": 0.68,
+          "y": 0.84,
+          "h": 0.62
+        },
+        {
+          "t": "ball",
+          "x": 0.82,
+          "y": 0.4,
+          "r": 0.05,
+          "c": "red",
+          "anim": {
+            "kind": "move",
+            "dx": 0.0,
+            "dy": 0.44,
+            "dur": 1.1,
+            "delay": 0.5,
+            "ease": "in"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.92,
+          "y": 0.6,
+          "x2": 0.92,
+          "y2": 0.8,
+          "label": "weight",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.3,
+          "y": 0.44,
+          "text": "gravity pulls down",
+          "size": 0.042,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s2q11": {
+      "env": "classroom",
+      "tag": "NET FORCE",
+      "caption": "Two opposite forces: subtract to find the net",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.26,
+          "text": "F_net = F_larger - F_smaller",
+          "size": 0.052,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "arrow",
+          "x": 0.16,
+          "y": 0.6,
+          "x2": 0.42,
+          "y2": 0.6,
+          "label": "larger",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.84,
+          "y": 0.6,
+          "x2": 0.58,
+          "y2": 0.6,
+          "label": "smaller",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.78,
+          "text": "opposite directions",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s2q12": {
+      "env": "grass",
+      "tag": "BALANCED FORCES",
+      "caption": "Two dogs tugging a toy with equal force",
+      "props": [
+        {
+          "t": "rope",
+          "x": 0.24,
+          "y": 0.72,
+          "x2": 0.76,
+          "y2": 0.72,
+          "c": "red",
+          "width": 0.005
+        },
+        {
+          "t": "dog",
+          "x": 0.16,
+          "y": 0.84,
+          "h": 0.18,
+          "facing": 1
+        },
+        {
+          "t": "dog",
+          "x": 0.84,
+          "y": 0.84,
+          "h": 0.18,
+          "facing": -1
+        },
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.72,
+          "r": 0.035,
+          "c": "pink"
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.64,
+          "x2": 0.14,
+          "y2": 0.64,
+          "label": "8 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.7,
+          "y": 0.64,
+          "x2": 0.86,
+          "y2": 0.64,
+          "label": "8 N",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s2q13": {
+      "env": "grass",
+      "tag": "FRICTION",
+      "caption": "A rolling ball slowing on grass",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.3,
+          "y": 0.84,
+          "r": 0.07,
+          "c": "orange",
+          "anim": {
+            "kind": "move",
+            "dx": 0.26,
+            "dy": 0.0,
+            "dur": 1.6,
+            "delay": 0.2,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.76,
+          "x2": 0.4,
+          "y2": 0.76,
+          "label": "friction",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.62,
+          "y": 0.58,
+          "text": "motion slows",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s2q14": {
+      "env": "lab",
+      "tag": "NET FORCE",
+      "caption": "Changes in motion always need a net force",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.2,
+          "text": "Every change in motion needs a net force",
+          "size": 0.04,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "ball",
+          "x": 0.18,
+          "y": 0.84,
+          "r": 0.055,
+          "c": "orange"
+        },
+        {
+          "t": "label",
+          "x": 0.18,
+          "y": 0.6,
+          "text": "at rest",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.84,
+          "r": 0.055,
+          "c": "orange"
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.74,
+          "x2": 0.74,
+          "y2": 0.74,
+          "label": "F",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.6,
+          "text": "speeds up",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "ball",
+          "x": 0.82,
+          "y": 0.84,
+          "r": 0.055,
+          "c": "orange"
+        },
+        {
+          "t": "arrow",
+          "x": 0.84,
+          "y": 0.76,
+          "x2": 0.94,
+          "y2": 0.62,
+          "label": "F",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.82,
+          "y": 0.6,
+          "text": "turns",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s2q15": {
+      "env": "sky",
+      "tag": "NET FORCE",
+      "caption": "A plane cruising with thrust and drag",
+      "props": [
+        {
+          "t": "plane",
+          "x": 0.46,
+          "y": 0.55,
+          "w": 0.36,
+          "anim": {
+            "kind": "move",
+            "dx": 0.16,
+            "dy": 0.0,
+            "dur": 2.6,
+            "delay": 0.1,
+            "ease": "linear"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.18,
+          "y": 0.44,
+          "x2": 0.4,
+          "y2": 0.44,
+          "label": "thrust",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.74,
+          "y": 0.44,
+          "x2": 0.52,
+          "y2": 0.44,
+          "label": "drag",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.46,
+          "y": 0.3,
+          "text": "F_net = 0",
+          "size": 0.05,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s3q1": {
+      "env": "road",
+      "tag": "ACCELERATION",
+      "caption": "A car changing its motion on the road",
+      "props": [
+        {
+          "t": "car",
+          "x": 0.46,
+          "y": 0.84,
+          "w": 0.34,
+          "c": "red"
+        },
+        {
+          "t": "arrow",
+          "x": 0.6,
+          "y": 0.72,
+          "x2": 0.9,
+          "y2": 0.72,
+          "label": "v after",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.32,
+          "y": 0.6,
+          "x2": 0.08,
+          "y2": 0.6,
+          "label": "v before",
+          "c": "gray",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.55,
+          "y": 0.44,
+          "text": "speed or direction changes",
+          "size": 0.036,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s3q2": {
+      "env": "grass",
+      "tag": "ACCELERATION",
+      "caption": "A car going around a curve at steady speed",
+      "props": [
+        {
+          "t": "arc",
+          "x": 0.5,
+          "y": 0.72,
+          "cx": 0.5,
+          "cy": 0.72,
+          "r": 0.3,
+          "c": "steel"
+        },
+        {
+          "t": "car",
+          "x": 0.8,
+          "y": 0.66,
+          "w": 0.2,
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.7,
+          "y": 0.56,
+          "x2": 0.56,
+          "y2": 0.64,
+          "label": "toward centre",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.24,
+          "text": "speed stays the same",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s3q3": {
+      "env": "lab",
+      "tag": "F = ma",
+      "caption": "A 20 N push on a 5 kg cart",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.54,
+          "y": 0.84,
+          "w": 0.26,
+          "label": "5 kg"
+        },
+        {
+          "t": "arrow",
+          "x": 0.24,
+          "y": 0.76,
+          "x2": 0.4,
+          "y2": 0.76,
+          "label": "20 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.6,
+          "y": 0.52,
+          "text": "a = ?",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s3q4": {
+      "env": "lab",
+      "tag": "BALANCED",
+      "caption": "A cart with equal pushes from both ends",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.24,
+          "label": "cart"
+        },
+        {
+          "t": "arrow",
+          "x": 0.32,
+          "y": 0.76,
+          "x2": 0.1,
+          "y2": 0.76,
+          "label": "10 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.68,
+          "y": 0.76,
+          "x2": 0.9,
+          "y2": 0.76,
+          "label": "10 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.52,
+          "text": "F_net = 0",
+          "size": 0.05,
+          "c": "green",
+          "bold": true
+        }
+      ]
+    },
+    "s3q5": {
+      "env": "grass",
+      "tag": "FRICTION",
+      "caption": "A ball rolling across grass",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.32,
+          "y": 0.84,
+          "r": 0.07,
+          "c": "orange",
+          "anim": {
+            "kind": "move",
+            "dx": 0.22,
+            "dy": 0.0,
+            "dur": 1.5,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.76,
+          "x2": 0.42,
+          "y2": 0.76,
+          "label": "friction",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s3q6": {
+      "env": "lab",
+      "tag": "MASS & ACCELERATION",
+      "caption": "The same force on a bowling ball and a tennis ball",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.26,
+          "y": 0.84,
+          "r": 0.1,
+          "c": "blue",
+          "anim": {
+            "kind": "move",
+            "dx": 0.05,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.4,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.26,
+          "y": 0.58,
+          "text": "bowling ball",
+          "size": 0.036,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.72,
+          "x2": 0.48,
+          "y2": 0.72,
+          "label": "same F",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "ball",
+          "x": 0.7,
+          "y": 0.84,
+          "r": 0.05,
+          "c": "yellow",
+          "anim": {
+            "kind": "move",
+            "dx": 0.24,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.4,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.7,
+          "y": 0.64,
+          "text": "tennis ball",
+          "size": 0.036,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "arrow",
+          "x": 0.8,
+          "y": 0.66,
+          "x2": 0.92,
+          "y2": 0.66,
+          "label": "same F",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s3q7": {
+      "env": "lab",
+      "tag": "F = ma",
+      "caption": "Cart A pushed with F, cart B with 2F",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.28,
+          "y": 0.84,
+          "w": 0.22,
+          "label": "A",
+          "anim": {
+            "kind": "move",
+            "dx": 0.1,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.1,
+          "y": 0.74,
+          "x2": 0.24,
+          "y2": 0.74,
+          "label": "F",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "cart",
+          "x": 0.7,
+          "y": 0.84,
+          "w": 0.22,
+          "label": "B",
+          "anim": {
+            "kind": "move",
+            "dx": 0.22,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.52,
+          "y": 0.7,
+          "x2": 0.66,
+          "y2": 0.7,
+          "label": "2F",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.4,
+          "text": "same mass",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s3q8": {
+      "env": "classroom",
+      "tag": "2ND LAW",
+      "caption": "Newton's second law as a formula",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.34,
+          "text": "a = F / m",
+          "size": 0.1,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.48,
+          "text": "net force divided by mass",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "formula",
+          "x": 0.5,
+          "y": 0.72,
+          "text": "F = m a",
+          "size": 0.055
+        }
+      ]
+    },
+    "s3q9": {
+      "env": "sky",
+      "tag": "TERMINAL VELOCITY",
+      "caption": "A skydiver whose drag balances weight",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.5,
+          "y": 0.56,
+          "h": 0.22,
+          "pose": "jump",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.44,
+          "x2": 0.64,
+          "y2": 0.18,
+          "label": "drag",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.24,
+          "x2": 0.36,
+          "y2": 0.5,
+          "label": "weight",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.68,
+          "text": "steady fall",
+          "size": 0.04,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s3q10": {
+      "env": "lab",
+      "tag": "NET FORCE",
+      "caption": "A crate pushed with 30 N against 10 N",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.22,
+          "h": 0.16,
+          "c": "wood",
+          "label": "crate",
+          "anim": {
+            "kind": "move",
+            "dx": 0.12,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.22,
+          "y": 0.78,
+          "x2": 0.38,
+          "y2": 0.78,
+          "label": "30 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.78,
+          "y": 0.78,
+          "x2": 0.62,
+          "y2": 0.78,
+          "label": "10 N",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s3q11": {
+      "env": "road",
+      "tag": "CONSTANT VELOCITY",
+      "caption": "A car moving at a steady 60 km/h in a straight line",
+      "props": [
+        {
+          "t": "car",
+          "x": 0.48,
+          "y": 0.84,
+          "w": 0.34,
+          "c": "green"
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.72,
+          "x2": 0.92,
+          "y2": 0.72,
+          "label": "60 km/h",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.44,
+          "y": 0.5,
+          "text": "straight, steady",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s3q12": {
+      "env": "road",
+      "tag": "DECELERATION",
+      "caption": "A car slowing as it approaches a corner",
+      "props": [
+        {
+          "t": "car",
+          "x": 0.42,
+          "y": 0.84,
+          "w": 0.32,
+          "c": "red",
+          "anim": {
+            "kind": "move",
+            "dx": 0.14,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.2,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.56,
+          "y": 0.72,
+          "x2": 0.82,
+          "y2": 0.72,
+          "label": "motion",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.48,
+          "y": 0.58,
+          "x2": 0.22,
+          "y2": 0.58,
+          "label": "acceleration",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s3q13": {
+      "env": "lab",
+      "tag": "BALANCED",
+      "caption": "A box pushed equally from both sides",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.2,
+          "h": 0.15,
+          "c": "wood",
+          "label": "box"
+        },
+        {
+          "t": "person",
+          "x": 0.12,
+          "y": 0.84,
+          "h": 0.3,
+          "pose": "push",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "person",
+          "x": 0.88,
+          "y": 0.84,
+          "h": 0.3,
+          "pose": "push",
+          "facing": -1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.24,
+          "y": 0.7,
+          "x2": 0.4,
+          "y2": 0.7,
+          "label": "same",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.76,
+          "y": 0.7,
+          "x2": 0.6,
+          "y2": 0.7,
+          "label": "same",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.5,
+          "text": "F_net = 0",
+          "size": 0.05,
+          "c": "green",
+          "bold": true
+        }
+      ]
+    },
+    "s3q14": {
+      "env": "road",
+      "tag": "F = ma",
+      "caption": "A 2 000 kg truck pushed with 6 000 N",
+      "props": [
+        {
+          "t": "truck",
+          "x": 0.48,
+          "y": 0.84,
+          "w": 0.44,
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.16,
+          "y": 0.7,
+          "x2": 0.32,
+          "y2": 0.7,
+          "label": "6 000 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.56,
+          "y": 0.5,
+          "text": "m = 2 000 kg",
+          "size": 0.042,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.56,
+          "y": 0.34,
+          "text": "a = ?",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s3q15": {
+      "env": "space",
+      "tag": "CIRCULAR MOTION",
+      "caption": "A satellite circling the Earth",
+      "props": [
+        {
+          "t": "earth",
+          "x": 0.5,
+          "y": 0.58,
+          "r": 0.15
+        },
+        {
+          "t": "satellite",
+          "x": 0.5,
+          "y": 0.2,
+          "s": 0.09,
+          "anim": {
+            "kind": "orbit",
+            "cx": 0.5,
+            "cy": 0.58,
+            "rx": 0.2,
+            "ry": 0.22,
+            "dur": 5.0,
+            "turns": 1,
+            "delay": 0.2
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.86,
+          "text": "gravity keeps it in orbit",
+          "size": 0.036,
+          "c": "white",
+          "bold": true
+        }
+      ]
+    },
+    "s3q16": {
+      "env": "ice",
+      "tag": "CHANGING DIRECTION",
+      "caption": "A puck hit from the side as it slides",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.1,
+          "y": 0.84,
+          "h": 0.28,
+          "pose": "push",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "puck",
+          "x": 0.44,
+          "y": 0.84,
+          "r": 0.045,
+          "anim": {
+            "kind": "move",
+            "dx": 0.14,
+            "dy": -0.12,
+            "dur": 1.2,
+            "delay": 0.4,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.52,
+          "y": 0.78,
+          "x2": 0.8,
+          "y2": 0.78,
+          "label": "new direction",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.44,
+          "y": 0.58,
+          "text": "sliding",
+          "size": 0.04,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s3q17": {
+      "env": "lab",
+      "tag": "MASS & ACCELERATION",
+      "caption": "The same force on a 1 kg and a 4 kg block",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.14,
+          "h": 0.12,
+          "c": "blue",
+          "label": "1 kg",
+          "anim": {
+            "kind": "move",
+            "dx": 0.26,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.34,
+          "y": 0.72,
+          "x2": 0.46,
+          "y2": 0.72,
+          "label": "F",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "box",
+          "x": 0.7,
+          "y": 0.84,
+          "w": 0.2,
+          "h": 0.18,
+          "c": "blue",
+          "label": "4 kg",
+          "anim": {
+            "kind": "move",
+            "dx": 0.06,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.82,
+          "y": 0.66,
+          "x2": 0.94,
+          "y2": 0.66,
+          "label": "F",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.44,
+          "text": "same force",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s3q18": {
+      "env": "sky",
+      "tag": "FREE FALL",
+      "caption": "A ball at the top of its upward path",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.24,
+          "r": 0.05,
+          "c": "red"
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.22,
+          "x2": 0.62,
+          "y2": 0.44,
+          "label": "weight",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.54,
+          "text": "top of the path",
+          "size": 0.042,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.64,
+          "text": "v = 0 for an instant",
+          "size": 0.035,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s3q19": {
+      "env": "road",
+      "tag": "F = ma",
+      "caption": "A car accelerating at 2 m/s^2 for 3 s",
+      "props": [
+        {
+          "t": "car",
+          "x": 0.42,
+          "y": 0.84,
+          "w": 0.32,
+          "c": "blue",
+          "anim": {
+            "kind": "move",
+            "dx": 0.24,
+            "dy": 0.0,
+            "dur": 1.6,
+            "delay": 0.2,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.6,
+          "y": 0.46,
+          "text": "a = 2 m/s^2",
+          "size": 0.042,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.8,
+          "y": 0.58,
+          "text": "t = 3 s",
+          "size": 0.042,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "arrow",
+          "x": 0.2,
+          "y": 0.72,
+          "x2": 0.38,
+          "y2": 0.72,
+          "label": "start",
+          "c": "gray",
+          "width": 0.008
+        }
+      ]
+    },
+    "s3q20": {
+      "env": "grass",
+      "tag": "CIRCULAR MOTION",
+      "caption": "A car going around a bend at constant speed",
+      "props": [
+        {
+          "t": "arc",
+          "x": 0.5,
+          "y": 0.74,
+          "cx": 0.5,
+          "cy": 0.74,
+          "r": 0.32,
+          "c": "steel"
+        },
+        {
+          "t": "car",
+          "x": 0.5,
+          "y": 0.42,
+          "w": 0.18,
+          "c": "red",
+          "anim": {
+            "kind": "orbit",
+            "cx": 0.5,
+            "cy": 0.74,
+            "rx": 0.32,
+            "ry": 0.32,
+            "dur": 5.0,
+            "turns": 1,
+            "delay": 0.2
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.18,
+          "text": "constant speed, changing direction",
+          "size": 0.034,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s4q1": {
+      "env": "lab",
+      "tag": "INVESTIGATION",
+      "caption": "The same cart pushed gently, then firmly",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "cart",
+          "anim": {
+            "kind": "move",
+            "dx": 0.1,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.2,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.06,
+          "y": 0.78,
+          "x2": 0.18,
+          "y2": 0.78,
+          "label": "small F",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "cart",
+          "x": 0.68,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "cart",
+          "anim": {
+            "kind": "move",
+            "dx": 0.24,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.6,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.54,
+          "y": 0.64,
+          "x2": 0.7,
+          "y2": 0.64,
+          "label": "large F",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s4q2": {
+      "env": "lab",
+      "tag": "VARIABLES",
+      "caption": "Changing the force on a cart while measuring motion",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.24,
+          "label": "cart"
+        },
+        {
+          "t": "spring_scale",
+          "x": 0.5,
+          "y": 0.64,
+          "h": 0.18,
+          "label": "force"
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.76,
+          "x2": 0.42,
+          "y2": 0.76,
+          "label": "change",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.26,
+          "text": "independent variable",
+          "size": 0.038,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s4q3": {
+      "env": "lab",
+      "tag": "VARIABLES",
+      "caption": "Measuring how fast the cart speeds up",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.44,
+          "y": 0.84,
+          "w": 0.24,
+          "label": "cart",
+          "anim": {
+            "kind": "move",
+            "dx": 0.16,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.2,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.72,
+          "x2": 0.84,
+          "y2": 0.72,
+          "label": "acceleration",
+          "c": "green",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.3,
+          "text": "dependent variable",
+          "size": 0.038,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s4q4": {
+      "env": "lab",
+      "tag": "FAIR TEST",
+      "caption": "Two carts of equal mass pushed with different forces",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "m"
+        },
+        {
+          "t": "arrow",
+          "x": 0.06,
+          "y": 0.76,
+          "x2": 0.18,
+          "y2": 0.76,
+          "label": "F",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "cart",
+          "x": 0.7,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "m"
+        },
+        {
+          "t": "arrow",
+          "x": 0.52,
+          "y": 0.62,
+          "x2": 0.7,
+          "y2": 0.62,
+          "label": "2F",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.4,
+          "text": "mass kept constant",
+          "size": 0.038,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s4q5": {
+      "env": "classroom",
+      "tag": "GRAPH",
+      "caption": "A graph of acceleration against force",
+      "props": [
+        {
+          "t": "graph",
+          "x": 0.5,
+          "y": 0.6,
+          "w": 0.56,
+          "h": 0.44,
+          "xlabel": "Force (N)",
+          "ylabel": "Acceleration",
+          "line": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.115,
+          "text": "force vs acceleration",
+          "size": 0.038,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s4q6": {
+      "env": "lab",
+      "tag": "F = ma",
+      "caption": "The same cart pushed with F and with 3F",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.28,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "cart",
+          "anim": {
+            "kind": "move",
+            "dx": 0.08,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.06,
+          "y": 0.76,
+          "x2": 0.18,
+          "y2": 0.76,
+          "label": "F",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "cart",
+          "x": 0.7,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "cart",
+          "anim": {
+            "kind": "move",
+            "dx": 0.22,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.5,
+          "y": 0.62,
+          "x2": 0.7,
+          "y2": 0.62,
+          "label": "3F",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s4q7": {
+      "env": "classroom",
+      "tag": "GRAPH",
+      "caption": "The plotted points from the cart experiment",
+      "props": [
+        {
+          "t": "graph",
+          "x": 0.5,
+          "y": 0.6,
+          "w": 0.56,
+          "h": 0.44,
+          "xlabel": "Force (N)",
+          "ylabel": "Acceleration",
+          "line": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.115,
+          "text": "straight line through the origin",
+          "size": 0.033,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s4q8": {
+      "env": "classroom",
+      "tag": "GRAPH",
+      "caption": "The slope of an acceleration-force graph",
+      "props": [
+        {
+          "t": "graph",
+          "x": 0.5,
+          "y": 0.6,
+          "w": 0.56,
+          "h": 0.44,
+          "xlabel": "Force (N)",
+          "ylabel": "Acceleration",
+          "line": true,
+          "slope": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.2,
+          "text": "slope = 1 / mass",
+          "size": 0.045,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s4q9": {
+      "env": "lab",
+      "tag": "F = ma",
+      "caption": "A 6 N force on a 2 kg cart",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.54,
+          "y": 0.84,
+          "w": 0.26,
+          "label": "2 kg"
+        },
+        {
+          "t": "arrow",
+          "x": 0.2,
+          "y": 0.76,
+          "x2": 0.38,
+          "y2": 0.76,
+          "label": "6 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.6,
+          "y": 0.5,
+          "text": "a = ?",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s4q10": {
+      "env": "lab",
+      "tag": "F = ma",
+      "caption": "3 N on one cart, 9 N on an identical cart",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "3 N",
+          "anim": {
+            "kind": "move",
+            "dx": 0.1,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.2,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.26,
+          "y": 0.54,
+          "text": "a = 1 m/s^2",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "cart",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "9 N",
+          "anim": {
+            "kind": "move",
+            "dx": 0.24,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.4,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.72,
+          "y": 0.54,
+          "text": "a = ?",
+          "size": 0.045,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s4q11": {
+      "env": "lab",
+      "tag": "MEASURING FORCE",
+      "caption": "A spring scale pulling a cart",
+      "props": [
+        {
+          "t": "spring_scale",
+          "x": 0.5,
+          "y": 0.78,
+          "h": 0.3,
+          "label": "Newton"
+        },
+        {
+          "t": "cart",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.24,
+          "label": "cart"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.22,
+          "text": "force is measured with a spring scale",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s4q12": {
+      "env": "classroom",
+      "tag": "ACCELERATION",
+      "caption": "Acceleration as change in velocity over time",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.3,
+          "text": "a = (v - u) / t",
+          "size": 0.085,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.44,
+          "text": "change in velocity over time",
+          "size": 0.038,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "cart",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.22,
+          "label": "cart"
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.74,
+          "x2": 0.86,
+          "y2": 0.74,
+          "label": "v",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s4q13": {
+      "env": "classroom",
+      "tag": "DATA",
+      "caption": "A table of force and acceleration results",
+      "props": [
+        {
+          "t": "data",
+          "x": 0.5,
+          "y": 0.6,
+          "w": 0.52,
+          "h": 0.42,
+          "rows": [
+            "1 N -> 0.5 m/s^2",
+            "2 N -> 1.0 m/s^2",
+            "3 N -> 1.5 m/s^2"
+          ]
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.24,
+          "text": "same cart every trial",
+          "size": 0.038,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s4q14": {
+      "env": "lab",
+      "tag": "REPEAT TRIALS",
+      "caption": "Three identical carts ready for trials",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.22,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "trial 1"
+        },
+        {
+          "t": "cart",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "trial 2"
+        },
+        {
+          "t": "cart",
+          "x": 0.78,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "trial 3"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.34,
+          "text": "repeat to check the pattern",
+          "size": 0.038,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s4q15": {
+      "env": "classroom",
+      "tag": "UNITS",
+      "caption": "The newton defined in base units",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.34,
+          "text": "1 N = 1 kg m/s^2",
+          "size": 0.075,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "spring_scale",
+          "x": 0.5,
+          "y": 0.84,
+          "h": 0.24,
+          "label": "1 N"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.58,
+          "text": "one newton",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s4q16": {
+      "env": "lab",
+      "tag": "BALANCED",
+      "caption": "A cart with a net force of zero",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.24,
+          "label": "cart"
+        },
+        {
+          "t": "arrow",
+          "x": 0.32,
+          "y": 0.76,
+          "x2": 0.1,
+          "y2": 0.76,
+          "label": "8 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.68,
+          "y": 0.76,
+          "x2": 0.9,
+          "y2": 0.76,
+          "label": "8 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.54,
+          "text": "a = 0",
+          "size": 0.055,
+          "c": "green",
+          "bold": true
+        }
+      ]
+    },
+    "s4q17": {
+      "env": "lab",
+      "tag": "NET FORCE",
+      "caption": "A 10 N push against 2 N of friction",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.46,
+          "y": 0.84,
+          "w": 0.24,
+          "label": "cart",
+          "anim": {
+            "kind": "move",
+            "dx": 0.14,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.22,
+          "y": 0.76,
+          "x2": 0.34,
+          "y2": 0.76,
+          "label": "10 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.68,
+          "x2": 0.46,
+          "y2": 0.68,
+          "label": "2 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.46,
+          "text": "net force = ?",
+          "size": 0.048,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s4q18": {
+      "env": "lab",
+      "tag": "F = ma",
+      "caption": "A 4 kg cart accelerating at 2 m/s^2",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.54,
+          "y": 0.84,
+          "w": 0.26,
+          "label": "4 kg"
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.7,
+          "x2": 0.82,
+          "y2": 0.7,
+          "label": "2 m/s^2",
+          "c": "green",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.4,
+          "y": 0.48,
+          "text": "F = ?",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s4q19": {
+      "env": "classroom",
+      "tag": "CONCLUSION",
+      "caption": "The results of the cart investigation",
+      "props": [
+        {
+          "t": "graph",
+          "x": 0.5,
+          "y": 0.6,
+          "w": 0.56,
+          "h": 0.44,
+          "xlabel": "Force (N)",
+          "ylabel": "Acceleration",
+          "line": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.115,
+          "text": "same mass throughout",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s4q20": {
+      "env": "lab",
+      "tag": "PROPORTIONALITY",
+      "caption": "Doubling both force and mass",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "F, m",
+          "anim": {
+            "kind": "move",
+            "dx": 0.12,
+            "dy": 0.0,
+            "dur": 1.3,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "cart",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "2F, 2m",
+          "anim": {
+            "kind": "move",
+            "dx": 0.12,
+            "dy": 0.0,
+            "dur": 1.3,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.4,
+          "text": "same acceleration?",
+          "size": 0.045,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s5q1": {
+      "env": "classroom",
+      "tag": "FORMULA",
+      "caption": "Force is the subject of F = ma",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "F = m a",
+          "size": 0.11,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "formula",
+          "x": 0.5,
+          "y": 0.62,
+          "text": "F = m a",
+          "size": 0.06,
+          "highlight": "F"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.74,
+          "text": "F is the net force, in newtons",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q2": {
+      "env": "classroom",
+      "tag": "FORMULA",
+      "caption": "Mass in Newton's second law",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "m",
+          "size": 0.14,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "formula",
+          "x": 0.5,
+          "y": 0.62,
+          "text": "F = m a",
+          "size": 0.06,
+          "highlight": "m"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.74,
+          "text": "m is mass, in kilograms",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q3": {
+      "env": "classroom",
+      "tag": "FORMULA",
+      "caption": "Acceleration in Newton's second law",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "a",
+          "size": 0.14,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "formula",
+          "x": 0.5,
+          "y": 0.62,
+          "text": "F = m a",
+          "size": 0.06,
+          "highlight": "a"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.74,
+          "text": "a is acceleration, in m/s^2",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q4": {
+      "env": "lab",
+      "tag": "UNIT OF FORCE",
+      "caption": "A spring scale reading one newton",
+      "props": [
+        {
+          "t": "spring_scale",
+          "x": 0.5,
+          "y": 0.8,
+          "h": 0.32,
+          "label": "1 N"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.24,
+          "text": "NEWTON (N)",
+          "size": 0.07,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.32,
+          "text": "unit of force",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q5": {
+      "env": "lab",
+      "tag": "UNIT OF MASS",
+      "caption": "A balance measuring mass in kilograms",
+      "props": [
+        {
+          "t": "balance",
+          "x": 0.5,
+          "y": 0.66,
+          "w": 0.26
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.72,
+          "text": "KILOGRAM (kg)",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.24,
+          "text": "unit of mass",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q6": {
+      "env": "grass",
+      "tag": "F = ma",
+      "caption": "The same car pushed gently and pushed firmly",
+      "props": [
+        {
+          "t": "car",
+          "x": 0.24,
+          "y": 0.84,
+          "w": 0.24,
+          "c": "blue",
+          "anim": {
+            "kind": "move",
+            "dx": 0.08,
+            "dy": 0.0,
+            "dur": 1.3,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.2,
+          "y": 0.7,
+          "x2": 0.3,
+          "y2": 0.7,
+          "label": "small F",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.24,
+          "y": 0.62,
+          "x2": 0.32,
+          "y2": 0.62,
+          "label": "small a",
+          "c": "green",
+          "width": 0.008
+        },
+        {
+          "t": "car",
+          "x": 0.7,
+          "y": 0.84,
+          "w": 0.24,
+          "c": "red",
+          "anim": {
+            "kind": "move",
+            "dx": 0.26,
+            "dy": 0.0,
+            "dur": 1.3,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.7,
+          "x2": 0.86,
+          "y2": 0.7,
+          "label": "large F",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.7,
+          "y": 0.62,
+          "x2": 0.9,
+          "y2": 0.62,
+          "label": "large a",
+          "c": "green",
+          "width": 0.008
+        }
+      ]
+    },
+    "s5q7": {
+      "env": "lab",
+      "tag": "MASS",
+      "caption": "The same box before and after loading",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.28,
+          "y": 0.84,
+          "w": 0.18,
+          "h": 0.14,
+          "c": "wood",
+          "label": "empty"
+        },
+        {
+          "t": "box",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.18,
+          "h": 0.14,
+          "c": "wood",
+          "label": "loaded"
+        },
+        {
+          "t": "box",
+          "x": 0.72,
+          "y": 0.7,
+          "w": 0.12,
+          "h": 0.08,
+          "c": "steel",
+          "label": ""
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "mass changes, the box does not",
+          "size": 0.032,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q8": {
+      "env": "lab",
+      "tag": "INERTIA",
+      "caption": "The same force on a light and a heavy box",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.14,
+          "h": 0.11,
+          "c": "blue",
+          "label": "light",
+          "anim": {
+            "kind": "move",
+            "dx": 0.24,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.34,
+          "y": 0.74,
+          "x2": 0.46,
+          "y2": 0.74,
+          "label": "F",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "box",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.2,
+          "h": 0.17,
+          "c": "blue",
+          "label": "heavy",
+          "anim": {
+            "kind": "move",
+            "dx": 0.07,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.82,
+          "y": 0.66,
+          "x2": 0.94,
+          "y2": 0.66,
+          "label": "F",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s5q9": {
+      "env": "classroom",
+      "tag": "F = ma",
+      "caption": "A 2 kg mass accelerating at 3 m/s^2",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.32,
+          "text": "m = 2 kg",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.44,
+          "text": "a = 3 m/s^2",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.62,
+          "text": "F = ?",
+          "size": 0.08,
+          "c": "blue",
+          "bold": true
+        },
+        {
+          "t": "formula",
+          "x": 0.5,
+          "y": 0.8,
+          "text": "F = m a",
+          "size": 0.045
+        }
+      ]
+    },
+    "s5q10": {
+      "env": "lab",
+      "tag": "F = ma",
+      "caption": "A 10 kg box accelerating at 2 m/s^2",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.22,
+          "h": 0.17,
+          "c": "wood",
+          "label": "10 kg",
+          "anim": {
+            "kind": "move",
+            "dx": 0.12,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.7,
+          "x2": 0.88,
+          "y2": 0.7,
+          "label": "2 m/s^2",
+          "c": "green",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.3,
+          "y": 0.46,
+          "text": "F = ?",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s5q11": {
+      "env": "lab",
+      "tag": "BALANCED",
+      "caption": "A ball at rest with no net force",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.84,
+          "r": 0.08,
+          "c": "orange"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.56,
+          "text": "F_net = 0",
+          "size": 0.055,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.38,
+          "text": "no acceleration",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q12": {
+      "env": "classroom",
+      "tag": "HISTORY",
+      "caption": "Isaac Newton and the apple tree",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.36,
+          "y": 0.84,
+          "h": 0.38,
+          "pose": "stand",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "tree",
+          "x": 0.76,
+          "y": 0.84,
+          "h": 0.5
+        },
+        {
+          "t": "ball",
+          "x": 0.76,
+          "y": 0.36,
+          "r": 0.035,
+          "c": "red"
+        },
+        {
+          "t": "label",
+          "x": 0.36,
+          "y": 0.3,
+          "text": "ISAAC NEWTON",
+          "size": 0.055,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.36,
+          "y": 0.38,
+          "text": "1643 - 1727",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q13": {
+      "env": "lab",
+      "tag": "F = ma",
+      "caption": "Force F and force 2F on identical carts",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "F",
+          "anim": {
+            "kind": "move",
+            "dx": 0.12,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.2,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "cart",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.2,
+          "label": "2F",
+          "anim": {
+            "kind": "move",
+            "dx": 0.24,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.2,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "same mass, twice the force",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q14": {
+      "env": "classroom",
+      "tag": "F = ma",
+      "caption": "12 N acting on 4 kg",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.3,
+          "text": "F = 12 N",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.42,
+          "text": "m = 4 kg",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.6,
+          "text": "a = ?",
+          "size": 0.08,
+          "c": "blue",
+          "bold": true
+        },
+        {
+          "t": "formula",
+          "x": 0.5,
+          "y": 0.78,
+          "text": "a = F / m",
+          "size": 0.045
+        }
+      ]
+    },
+    "s5q15": {
+      "env": "road",
+      "tag": "COMPARING MASS",
+      "caption": "A car, a bicycle and a box on the road",
+      "props": [
+        {
+          "t": "car",
+          "x": 0.22,
+          "y": 0.84,
+          "w": 0.24,
+          "c": "red"
+        },
+        {
+          "t": "bicycle",
+          "x": 0.52,
+          "y": 0.84,
+          "w": 0.22
+        },
+        {
+          "t": "box",
+          "x": 0.8,
+          "y": 0.84,
+          "w": 0.12,
+          "h": 0.1,
+          "c": "wood",
+          "label": "box"
+        },
+        {
+          "t": "label",
+          "x": 0.22,
+          "y": 0.6,
+          "text": "car",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.52,
+          "y": 0.64,
+          "text": "bicycle",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.8,
+          "y": 0.64,
+          "text": "box",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s6q1": {
+      "env": "classroom",
+      "tag": "3RD LAW",
+      "caption": "Two blocks pushing on each other",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.28,
+          "y": 0.84,
+          "w": 0.14,
+          "h": 0.14,
+          "c": "blue",
+          "label": "A"
+        },
+        {
+          "t": "box",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.14,
+          "h": 0.14,
+          "c": "orange",
+          "label": "B"
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.7,
+          "x2": 0.6,
+          "y2": 0.7,
+          "label": "on B",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.79,
+          "x2": 0.4,
+          "y2": 0.79,
+          "label": "on A",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s6q2": {
+      "env": "classroom",
+      "tag": "ACTION-REACTION",
+      "caption": "Each object carries one force of the pair",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "blue",
+          "label": "A"
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.72,
+          "x2": 0.5,
+          "y2": 0.72,
+          "label": "force on A",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "box",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "orange",
+          "label": "B"
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.72,
+          "x2": 0.48,
+          "y2": 0.72,
+          "label": "force on B",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.38,
+          "text": "one force on each object",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s6q3": {
+      "env": "water",
+      "tag": "3RD LAW",
+      "caption": "A boat propeller pushing water backwards",
+      "props": [
+        {
+          "t": "boat",
+          "x": 0.52,
+          "y": 0.84,
+          "w": 0.38,
+          "anim": {
+            "kind": "move",
+            "dx": 0.12,
+            "dy": 0.0,
+            "dur": 1.6,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.76,
+          "x2": 0.08,
+          "y2": 0.76,
+          "label": "push on water",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.32,
+          "y": 0.68,
+          "x2": 0.58,
+          "y2": 0.68,
+          "label": "water on boat",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.38,
+          "y": 0.58,
+          "text": "propeller",
+          "size": 0.032,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s6q4": {
+      "env": "classroom",
+      "tag": "3RD LAW",
+      "caption": "A pair of forces appearing at the same instant",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.28,
+          "y": 0.84,
+          "w": 0.14,
+          "h": 0.14,
+          "c": "blue",
+          "label": "A"
+        },
+        {
+          "t": "box",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.14,
+          "h": 0.14,
+          "c": "orange",
+          "label": "B"
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.7,
+          "x2": 0.6,
+          "y2": 0.7,
+          "label": "",
+          "c": "blue",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.5,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.79,
+          "x2": 0.4,
+          "y2": 0.79,
+          "label": "",
+          "c": "red",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.5,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.4,
+          "text": "same instant, equal size",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s6q5": {
+      "env": "indoor",
+      "tag": "3RD LAW",
+      "caption": "A worker lifting a sack of copra",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.28,
+          "y": 0.84,
+          "h": 0.36,
+          "pose": "lift",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "box",
+          "x": 0.52,
+          "y": 0.62,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "wood",
+          "label": "copra"
+        },
+        {
+          "t": "arrow",
+          "x": 0.46,
+          "y": 0.52,
+          "x2": 0.46,
+          "y2": 0.3,
+          "label": "push up on sack",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.5,
+          "x2": 0.58,
+          "y2": 0.72,
+          "label": "push down on hands",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.3,
+          "y": 0.3,
+          "text": "300 N each way",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s6q6": {
+      "env": "water",
+      "tag": "3RD LAW",
+      "caption": "A swimmer pushing water backwards",
+      "props": [
+        {
+          "t": "swimmer",
+          "x": 0.46,
+          "y": 0.72,
+          "h": 0.18,
+          "anim": {
+            "kind": "move",
+            "dx": 0.14,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.6,
+          "y": 0.78,
+          "x2": 0.86,
+          "y2": 0.78,
+          "label": "water pushed back",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.32,
+          "y": 0.66,
+          "x2": 0.08,
+          "y2": 0.66,
+          "label": "swimmer moves forward",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s6q7": {
+      "env": "grass",
+      "tag": "GRAVITY PAIR",
+      "caption": "A fruit falling toward the ground",
+      "props": [
+        {
+          "t": "tree",
+          "x": 0.7,
+          "y": 0.84,
+          "h": 0.6
+        },
+        {
+          "t": "ball",
+          "x": 0.7,
+          "y": 0.42,
+          "r": 0.05,
+          "c": "red",
+          "anim": {
+            "kind": "move",
+            "dx": 0.0,
+            "dy": 0.34,
+            "dur": 1.0,
+            "delay": 0.5,
+            "ease": "in"
+          }
+        },
+        {
+          "t": "earth",
+          "x": 0.16,
+          "y": 0.8,
+          "r": 0.09
+        },
+        {
+          "t": "arrow",
+          "x": 0.8,
+          "y": 0.34,
+          "x2": 0.8,
+          "y2": 0.56,
+          "label": "fruit pulled down",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.26,
+          "y": 0.7,
+          "x2": 0.4,
+          "y2": 0.58,
+          "label": "Earth pulled up",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s6q8": {
+      "env": "market",
+      "tag": "3RD LAW",
+      "caption": "A vendor pushing a cart of durian",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.16,
+          "y": 0.84,
+          "h": 0.34,
+          "pose": "push",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "cart",
+          "x": 0.58,
+          "y": 0.84,
+          "w": 0.32,
+          "label": "durian",
+          "anim": {
+            "kind": "move",
+            "dx": 0.14,
+            "dy": 0.0,
+            "dur": 1.3,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.26,
+          "y": 0.74,
+          "x2": 0.42,
+          "y2": 0.74,
+          "label": "push on cart",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.54,
+          "y": 0.64,
+          "x2": 0.38,
+          "y2": 0.64,
+          "label": "cart on hands",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s6q9": {
+      "env": "road",
+      "tag": "COLLISION",
+      "caption": "A truck and a motorcycle meeting head-on",
+      "props": [
+        {
+          "t": "truck",
+          "x": 0.28,
+          "y": 0.84,
+          "w": 0.38,
+          "anim": {
+            "kind": "move",
+            "dx": 0.08,
+            "dy": 0.0,
+            "dur": 0.8,
+            "delay": 0.4,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "motorcycle",
+          "x": 0.74,
+          "y": 0.84,
+          "w": 0.22,
+          "anim": {
+            "kind": "move",
+            "dx": -0.08,
+            "dy": 0.0,
+            "dur": 0.8,
+            "delay": 0.4,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.44,
+          "y": 0.72,
+          "x2": 0.54,
+          "y2": 0.72,
+          "label": "F",
+          "c": "blue",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.4,
+            "delay": 0.5,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.66,
+          "y": 0.72,
+          "x2": 0.56,
+          "y2": 0.72,
+          "label": "F",
+          "c": "red",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.4,
+            "delay": 0.5,
+            "ease": "out"
+          }
+        }
+      ]
+    },
+    "s6q10": {
+      "env": "sky",
+      "tag": "ROCKET",
+      "caption": "A rocket throwing exhaust downwards",
+      "props": [
+        {
+          "t": "rocket",
+          "x": 0.5,
+          "y": 0.82,
+          "h": 0.36,
+          "anim": {
+            "kind": "move",
+            "dx": 0.0,
+            "dy": -0.3,
+            "dur": 1.6,
+            "delay": 0.3,
+            "ease": "in"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.76,
+          "x2": 0.62,
+          "y2": 0.94,
+          "label": "exhaust",
+          "c": "red",
+          "width": 0.008,
+          "anim": {
+            "kind": "move",
+            "dx": 0.0,
+            "dy": -0.3,
+            "dur": 1.6,
+            "delay": 0.3,
+            "ease": "in"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.35,
+          "y": 0.4,
+          "text": "rocket rises",
+          "size": 0.038,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s6q11": {
+      "env": "classroom",
+      "tag": "FORCE PAIRS",
+      "caption": "Two interacting objects, two forces",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.3,
+          "y": 0.84,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "blue",
+          "label": "1"
+        },
+        {
+          "t": "box",
+          "x": 0.7,
+          "y": 0.84,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "orange",
+          "label": "2"
+        },
+        {
+          "t": "arrow",
+          "x": 0.4,
+          "y": 0.72,
+          "x2": 0.58,
+          "y2": 0.72,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.6,
+          "y": 0.8,
+          "x2": 0.42,
+          "y2": 0.8,
+          "label": "",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.38,
+          "text": "two forces, two objects",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s6q12": {
+      "env": "ice",
+      "tag": "SKATERS",
+      "caption": "Two skaters pushing apart on ice",
+      "props": [
+        {
+          "t": "skater",
+          "x": 0.34,
+          "y": 0.84,
+          "h": 0.32,
+          "label": "50 kg",
+          "anim": {
+            "kind": "move",
+            "dx": -0.12,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.5,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "skater",
+          "x": 0.66,
+          "y": 0.84,
+          "h": 0.32,
+          "label": "70 kg",
+          "anim": {
+            "kind": "move",
+            "dx": 0.1,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.5,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.42,
+          "y": 0.72,
+          "x2": 0.54,
+          "y2": 0.72,
+          "label": "push",
+          "c": "blue",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.3,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.72,
+          "x2": 0.46,
+          "y2": 0.72,
+          "label": "push",
+          "c": "red",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.3,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        }
+      ]
+    },
+    "s6q13": {
+      "env": "indoor",
+      "tag": "3RD LAW",
+      "caption": "A worker pushing a crate across the floor",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.2,
+          "y": 0.84,
+          "h": 0.34,
+          "pose": "push",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "box",
+          "x": 0.6,
+          "y": 0.84,
+          "w": 0.22,
+          "h": 0.18,
+          "c": "wood",
+          "label": "crate"
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.74,
+          "x2": 0.46,
+          "y2": 0.74,
+          "label": "push on crate",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.56,
+          "y": 0.64,
+          "x2": 0.4,
+          "y2": 0.64,
+          "label": "crate on hands",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s6q14": {
+      "env": "space",
+      "tag": "GRAVITY PAIR",
+      "caption": "Earth and a satellite pulling on each other",
+      "props": [
+        {
+          "t": "earth",
+          "x": 0.3,
+          "y": 0.62,
+          "r": 0.15
+        },
+        {
+          "t": "satellite",
+          "x": 0.74,
+          "y": 0.44,
+          "s": 0.09
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.48,
+          "x2": 0.44,
+          "y2": 0.56,
+          "label": "on Earth",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.54,
+          "x2": 0.66,
+          "y2": 0.46,
+          "label": "on satellite",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.52,
+          "y": 0.82,
+          "text": "equal and opposite",
+          "size": 0.036,
+          "c": "white",
+          "bold": true
+        }
+      ]
+    },
+    "s6q15": {
+      "env": "court",
+      "tag": "JUMPING",
+      "caption": "A player jumping off the court floor",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.5,
+          "y": 0.78,
+          "h": 0.36,
+          "pose": "jump",
+          "facing": 1,
+          "label": "",
+          "c": "blue",
+          "anim": {
+            "kind": "move",
+            "dx": 0.0,
+            "dy": -0.18,
+            "dur": 0.8,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.6,
+          "x2": 0.62,
+          "y2": 0.38,
+          "label": "floor pushes up",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.38,
+          "y": 0.56,
+          "x2": 0.38,
+          "y2": 0.78,
+          "label": "feet push down",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s6q16": {
+      "env": "road",
+      "tag": "HORSE AND CART",
+      "caption": "A horse pulling a cart by a rope",
+      "props": [
+        {
+          "t": "horse",
+          "x": 0.24,
+          "y": 0.84,
+          "h": 0.26
+        },
+        {
+          "t": "cart",
+          "x": 0.7,
+          "y": 0.84,
+          "w": 0.26,
+          "label": "cart"
+        },
+        {
+          "t": "rope",
+          "x": 0.38,
+          "y": 0.64,
+          "x2": 0.56,
+          "y2": 0.64,
+          "width": 0.005
+        },
+        {
+          "t": "arrow",
+          "x": 0.4,
+          "y": 0.74,
+          "x2": 0.54,
+          "y2": 0.74,
+          "label": "rope on cart",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.74,
+          "y": 0.72,
+          "x2": 0.62,
+          "y2": 0.72,
+          "label": "friction",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s6q17": {
+      "env": "space",
+      "tag": "IMPULSE PAIR",
+      "caption": "Two steel balls pushing apart in space",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.3,
+          "y": 0.54,
+          "r": 0.055,
+          "c": "steel",
+          "anim": {
+            "kind": "move",
+            "dx": 0.16,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "ball",
+          "x": 0.7,
+          "y": 0.54,
+          "r": 0.055,
+          "c": "steel",
+          "anim": {
+            "kind": "move",
+            "dx": -0.16,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.4,
+          "y": 0.54,
+          "x2": 0.52,
+          "y2": 0.54,
+          "label": "",
+          "c": "blue",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.3,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.6,
+          "y": 0.54,
+          "x2": 0.48,
+          "y2": 0.54,
+          "label": "",
+          "c": "red",
+          "width": 0.008,
+          "anim": {
+            "kind": "grow",
+            "dur": 0.3,
+            "delay": 0.1,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.3,
+          "text": "equal and opposite",
+          "size": 0.04,
+          "c": "white",
+          "bold": true
+        }
+      ]
+    },
+    "s6q18": {
+      "env": "road",
+      "tag": "HORSE AND CART",
+      "caption": "A horse pushing on the ground to move",
+      "props": [
+        {
+          "t": "horse",
+          "x": 0.26,
+          "y": 0.84,
+          "h": 0.26
+        },
+        {
+          "t": "cart",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.24,
+          "label": "wagon"
+        },
+        {
+          "t": "rope",
+          "x": 0.4,
+          "y": 0.62,
+          "x2": 0.58,
+          "y2": 0.62,
+          "width": 0.005
+        },
+        {
+          "t": "arrow",
+          "x": 0.26,
+          "y": 0.78,
+          "x2": 0.12,
+          "y2": 0.78,
+          "label": "hoof pushes ground",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.72,
+          "y": 0.74,
+          "x2": 0.86,
+          "y2": 0.74,
+          "label": "wagon friction",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s6q19": {
+      "env": "sky",
+      "tag": "BALLOON",
+      "caption": "A balloon letting air escape",
+      "props": [
+        {
+          "t": "balloon",
+          "x": 0.5,
+          "y": 0.8,
+          "h": 0.28,
+          "anim": {
+            "kind": "move",
+            "dx": 0.0,
+            "dy": -0.28,
+            "dur": 1.4,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.74,
+          "x2": 0.62,
+          "y2": 0.92,
+          "label": "air out",
+          "c": "red",
+          "width": 0.008,
+          "anim": {
+            "kind": "move",
+            "dx": 0.0,
+            "dy": -0.28,
+            "dur": 1.4,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "label",
+          "x": 0.34,
+          "y": 0.42,
+          "text": "balloon up",
+          "size": 0.038,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s6q20": {
+      "env": "indoor",
+      "tag": "PAIR CHECK",
+      "caption": "Pushing a filing cabinet across the floor",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.16,
+          "y": 0.84,
+          "h": 0.34,
+          "pose": "push",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "box",
+          "x": 0.6,
+          "y": 0.84,
+          "w": 0.2,
+          "h": 0.28,
+          "c": "steel",
+          "label": "cabinet"
+        },
+        {
+          "t": "arrow",
+          "x": 0.28,
+          "y": 0.7,
+          "x2": 0.44,
+          "y2": 0.7,
+          "label": "push",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.56,
+          "y": 0.58,
+          "x2": 0.4,
+          "y2": 0.58,
+          "label": "",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.7,
+          "y": 0.82,
+          "x2": 0.88,
+          "y2": 0.82,
+          "label": "floor friction",
+          "c": "green",
+          "width": 0.008
+        }
+      ]
+    },
+    "s7q1": {
+      "env": "classroom",
+      "tag": "FORCE PAIR",
+      "caption": "One pair of forces between two blocks",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.32,
+          "y": 0.84,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "blue",
+          "label": "A"
+        },
+        {
+          "t": "box",
+          "x": 0.68,
+          "y": 0.84,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "orange",
+          "label": "B"
+        },
+        {
+          "t": "arrow",
+          "x": 0.42,
+          "y": 0.72,
+          "x2": 0.58,
+          "y2": 0.72,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.8,
+          "x2": 0.42,
+          "y2": 0.8,
+          "label": "",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.38,
+          "text": "same type, same pair",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s7q2": {
+      "env": "market",
+      "tag": "NORMAL FORCE",
+      "caption": "A coconut resting on a market table",
+      "props": [
+        {
+          "t": "table",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.4,
+          "h": 0.26
+        },
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.58,
+          "r": 0.06,
+          "c": "wood_dark"
+        },
+        {
+          "t": "arrow",
+          "x": 0.4,
+          "y": 0.42,
+          "x2": 0.4,
+          "y2": 0.22,
+          "label": "normal",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.6,
+          "y": 0.52,
+          "x2": 0.6,
+          "y2": 0.74,
+          "label": "weight",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "both forces on the coconut",
+          "size": 0.03,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s7q3": {
+      "env": "water",
+      "tag": "3RD LAW",
+      "caption": "A passenger stepping from a boat onto the bank",
+      "props": [
+        {
+          "t": "boat",
+          "x": 0.58,
+          "y": 0.84,
+          "w": 0.34
+        },
+        {
+          "t": "person",
+          "x": 0.26,
+          "y": 0.84,
+          "h": 0.32,
+          "pose": "kick",
+          "facing": 1,
+          "label": "passenger",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.76,
+          "x2": 0.54,
+          "y2": 0.76,
+          "label": "foot on boat",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.44,
+          "y": 0.66,
+          "x2": 0.28,
+          "y2": 0.66,
+          "label": "boat on foot",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s7q4": {
+      "env": "classroom",
+      "tag": "FORCE PAIR",
+      "caption": "The two forces of one interaction",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.32,
+          "y": 0.84,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "blue",
+          "label": "A"
+        },
+        {
+          "t": "box",
+          "x": 0.68,
+          "y": 0.84,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "orange",
+          "label": "B"
+        },
+        {
+          "t": "arrow",
+          "x": 0.42,
+          "y": 0.72,
+          "x2": 0.58,
+          "y2": 0.72,
+          "label": "",
+          "c": "purple",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.8,
+          "x2": 0.42,
+          "y2": 0.8,
+          "label": "",
+          "c": "purple",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.38,
+          "text": "same type of force",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s7q5": {
+      "env": "grass",
+      "tag": "FOOT ON SAND",
+      "caption": "A shoe pressing on sandy ground",
+      "props": [
+        {
+          "t": "shoe",
+          "x": 0.46,
+          "y": 0.84,
+          "w": 0.2,
+          "facing": 1
+        },
+        {
+          "t": "arrow",
+          "x": 0.34,
+          "y": 0.78,
+          "x2": 0.14,
+          "y2": 0.78,
+          "label": "sand pushes foot",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.52,
+          "y": 0.72,
+          "x2": 0.72,
+          "y2": 0.72,
+          "label": "foot pushes sand",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.46,
+          "y": 0.52,
+          "text": "beach",
+          "size": 0.038,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s7q6": {
+      "env": "classroom",
+      "tag": "ONE OBJECT, ONE PAIR",
+      "caption": "Two arrows on one box, versus one pair on two boxes",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.14,
+          "h": 0.12,
+          "c": "blue",
+          "label": "one object"
+        },
+        {
+          "t": "arrow",
+          "x": 0.16,
+          "y": 0.74,
+          "x2": 0.32,
+          "y2": 0.74,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.74,
+          "x2": 0.2,
+          "y2": 0.74,
+          "label": "",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "box",
+          "x": 0.62,
+          "y": 0.84,
+          "w": 0.12,
+          "h": 0.11,
+          "c": "blue",
+          "label": "A"
+        },
+        {
+          "t": "box",
+          "x": 0.84,
+          "y": 0.84,
+          "w": 0.12,
+          "h": 0.11,
+          "c": "orange",
+          "label": "B"
+        },
+        {
+          "t": "arrow",
+          "x": 0.68,
+          "y": 0.72,
+          "x2": 0.78,
+          "y2": 0.72,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.78,
+          "y": 0.78,
+          "x2": 0.68,
+          "y2": 0.78,
+          "label": "",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.26,
+          "y": 0.42,
+          "text": "F_net = 0?",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.73,
+          "y": 0.42,
+          "text": "action-reaction",
+          "size": 0.03,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s7q7": {
+      "env": "classroom",
+      "tag": "MAGNETS",
+      "caption": "A magnet attracting an iron block",
+      "props": [
+        {
+          "t": "magnet",
+          "x": 0.3,
+          "y": 0.84,
+          "w": 0.18
+        },
+        {
+          "t": "box",
+          "x": 0.7,
+          "y": 0.84,
+          "w": 0.12,
+          "h": 0.1,
+          "c": "steel",
+          "label": "iron",
+          "anim": {
+            "kind": "move",
+            "dx": -0.06,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.4,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.42,
+          "y": 0.74,
+          "x2": 0.58,
+          "y2": 0.74,
+          "label": "pull",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.82,
+          "x2": 0.46,
+          "y2": 0.82,
+          "label": "pull",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.46,
+          "text": "magnetic pair",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s7q8": {
+      "env": "road",
+      "tag": "TIRE AND ROAD",
+      "caption": "A van's tyres pushing on the road",
+      "props": [
+        {
+          "t": "van",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.4,
+          "c": "paper"
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.76,
+          "x2": 0.18,
+          "y2": 0.76,
+          "label": "tyres push road",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.46,
+          "y": 0.66,
+          "x2": 0.66,
+          "y2": 0.66,
+          "label": "road pushes van",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.42,
+          "text": "van speeding up",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s7q9": {
+      "env": "classroom",
+      "tag": "GRAVITY PAIR",
+      "caption": "A book and the Earth pulling on each other",
+      "props": [
+        {
+          "t": "table",
+          "x": 0.46,
+          "y": 0.84,
+          "w": 0.34,
+          "h": 0.2
+        },
+        {
+          "t": "box",
+          "x": 0.46,
+          "y": 0.64,
+          "w": 0.14,
+          "h": 0.1,
+          "c": "blue",
+          "label": "book"
+        },
+        {
+          "t": "earth",
+          "x": 0.84,
+          "y": 0.52,
+          "r": 0.055
+        },
+        {
+          "t": "arrow",
+          "x": 0.54,
+          "y": 0.62,
+          "x2": 0.54,
+          "y2": 0.82,
+          "label": "book pulls Earth",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.74,
+          "y": 0.56,
+          "x2": 0.6,
+          "y2": 0.6,
+          "label": "Earth pulls book",
+          "c": "orange",
+          "width": 0.008
+        }
+      ]
+    },
+    "s7q10": {
+      "env": "indoor",
+      "tag": "WIND AND WALL",
+      "caption": "Wind pressing against a nipa hut wall",
+      "props": [
+        {
+          "t": "wall",
+          "x": 0.66,
+          "y": 0.84,
+          "w": 0.22,
+          "h": 0.44
+        },
+        {
+          "t": "arrow",
+          "x": 0.16,
+          "y": 0.5,
+          "x2": 0.44,
+          "y2": 0.5,
+          "label": "wind pushes wall",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.46,
+          "y": 0.64,
+          "x2": 0.18,
+          "y2": 0.64,
+          "label": "wall pushes wind",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.4,
+          "y": 0.3,
+          "text": "nipa hut",
+          "size": 0.038,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s7q11": {
+      "env": "classroom",
+      "tag": "TENSION",
+      "caption": "A hanging lamp and its cord",
+      "props": [
+        {
+          "t": "lamp",
+          "x": 0.5,
+          "y": 0.84,
+          "h": 0.58
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.28,
+          "x2": 0.64,
+          "y2": 0.08,
+          "label": "tension",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.34,
+          "x2": 0.36,
+          "y2": 0.56,
+          "label": "weight",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.7,
+          "text": "lamp at rest",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s7q12": {
+      "env": "grass",
+      "tag": "TENSION",
+      "caption": "A rope pulling a sled",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.16,
+          "y": 0.84,
+          "h": 0.34,
+          "pose": "pull",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "rope",
+          "x": 0.34,
+          "y": 0.62,
+          "x2": 0.64,
+          "y2": 0.62,
+          "width": 0.006
+        },
+        {
+          "t": "box",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.22,
+          "h": 0.09,
+          "c": "wood",
+          "label": "sled"
+        },
+        {
+          "t": "arrow",
+          "x": 0.42,
+          "y": 0.56,
+          "x2": 0.58,
+          "y2": 0.56,
+          "label": "T on sled",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.68,
+          "x2": 0.42,
+          "y2": 0.68,
+          "label": "T on rope",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s7q13": {
+      "env": "indoor",
+      "tag": "HANGING",
+      "caption": "A gymnast hanging from a bar",
+      "props": [
+        {
+          "t": "cable",
+          "x": 0.12,
+          "y": 0.34,
+          "x2": 0.88,
+          "y2": 0.34
+        },
+        {
+          "t": "person",
+          "x": 0.5,
+          "y": 0.74,
+          "h": 0.34,
+          "pose": "hang",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.42,
+          "x2": 0.64,
+          "y2": 0.22,
+          "label": "bar pushes hands",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.36,
+          "x2": 0.36,
+          "y2": 0.56,
+          "label": "hands pull bar",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s7q14": {
+      "env": "classroom",
+      "tag": "FAN",
+      "caption": "A fan pushing air across the room",
+      "props": [
+        {
+          "t": "fan",
+          "x": 0.34,
+          "y": 0.84,
+          "s": 0.34
+        },
+        {
+          "t": "arrow",
+          "x": 0.44,
+          "y": 0.6,
+          "x2": 0.8,
+          "y2": 0.6,
+          "label": "air pushed forward",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.22,
+          "y": 0.46,
+          "x2": 0.4,
+          "y2": 0.46,
+          "label": "air pushes fan back",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s7q15": {
+      "env": "lab",
+      "tag": "SCALES",
+      "caption": "Two spring scales joined and pulled",
+      "props": [
+        {
+          "t": "spring_scale",
+          "x": 0.32,
+          "y": 0.8,
+          "h": 0.26,
+          "label": "45 N"
+        },
+        {
+          "t": "spring_scale",
+          "x": 0.68,
+          "y": 0.8,
+          "h": 0.26,
+          "label": "45 N"
+        },
+        {
+          "t": "rope",
+          "x": 0.4,
+          "y": 0.64,
+          "x2": 0.6,
+          "y2": 0.64,
+          "width": 0.005
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.32,
+          "text": "both read the same",
+          "size": 0.038,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s7q16": {
+      "env": "indoor",
+      "tag": "CONTACT PAIR",
+      "caption": "A crate resting on the floor",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.24,
+          "h": 0.2,
+          "c": "wood",
+          "label": "crate"
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.76,
+          "x2": 0.84,
+          "y2": 0.76,
+          "label": "floor on crate",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.68,
+          "x2": 0.44,
+          "y2": 0.68,
+          "label": "crate on floor",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.42,
+          "text": "contact pair",
+          "size": 0.038,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s7q17": {
+      "env": "space",
+      "tag": "GRAVITY PAIR",
+      "caption": "Earth and a satellite: equal and opposite pulls",
+      "props": [
+        {
+          "t": "earth",
+          "x": 0.34,
+          "y": 0.6,
+          "r": 0.16
+        },
+        {
+          "t": "satellite",
+          "x": 0.74,
+          "y": 0.46,
+          "w": 0.1
+        },
+        {
+          "t": "arrow",
+          "x": 0.66,
+          "y": 0.5,
+          "x2": 0.48,
+          "y2": 0.56,
+          "label": "Earth pulls satellite",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.5,
+          "y": 0.64,
+          "x2": 0.66,
+          "y2": 0.58,
+          "label": "satellite pulls Earth",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.52,
+          "y": 0.82,
+          "text": "equal and opposite",
+          "size": 0.036,
+          "c": "white",
+          "bold": true
+        }
+      ]
+    },
+    "s7q18": {
+      "env": "water",
+      "tag": "PRESSURE",
+      "caption": "Water pressure acting on a submerged anchor",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.62,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "steel",
+          "label": "anchor"
+        },
+        {
+          "t": "arrow",
+          "x": 0.32,
+          "y": 0.58,
+          "x2": 0.42,
+          "y2": 0.58,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.68,
+          "y": 0.58,
+          "x2": 0.58,
+          "y2": 0.58,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.5,
+          "y": 0.42,
+          "x2": 0.5,
+          "y2": 0.52,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.5,
+          "y": 0.82,
+          "x2": 0.5,
+          "y2": 0.72,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.3,
+          "text": "many contact pairs",
+          "size": 0.036,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s7q19": {
+      "env": "court",
+      "tag": "TUG OF WAR",
+      "caption": "Two teams pulling opposite ends of a rope",
+      "props": [
+        {
+          "t": "rope",
+          "x": 0.16,
+          "y": 0.56,
+          "x2": 0.84,
+          "y2": 0.56,
+          "c": "red",
+          "width": 0.006
+        },
+        {
+          "t": "person",
+          "x": 0.08,
+          "y": 0.84,
+          "h": 0.3,
+          "pose": "pull",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "person",
+          "x": 0.92,
+          "y": 0.84,
+          "h": 0.3,
+          "pose": "pull",
+          "facing": -1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.42,
+          "y": 0.48,
+          "x2": 0.3,
+          "y2": 0.48,
+          "label": "A on rope",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.48,
+          "x2": 0.7,
+          "y2": 0.48,
+          "label": "B on rope",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.38,
+          "text": "two pairs",
+          "size": 0.038,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s7q20": {
+      "env": "road",
+      "tag": "PAIR CHECK",
+      "caption": "A car accelerating on a provincial road",
+      "props": [
+        {
+          "t": "car",
+          "x": 0.46,
+          "y": 0.84,
+          "w": 0.36,
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.74,
+          "x2": 0.8,
+          "y2": 0.74,
+          "label": "tyre on road",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.64,
+          "x2": 0.36,
+          "y2": 0.64,
+          "label": "road on tyre",
+          "c": "green",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.4,
+          "text": "valid pair: tyre and road",
+          "size": 0.032,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s8q1": {
+      "env": "classroom",
+      "tag": "FREE-BODY",
+      "caption": "Free-body diagrams for two objects",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.26,
+          "y": 0.68,
+          "w": 0.14,
+          "h": 0.12,
+          "c": "blue",
+          "label": "A"
+        },
+        {
+          "t": "arrow",
+          "x": 0.26,
+          "y": 0.54,
+          "x2": 0.26,
+          "y2": 0.36,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.26,
+          "y": 0.82,
+          "x2": 0.26,
+          "y2": 0.92,
+          "label": "",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "box",
+          "x": 0.72,
+          "y": 0.68,
+          "w": 0.14,
+          "h": 0.12,
+          "c": "orange",
+          "label": "B"
+        },
+        {
+          "t": "arrow",
+          "x": 0.72,
+          "y": 0.54,
+          "x2": 0.72,
+          "y2": 0.36,
+          "label": "",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.72,
+          "y": 0.82,
+          "x2": 0.72,
+          "y2": 0.86,
+          "label": "",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.2,
+          "text": "one diagram per object",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s8q2": {
+      "env": "classroom",
+      "tag": "VECTORS",
+      "caption": "A force vector and its parts",
+      "props": [
+        {
+          "t": "arrow",
+          "x": 0.28,
+          "y": 0.62,
+          "x2": 0.76,
+          "y2": 0.38,
+          "label": "F",
+          "c": "blue",
+          "width": 0.012
+        },
+        {
+          "t": "label",
+          "x": 0.24,
+          "y": 0.7,
+          "text": "tail",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.8,
+          "y": 0.32,
+          "text": "head",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.24,
+          "text": "length = size, arrow = direction",
+          "size": 0.034,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s8q3": {
+      "env": "market",
+      "tag": "3RD LAW",
+      "caption": "A worker and a truck pushing on each other",
+      "props": [
+        {
+          "t": "truck",
+          "x": 0.32,
+          "y": 0.84,
+          "w": 0.42
+        },
+        {
+          "t": "person",
+          "x": 0.82,
+          "y": 0.84,
+          "h": 0.3,
+          "pose": "push",
+          "facing": -1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.68,
+          "y": 0.72,
+          "x2": 0.54,
+          "y2": 0.72,
+          "label": "500 N on truck",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.54,
+          "y": 0.8,
+          "x2": 0.68,
+          "y2": 0.8,
+          "label": "500 N on worker",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s8q4": {
+      "env": "classroom",
+      "tag": "PAIR LABELS",
+      "caption": "A passenger and a truck in contact",
+      "props": [
+        {
+          "t": "truck",
+          "x": 0.34,
+          "y": 0.84,
+          "w": 0.38
+        },
+        {
+          "t": "person",
+          "x": 0.74,
+          "y": 0.84,
+          "h": 0.28,
+          "pose": "push",
+          "facing": -1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.72,
+          "x2": 0.5,
+          "y2": 0.72,
+          "label": "truck on passenger",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.5,
+          "y": 0.8,
+          "x2": 0.62,
+          "y2": 0.8,
+          "label": "passenger on truck",
+          "c": "red",
+          "width": 0.008
+        }
+      ]
+    },
+    "s8q5": {
+      "env": "market",
+      "tag": "MUD",
+      "caption": "A motorcycle accelerating through mud",
+      "props": [
+        {
+          "t": "motorcycle",
+          "x": 0.46,
+          "y": 0.84,
+          "w": 0.32,
+          "anim": {
+            "kind": "move",
+            "dx": 0.14,
+            "dy": 0.0,
+            "dur": 1.4,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.76,
+          "x2": 0.16,
+          "y2": 0.76,
+          "label": "tyre pushes mud back",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.66,
+          "x2": 0.82,
+          "y2": 0.66,
+          "label": "mud pushes tyre",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.4,
+          "text": "action-reaction",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s8q6": {
+      "env": "slope",
+      "tag": "ZIPLINE",
+      "caption": "A rider hanging from a zipline cable",
+      "props": [
+        {
+          "t": "cable",
+          "x": 0.06,
+          "y": 0.24,
+          "x2": 0.94,
+          "y2": 0.1
+        },
+        {
+          "t": "trolley",
+          "x": 0.5,
+          "y": 0.2,
+          "w": 0.12
+        },
+        {
+          "t": "person",
+          "x": 0.5,
+          "y": 0.56,
+          "h": 0.3,
+          "pose": "hang",
+          "facing": 1,
+          "label": "588 N",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.18,
+          "x2": 0.62,
+          "y2": 0.02,
+          "label": "tension",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.38,
+          "y": 0.34,
+          "x2": 0.38,
+          "y2": 0.54,
+          "label": "weight",
+          "c": "orange",
+          "width": 0.008
+        }
+      ]
+    },
+    "s8q7": {
+      "env": "classroom",
+      "tag": "FBD",
+      "caption": "A labelled free-body diagram",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.62,
+          "w": 0.2,
+          "h": 0.16,
+          "c": "blue",
+          "label": "object"
+        },
+        {
+          "t": "arrow",
+          "x": 0.5,
+          "y": 0.46,
+          "x2": 0.5,
+          "y2": 0.26,
+          "label": "N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.5,
+          "y": 0.78,
+          "x2": 0.5,
+          "y2": 0.94,
+          "label": "W",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.62,
+          "x2": 0.16,
+          "y2": 0.62,
+          "label": "f",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.62,
+          "x2": 0.84,
+          "y2": 0.62,
+          "label": "F",
+          "c": "green",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.14,
+          "text": "clean, labelled vectors",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s8q8": {
+      "env": "market",
+      "tag": "F = ma",
+      "caption": "A 60 kg labourer pushed with 500 N",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.46,
+          "y": 0.84,
+          "h": 0.36,
+          "pose": "stand",
+          "facing": 1,
+          "label": "",
+          "c": "blue",
+          "anim": {
+            "kind": "move",
+            "dx": 0.14,
+            "dy": 0.0,
+            "dur": 1.3,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "arrow",
+          "x": 0.6,
+          "y": 0.66,
+          "x2": 0.84,
+          "y2": 0.66,
+          "label": "500 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.46,
+          "y": 0.32,
+          "text": "m = 60 kg",
+          "size": 0.045,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.46,
+          "y": 0.42,
+          "text": "a = ?",
+          "size": 0.06,
+          "c": "blue",
+          "bold": true
+        }
+      ]
+    },
+    "s8q9": {
+      "env": "market",
+      "tag": "F = ma",
+      "caption": "A 6 000 kg truck pushed with 500 N",
+      "props": [
+        {
+          "t": "truck",
+          "x": 0.48,
+          "y": 0.84,
+          "w": 0.46
+        },
+        {
+          "t": "arrow",
+          "x": 0.68,
+          "y": 0.72,
+          "x2": 0.9,
+          "y2": 0.72,
+          "label": "500 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.44,
+          "y": 0.34,
+          "text": "m = 6 000 kg",
+          "size": 0.042,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.44,
+          "y": 0.44,
+          "text": "a = ?",
+          "size": 0.06,
+          "c": "blue",
+          "bold": true
+        }
+      ]
+    },
+    "s8q10": {
+      "env": "market",
+      "tag": "F = ma",
+      "caption": "A 250 kg motorcycle pushed with 500 N",
+      "props": [
+        {
+          "t": "motorcycle",
+          "x": 0.46,
+          "y": 0.84,
+          "w": 0.32
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.72,
+          "x2": 0.86,
+          "y2": 0.72,
+          "label": "500 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.42,
+          "y": 0.34,
+          "text": "m = 250 kg",
+          "size": 0.042,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.42,
+          "y": 0.44,
+          "text": "a = ?",
+          "size": 0.06,
+          "c": "blue",
+          "bold": true
+        }
+      ]
+    },
+    "s8q11": {
+      "env": "market",
+      "tag": "SURFACES",
+      "caption": "The same motorcycle on mud and on concrete",
+      "props": [
+        {
+          "t": "motorcycle",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.26
+        },
+        {
+          "t": "label",
+          "x": 0.26,
+          "y": 0.62,
+          "text": "mud",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "arrow",
+          "x": 0.38,
+          "y": 0.76,
+          "x2": 0.58,
+          "y2": 0.76,
+          "label": "more grip",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "motorcycle",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.26
+        },
+        {
+          "t": "label",
+          "x": 0.72,
+          "y": 0.62,
+          "text": "concrete",
+          "size": 0.036,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "arrow",
+          "x": 0.84,
+          "y": 0.76,
+          "x2": 0.94,
+          "y2": 0.76,
+          "label": "less grip",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s8q12": {
+      "env": "grass",
+      "tag": "COMPONENTS",
+      "caption": "A trolley on a rough slope",
+      "props": [
+        {
+          "t": "incline",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.78,
+          "h": 0.46
+        },
+        {
+          "t": "trolley",
+          "x": 0.56,
+          "y": 0.581,
+          "w": 0.12
+        },
+        {
+          "t": "arrow",
+          "x": 0.64,
+          "y": 0.4,
+          "x2": 0.64,
+          "y2": 0.54,
+          "label": "W",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.48,
+          "y": 0.62,
+          "x2": 0.28,
+          "y2": 0.73,
+          "label": "W sin theta",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.34,
+          "y": 0.24,
+          "text": "weight has components",
+          "size": 0.032,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s8q13": {
+      "env": "slope",
+      "tag": "ZIPLINE",
+      "caption": "The trolley's forces on the zipline",
+      "props": [
+        {
+          "t": "cable",
+          "x": 0.06,
+          "y": 0.24,
+          "x2": 0.94,
+          "y2": 0.1
+        },
+        {
+          "t": "trolley",
+          "x": 0.5,
+          "y": 0.2,
+          "w": 0.12
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.18,
+          "x2": 0.62,
+          "y2": 0.02,
+          "label": "cable on trolley",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.38,
+          "y": 0.28,
+          "x2": 0.38,
+          "y2": 0.46,
+          "label": "trolley on cable",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.62,
+          "text": "588 N each way",
+          "size": 0.036,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s8q14": {
+      "env": "classroom",
+      "tag": "FBD RULES",
+      "caption": "What belongs on a free-body diagram",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.46,
+          "y": 0.62,
+          "w": 0.2,
+          "h": 0.16,
+          "c": "blue",
+          "label": "object"
+        },
+        {
+          "t": "earth",
+          "x": 0.8,
+          "y": 0.44,
+          "r": 0.05
+        },
+        {
+          "t": "arrow",
+          "x": 0.46,
+          "y": 0.78,
+          "x2": 0.46,
+          "y2": 0.94,
+          "label": "weight",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.8,
+          "y": 0.52,
+          "x2": 0.66,
+          "y2": 0.58,
+          "label": "on another object",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.2,
+          "text": "one object per diagram",
+          "size": 0.038,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.8,
+          "y": 0.68,
+          "text": "not allowed",
+          "size": 0.03,
+          "c": "red",
+          "bold": true
+        }
+      ]
+    },
+    "s8q15": {
+      "env": "indoor",
+      "tag": "3RD LAW",
+      "caption": "A worker pushing a loader across the floor",
+      "props": [
+        {
+          "t": "person",
+          "x": 0.2,
+          "y": 0.84,
+          "h": 0.34,
+          "pose": "push",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "box",
+          "x": 0.62,
+          "y": 0.84,
+          "w": 0.24,
+          "h": 0.2,
+          "c": "steel",
+          "label": "loader"
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.72,
+          "x2": 0.48,
+          "y2": 0.72,
+          "label": "300 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.56,
+          "y": 0.62,
+          "x2": 0.38,
+          "y2": 0.62,
+          "label": "300 N back",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "both accelerate differently",
+          "size": 0.032,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s8q16": {
+      "env": "grass",
+      "tag": "COMPONENTS",
+      "caption": "A 60 kg crate on an inclined zipline",
+      "props": [
+        {
+          "t": "incline",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.78,
+          "h": 0.46
+        },
+        {
+          "t": "box",
+          "x": 0.56,
+          "y": 0.581,
+          "w": 0.12,
+          "h": 0.1,
+          "c": "wood",
+          "label": "60 kg"
+        },
+        {
+          "t": "arrow",
+          "x": 0.66,
+          "y": 0.38,
+          "x2": 0.66,
+          "y2": 0.53,
+          "label": "588 N",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.48,
+          "y": 0.6,
+          "x2": 0.3,
+          "y2": 0.7,
+          "label": "W sin theta",
+          "c": "orange",
+          "width": 0.008
+        }
+      ]
+    },
+    "s8q17": {
+      "env": "lab",
+      "tag": "F = ma",
+      "caption": "A 120 N pull on two connected blocks",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.26,
+          "y": 0.84,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "blue",
+          "label": "A",
+          "anim": {
+            "kind": "move",
+            "dx": 0.08,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "box",
+          "x": 0.62,
+          "y": 0.84,
+          "w": 0.16,
+          "h": 0.14,
+          "c": "orange",
+          "label": "B",
+          "anim": {
+            "kind": "move",
+            "dx": 0.12,
+            "dy": 0.0,
+            "dur": 1.2,
+            "delay": 0.3,
+            "ease": "out"
+          }
+        },
+        {
+          "t": "rope",
+          "x": 0.34,
+          "y": 0.78,
+          "x2": 0.54,
+          "y2": 0.78,
+          "width": 0.005
+        },
+        {
+          "t": "arrow",
+          "x": 0.7,
+          "y": 0.8,
+          "x2": 0.9,
+          "y2": 0.8,
+          "label": "120 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.54,
+          "y": 0.7,
+          "x2": 0.4,
+          "y2": 0.7,
+          "label": "T",
+          "c": "green",
+          "width": 0.008
+        }
+      ]
+    },
+    "s8q18": {
+      "env": "indoor",
+      "tag": "FRICTION",
+      "caption": "A 400 N push on a crate with friction",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.52,
+          "y": 0.84,
+          "w": 0.24,
+          "h": 0.18,
+          "c": "wood",
+          "label": "100 kg"
+        },
+        {
+          "t": "person",
+          "x": 0.14,
+          "y": 0.84,
+          "h": 0.32,
+          "pose": "push",
+          "facing": 1,
+          "label": "",
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.26,
+          "y": 0.74,
+          "x2": 0.38,
+          "y2": 0.74,
+          "label": "400 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.68,
+          "y": 0.68,
+          "x2": 0.52,
+          "y2": 0.68,
+          "label": "friction",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.52,
+          "y": 0.42,
+          "text": "mu = 0.3",
+          "size": 0.04,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s8q19": {
+      "env": "indoor",
+      "tag": "ELEVATOR",
+      "caption": "A 1 000 kg elevator hanging from a cable",
+      "props": [
+        {
+          "t": "cable",
+          "x": 0.5,
+          "y": 0.06,
+          "x2": 0.5,
+          "y2": 0.34
+        },
+        {
+          "t": "elevator",
+          "x": 0.5,
+          "y": 0.86,
+          "w": 0.3,
+          "h": 0.34
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.34,
+          "x2": 0.62,
+          "y2": 0.12,
+          "label": "11 800 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.38,
+          "y": 0.56,
+          "x2": 0.38,
+          "y2": 0.78,
+          "label": "9 800 N",
+          "c": "orange",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.3,
+          "text": "1 000 kg",
+          "size": 0.036,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s8q20": {
+      "env": "grass",
+      "tag": "TRACTOR AND TRAILER",
+      "caption": "A tractor pulling a trailer",
+      "props": [
+        {
+          "t": "tractor",
+          "x": 0.24,
+          "y": 0.84,
+          "w": 0.26
+        },
+        {
+          "t": "trailer",
+          "x": 0.7,
+          "y": 0.84,
+          "w": 0.3
+        },
+        {
+          "t": "cable",
+          "x": 0.38,
+          "y": 0.68,
+          "x2": 0.56,
+          "y2": 0.68
+        },
+        {
+          "t": "arrow",
+          "x": 0.48,
+          "y": 0.6,
+          "x2": 0.64,
+          "y2": 0.6,
+          "label": "T",
+          "c": "green",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.72,
+          "y": 0.4,
+          "text": "friction 2 500 N",
+          "size": 0.03,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.42,
+          "y": 0.4,
+          "text": "10 000 N",
+          "size": 0.03,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s2q16": {
+      "env": "classroom",
+      "tag": "VECTOR",
+      "caption": "Force arrow: length shows magnitude",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.18,
+          "h": 0.12,
+          "c": "wood",
+          "label": "box"
+        },
+        {
+          "t": "arrow",
+          "x": 0.22,
+          "y": 0.78,
+          "x2": 0.42,
+          "y2": 0.78,
+          "label": "small force",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.58,
+          "y": 0.78,
+          "x2": 0.88,
+          "y2": 0.78,
+          "label": "large force",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.58,
+          "text": "arrow length = magnitude",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s2q17": {
+      "env": "classroom",
+      "tag": "NET FORCE",
+      "caption": "Two pushes right, friction left",
+      "props": [
+        {
+          "t": "box",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.2,
+          "h": 0.14,
+          "c": "wood",
+          "label": "box"
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.78,
+          "x2": 0.12,
+          "y2": 0.78,
+          "label": "15 N",
+          "c": "gray",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.7,
+          "y": 0.78,
+          "x2": 0.9,
+          "y2": 0.78,
+          "label": "35 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.7,
+          "y": 0.66,
+          "x2": 0.9,
+          "y2": 0.66,
+          "label": "25 N",
+          "c": "blue",
+          "width": 0.008
+        }
+      ]
+    },
+    "s2q18": {
+      "env": "court",
+      "tag": "NET FORCE",
+      "caption": "Tug-of-war: two teams pull opposite ways",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "240 N  vs  215 N",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "arrow",
+          "x": 0.2,
+          "y": 0.78,
+          "x2": 0.02,
+          "y2": 0.78,
+          "label": "240 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.8,
+          "y": 0.78,
+          "x2": 0.98,
+          "y2": 0.78,
+          "label": "215 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.62,
+          "text": "net force to the stronger side",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s2q19": {
+      "env": "road",
+      "tag": "NET FORCE",
+      "caption": "Push reduced while friction stays",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.22,
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.72,
+          "x2": 0.78,
+          "y2": 0.72,
+          "label": "10 N push",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.38,
+          "y": 0.72,
+          "x2": 0.22,
+          "y2": 0.72,
+          "label": "20 N friction",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.56,
+          "text": "net force points left",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s2q20": {
+      "env": "court",
+      "tag": "FORCE",
+      "caption": "Racket strikes ball at an angle",
+      "props": [
+        {
+          "t": "ball",
+          "x": 0.3,
+          "y": 0.7,
+          "r": 0.06,
+          "c": "yellow"
+        },
+        {
+          "t": "arrow",
+          "x": 0.36,
+          "y": 0.7,
+          "x2": 0.62,
+          "y2": 0.5,
+          "label": "racket force",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.7,
+          "x2": 0.55,
+          "y2": 0.55,
+          "label": "new motion",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "unbalanced force at an angle",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q16": {
+      "env": "classroom",
+      "tag": "FORMULA",
+      "caption": "Fnet is the net force in F = ma",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.36,
+          "text": "Fnet = m a",
+          "size": 0.11,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "formula",
+          "x": 0.5,
+          "y": 0.62,
+          "text": "Fnet = m a",
+          "size": 0.06,
+          "highlight": "F"
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.76,
+          "text": "Fnet is the net force",
+          "size": 0.034,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q17": {
+      "env": "classroom",
+      "tag": "MASS",
+      "caption": "Mass is measured in kilograms",
+      "props": [
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.4,
+          "text": "m",
+          "size": 0.16,
+          "c": "navy",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.6,
+          "text": "kilogram (kg)",
+          "size": 0.06,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.74,
+          "text": "SI unit of mass",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q18": {
+      "env": "road",
+      "tag": "F = ma",
+      "caption": "Greater force gives greater acceleration",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.3,
+          "y": 0.84,
+          "w": 0.2,
+          "c": "blue"
+        },
+        {
+          "t": "cart",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.2,
+          "c": "red"
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.7,
+          "x2": 0.45,
+          "y2": 0.7,
+          "label": "small F",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.72,
+          "y": 0.7,
+          "x2": 0.92,
+          "y2": 0.7,
+          "label": "large F",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.46,
+          "text": "same mass, different force",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q19": {
+      "env": "road",
+      "tag": "F = ma",
+      "caption": "3 kg accelerating at 4 m/s2",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.22,
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.72,
+          "x2": 0.82,
+          "y2": 0.72,
+          "label": "Fnet = ?",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.56,
+          "text": "m = 3 kg, a = 4 m/s2",
+          "size": 0.045,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.44,
+          "text": "F = m a",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    },
+    "s5q20": {
+      "env": "road",
+      "tag": "F = ma",
+      "caption": "Same mass, different net forces",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.3,
+          "y": 0.84,
+          "w": 0.2,
+          "c": "blue"
+        },
+        {
+          "t": "cart",
+          "x": 0.72,
+          "y": 0.84,
+          "w": 0.2,
+          "c": "red"
+        },
+        {
+          "t": "arrow",
+          "x": 0.3,
+          "y": 0.7,
+          "x2": 0.42,
+          "y2": 0.7,
+          "label": "10 N",
+          "c": "blue",
+          "width": 0.008
+        },
+        {
+          "t": "arrow",
+          "x": 0.72,
+          "y": 0.7,
+          "x2": 0.92,
+          "y2": 0.7,
+          "label": "30 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.46,
+          "text": "same mass",
+          "size": 0.04,
+          "c": "gray",
+          "bold": true
+        }
+      ]
+    },
+    "s5q21": {
+      "env": "road",
+      "tag": "F = ma",
+      "caption": "24 N on an 8 kg cart",
+      "props": [
+        {
+          "t": "cart",
+          "x": 0.5,
+          "y": 0.84,
+          "w": 0.22,
+          "c": "blue"
+        },
+        {
+          "t": "arrow",
+          "x": 0.62,
+          "y": 0.72,
+          "x2": 0.84,
+          "y2": 0.72,
+          "label": "24 N",
+          "c": "red",
+          "width": 0.008
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.56,
+          "text": "m = 8 kg, F = 24 N",
+          "size": 0.045,
+          "c": "gray",
+          "bold": true
+        },
+        {
+          "t": "label",
+          "x": 0.5,
+          "y": 0.44,
+          "text": "a = F / m = 3 m/s2",
+          "size": 0.06,
+          "c": "navy",
+          "bold": true
+        }
+      ]
+    }
+  }
+}

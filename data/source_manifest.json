@@ -1,0 +1,114 @@
+{
+  "source_document": "(NEWTON'S PLAYGROUND)TECHNOLOGICAL_PEDAGOGICAL_INNOVATION(session 1-8).docx",
+  "source_path": "Z:\\Projects\\physics_learning_appV2\\(NEWTON'S PLAYGROUND)TECHNOLOGICAL_PEDAGOGICAL_INNOVATION(session 1-8).docx",
+  "source_sha256": "32bc0fc469e154cde381a34ff2858fd992280e6b8670d0fe09e7a0299bdc99f1",
+  "source_bytes": 26621812,
+  "source_pages": 295,
+  "source_creator": "Dean Marcho Rosal",
+  "source_modified": "2026-10-20 13:55:14",
+  "extraction": {
+    "blocks": 721,
+    "paragraphs": 713,
+    "tables": 8,
+    "images": 79,
+    "text_bytes": 313695
+  },
+  "generated": {
+    "sessions": 8,
+    "session_questions": 150,
+    "session_question_counts": {
+      "1": 20,
+      "2": 15,
+      "3": 20,
+      "4": 20,
+      "5": 15,
+      "6": 20,
+      "7": 20,
+      "8": 20
+    },
+    "session_term_counts": {
+      "1": 7,
+      "2": 7,
+      "3": 7,
+      "4": 8,
+      "5": 7,
+      "6": 7,
+      "7": 7,
+      "8": 7
+    },
+    "challenge_questions": 280,
+    "challenge_levels": 4,
+    "challenge_sets_per_level": 7,
+    "challenge_questions_per_set": 10,
+    "challenge_question_counts_by_law": {
+      "first": 70,
+      "second": 70,
+      "third": 70,
+      "mixed": 70
+    },
+    "concept_terms": 57,
+    "shared_vocabulary_terms": 56,
+    "unique_terms": 92,
+    "generated_files": {
+      "data/questions.json": {
+        "bytes": 168966,
+        "sha256": "0E2416C885D3325A9A3F13741E07E39887900DFCC6177F5EFC6C6AFE4389725D"
+      },
+      "data/challenge_questions.json": {
+        "bytes": 277672,
+        "sha256": "F9B7CB5ECF5B5687CFBC3B06A3E33449DF5FD9F59341FDFBDEE8C2A4CC5288C3"
+      },
+      "data/terms.json": {
+        "bytes": 49120,
+        "sha256": "C92B07AAA5E420EFD431B929AD76B0E5B0FF1FB6ACAA6D41CE66FAC9CC5057CF"
+      },
+      "data/lessons.json": {
+        "bytes": 71266,
+        "sha256": "6FE5F7E88FB02C1A683AE813F79245BE83E1BE0B1ACCAC6EB2B83B3F872CA27C"
+      },
+      "data/word_of_day/concepts.json": {
+        "bytes": 26068,
+        "sha256": "D83FE2D8E35649BC54D9843D58C909810FF3DF0F3A1ECD58A2CA2ADFE8355292"
+      }
+    },
+    "source_images_bundled": 26,
+    "source_image_placements": 27,
+    "source_images_by_session": {
+      "3": 7,
+      "4": 6,
+      "5": 5,
+      "6": 3,
+      "7": 3,
+      "8": 3
+    },
+    "term_variants": 21,
+    "official_meanings": 113
+  },
+  "normalization": [
+    "Word block order is preserved, including paragraphs, tables, page breaks, text boxes, headers/footers, notes and image references. The mc:Fallback copy of text boxes is skipped so text is not duplicated.",
+    "Extraction-only markers such as [TEXTBOX][/TEXTBOX] and private-use bullet glyphs are removed from displayed text; the source markup is not shown to learners.",
+    "Source formula notation that survived as plain text is normalized to readable math symbols for the formula page (for example, arrows and multiplication signs), without changing the physics.",
+    "Two source labels name the wrong session in the running text (sessions 6 and 8). The lesson identity is taken from the session table and the correct session number, not from the mislabelled running text; the official lesson wording is otherwise preserved.",
+    "English is used as the Tagalog fallback only where the source supplies no Tagalog translation. Official Tagalog is used wherever the source provides it, principally the vocabulary and concept-of-the-day terms.",
+    "Duplicate concept terms that appear in more than one session keep EVERY official meaning. A name that the source defines twice has one glossary record and a `term_variants` entry for each additional official definition, labelled with the session or the shared vocabulary list it came from; nothing is merged away.",
+    "The 21 additional official meanings are: 8 session-specific concept-of-the-day records (s2_equilibrium, s3_force, s3_net_force, s4_inertia, s4_friction, s4_unbalanced_force, s6_magnitude, s6_equilibrium) and 13 shared A-Z definitions whose wording differs from the concept-of-the-day wording (Acceleration, Anomalous, Collinear, Configuration, Empirical, Equilibrium, Inertia, Magnitude, Propulsion, Resolution, Schematic, Variable, Vector).",
+    "Each session's key-term list points at that session's OWN official concept record, so all 57 official concept records are reachable from the session they belong to.",
+    "The final LECTURE row of each session table is the heading the source puts above its worked examples and sample problems. It is restored verbatim, together with the four 'How Students Learn' rows the later sessions carry.",
+    "The worked examples and sample problems are the source's own images, shipped unmodified under assets/official/source_images/ and shown on the lecture page in source order."
+  ],
+  "source_discrepancies": [
+    "The Challenge Comprehensive Question Bank has 18 items whose official answer key disagrees with the official solution text beside it: c2s2q10, c2s3q7, c2s4q1, c2s5q1, c2s6q3, c2s6q4, c2s6q9, c2s7q1, c4s4q3, c4s4q4, c4s5q4, c4s5q6, c4s6q1, c4s6q2, c4s6q3, c4s6q4, c4s6q6, c4s6q8. The official answer-key letter is preserved verbatim and both texts are shown; this is flagged for curriculum review rather than silently corrected.",
+    "The source contains a small number of internal cross-reference and session-number inconsistencies (including running-text labels that say SESSION 1 or SESSION 3 inside the Session 6 and Session 8 tables). The table identity is authoritative here.",
+    "The source has no summary for any session. The lecture page's last page is therefore labelled for what it shows - the official simulation brief - and no longer repeats the competency under a summary heading."
+  ],
+  "content_notes": [
+    "Session questions come from the Progress Check row of each of the 8 session tables; the official answer key and option order are preserved verbatim.",
+    "The 280-question Challenge Comprehensive Question Bank is available in Practice Mode only; it is never mixed into an official session quiz.",
+    "Tagalog is official for the vocabulary and concept-of-the-day terms. The source document provides the assessments and lecture bodies in English only, so the Tagalog UI falls back to the English source text for those fields.",
+    "Sessions 1 and 2 have no separate lecture body in the source; their lecture page is composed from the official competency and the official concept terms and definitions, with an explicit source note on the page.",
+    "Law mapping: Sessions 1-2 are First Law, Sessions 3-5 are Second Law, and Sessions 6-8 are Third Law.",
+    "Sessions 3-8 use the official lecture text from the DOCX, including the heading that introduces the worked examples and the sample problems. The Simulation row is shown on the last lecture page as the official simulation brief.",
+    "The 9 official sample-problem pages (sessions 6-8) and the 18 placements of the 17 official worked-example images (sessions 3-5) are shipped as the source's own images and shown on the lecture page in source order.",
+    "The Concept of the Day shows the official meaning once. The source supplies no example, so no example line is printed."
+  ]
+}

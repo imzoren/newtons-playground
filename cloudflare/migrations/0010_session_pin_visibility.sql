@@ -1,0 +1,56 @@
+-- Newton's Playground - Cloudflare D1 schema, migration 10.
+--
+-- Two problems, one column.
+--
+-- ## 1. THE TEACHER CANNOT SEE THE PIN THEY JUST PUT ON THE BOARD
+--
+-- `classroom_sessions.pin_hash` is a PBKDF2 digest, so the PIN that was displayed
+-- once at creation (and once per rotation) could never be shown again. A teacher
+-- who closed the tab, or who opened the dashboard on the projector after the
+-- lesson started, had no way to recover the number students were typing - and the
+-- obvious response, rotating, invalidates every grant already in a student's hand
+-- for no benefit.
+--
+-- `pin_current` stores the PIN itself, so an ACTIVE session can show it again and
+-- be copied. It is deliberately:
+--
+--   - written only at creation and at rotation;
+--   - NULLed the moment the window is closed or revoked, and ignored for any
+--     window whose window has passed (see classroom.js), so it never outlives the
+--     session it authorizes;
+--   - returned only by the TEACHER's own routes, never by a student route, and
+--     never in a log;
+--   - never a substitute for the hash: the hash stays the verification authority
+--     for anything created before this column existed, and the plaintext is
+--     compared with a constant-time comparison when it is there.
+--
+-- The exposure this creates is bounded and stated rather than hidden: for the life
+-- of one announced classroom window, a reader of this table could learn the six
+-- digits on the board. That is the same window of time the PIN is spoken aloud in
+-- a classroom, and it ends when the window does. The alternative - a teacher who
+-- cannot read back the code they are teaching with - is a lesson that simply does
+-- not run.
+--
+-- ## 2. THE NUMBER A STUDENT TYPES WAS THE WRONG NUMBER
+--
+-- The dashboard has always displayed `content_session_no` - "Session 3" - because
+-- that is the lesson number on the worksheet. The student typed it, and the server
+-- looked for a classroom_sessions ROW WITH THAT ID. Those are different numbering
+-- schemes: row id 3 was "First Law Session 1", revoked days ago, so a correct PIN
+-- for session 3 was verified against a dead window and refused with the same answer
+-- as a wrong PIN.
+--
+-- The index below is what makes "the session number and the PIN together" a lookup
+-- rather than a scan. It carries no secret of its own: it is the pair the teacher
+-- writes on the board, which the caller already knows.
+--
+-- ## FORWARD ONLY
+--
+-- One nullable column and one index. Nothing is altered, nothing is dropped,
+-- nothing is recomputed, and no existing row is touched: a window created before
+-- this migration keeps verifying against its PBKDF2 hash exactly as it did.
+
+ALTER TABLE classroom_sessions ADD COLUMN pin_current TEXT NULL;
+
+CREATE INDEX IF NOT EXISTS ix_classroom_sessions_session_pin
+    ON classroom_sessions (content_session_no, pin_current);

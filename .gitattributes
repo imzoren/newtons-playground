@@ -1,0 +1,66 @@
+# File-classification attributes.
+#
+# ## Why there is deliberately NO `text=auto` / `eol` policy yet
+#
+# The baseline commit stores files exactly as they were on 2026-10-27, and that
+# tree already mixes line endings:
+#
+#   25 .gd files, 15 .py, 9 .json, 6 .md, 2 .cfg, 1 .js, 1 .html, 1 .sha256,
+#   31 .csv, 27 .log, 26 .err and 13 .txt files contain at least one CRLF
+#   (157 tracked text files in total); the rest are LF.
+#
+# Adding `text` or `eol=lf` now would make those 157 files show as modified the
+# next time they are touched, and enforcing one ending everywhere would be a
+# repository-wide rewrite. That rewrite must be its own reviewed commit, after
+# a checkout/launch/screenshot comparison - not a side effect of this one.
+#
+# Until then the rules below only stop Git from treating binary assets as text.
+# They change no file content and cause no renormalisation.
+
+# Images
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.ico  binary
+
+# Fonts
+*.ttf   binary
+*.otf   binary
+*.woff  binary
+*.woff2 binary
+
+# Audio / video
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.mp4 binary
+
+# 3D / art sources
+*.fbx  binary
+*.glb  binary
+*.blend binary
+*.psd   binary
+
+# Documents and archives
+*.docx  binary
+*.xlsx  binary
+*.pdf   binary
+*.zip   binary
+
+# Build artifacts and credentials (kept binary even though none are committed)
+*.apk      binary
+*.aab      binary
+*.jar      binary
+*.ctex     binary
+*.stex     binary
+*.jks      binary
+*.keystore binary
+*.p12      binary
+*.pfx      binary
+
+# Databases (ignored, but never text-merge them if one is ever added)
+*.db      binary
+*.sqlite  binary
+*.sqlite3 binary

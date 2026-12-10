@@ -1,0 +1,84 @@
+# ---------------------------------------------------------------------------
+# Godot generated / editor state
+# ---------------------------------------------------------------------------
+.godot/
+/android/
+*.tmp
+*.translation
+
+# ---------------------------------------------------------------------------
+# Tool / OS metadata (machine-specific, never shared)
+# ---------------------------------------------------------------------------
+.freebuff/
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# Installed dependencies and local runtime state (installed, not authored)
+# ---------------------------------------------------------------------------
+node_modules/
+.wrangler/
+
+# ---------------------------------------------------------------------------
+# Build output (existing APKs are preserved on disk, simply not versioned)
+# ---------------------------------------------------------------------------
+builds/
+
+# ---------------------------------------------------------------------------
+# Phase 3A backend: isolated, disposable working state
+# ---------------------------------------------------------------------------
+backend/**/tmp*/
+backend/**/*.db
+backend/**/*.sqlite
+backend/**/*.sqlite3
+__pycache__/
+*.py[cod]
+.pytest_cache/
+htmlcov/
+.coverage
+
+# ---------------------------------------------------------------------------
+# Local credentials / environment (never commit)
+# ---------------------------------------------------------------------------
+# `*.jks` and `*.p12` are here because the documented release key is created
+# as `newtons-playground-release.jks`. The key itself lives outside the
+# repository, but a credential must never be committable by accident, whatever
+# its extension or wherever it is dropped.
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.local
+*.local.*
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+*.pfx
+!builds/*.keystore
+
+# Backup copies of source/document files. These are local recovery aids, not
+# source; the original files are the authoritative copies.
+*.bak
+*.dbak
+
+# Never allow a Godot user-data directory to be versioned by accident. The
+# pattern is deliberately anchored: it matches `user/`-style app data folders,
+# not project folders whose names merely begin the same way.
+app_userdata/
+/app_userdata/
+
+# ---------------------------------------------------------------------------
+# Non-redistributable research data and regenerated output
+# ---------------------------------------------------------------------------
+# Third-party voice/model data the desktop VoxCPM2 voice runtime reads under
+# res://tools/tts_research/... It is not distributed with this repository.
+/tools/tts_research/
+
+# Gate logs and capture output are regenerated, never source.
+/audit_reports/
+/screenshots/
+
+# Local staging database backups: real data, never committed, whatever the name.
+cloudflare/.staging-d1-backup-*

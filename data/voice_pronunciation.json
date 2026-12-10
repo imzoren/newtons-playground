@@ -1,0 +1,84 @@
+{
+  "_comment": "The pronunciation lexicon. It is applied to the SPOKEN text only: the displayed lesson text is never changed. Both the build script (scripts/voice/build_voice_corpus.py) and the app (scripts/audio/voice_text.gd) read THIS file, so the voice that is generated and the voice that is asked for at runtime cannot drift apart.",
+  "version": 1,
+  "_what_this_is_for": "A neural voice reads what it is given. It reads 'm/s squared' as 'm slash s squared', 'F = ma' as 'F equals m ay' with the letters spelled out, and a subscript as nothing at all. This file turns the symbols into the words a teacher would say.",
+
+  "split_on": "|",
+  "_split_note": "The lesson text carries the English and the Tagalog of one idea in a single string, separated by a pipe. Speaking the whole string reads the Tagalog half with an English voice. Splitting on the pipe and keeping the half for the current language is both more correct and what a teacher would do.",
+
+  "phrases": [
+    {"find": "F_net = m × a", "replace": "F net equals m times a"},
+    {"find": "F_net = ΣF", "replace": "F net equals the sum of F"},
+    {"find": "F_net ≠ 0", "replace": "F net is not equal to zero"},
+    {"find": "F_net = 0", "replace": "F net equals zero"},
+    {"find": "∑F = 0", "replace": "the sum of F equals zero"},
+    {"find": "a = F / m", "replace": "a equals F over m"},
+    {"find": "a = F/m", "replace": "a equals F over m"},
+    {"find": "a = F / m_p", "replace": "a equals F over m sub p"},
+    {"find": "a = F/m_p", "replace": "a equals F over m sub p"},
+    {"find": "a = F / m_t", "replace": "a equals F over m sub t"},
+    {"find": "a = F/m_t", "replace": "a equals F over m sub t"},
+    {"find": "F_A→B = −F_B→A", "replace": "F sub A on B equals minus F sub B on A"},
+    {"find": "F_A→B", "replace": "F sub A on B"},
+    {"find": "F_B→A", "replace": "F sub B on A"},
+    {"find": "F_1→2", "replace": "F sub 1 on 2"},
+    {"find": "F_2→1", "replace": "F sub 2 on 1"},
+    {"find": "a = F/m)", "replace": "a equals F over m)"},
+    {"find": "F = ma", "replace": "F equals m a"},
+    {"find": "F=ma", "replace": "F equals m a"},
+    {"find": "a ∝ F", "replace": "a is proportional to F"},
+    {"find": "∑F", "replace": "the sum of F"},
+    {"find": "F_{net}", "replace": "F net"},
+    {"find": "kg·m/s²", "replace": "kilograms meters per second squared"},
+    {"find": "kg m/s", "replace": "kilograms meters per second"},
+    {"find": "m/s²", "replace": "meters per second squared"},
+    {"find": "m/s2", "replace": "meters per second squared"},
+    {"find": "km/h", "replace": "kilometers per hour"},
+    {"find": "m/s", "replace": "meters per second"},
+    {"find": "FBDs", "replace": "F B Ds"},
+    {"find": "FBD", "replace": "F B D"},
+    {"find": "m₁", "replace": "m one"},
+    {"find": "m₂", "replace": "m two"},
+    {"find": "μₖ", "replace": "mu k"},
+    {"find": "θ", "replace": "theta"},
+    {"find": "°", "replace": " degrees"}
+  ],
+
+  "abbreviations": [
+    {"find": "N", "replace": "newtons"},
+    {"find": "kg", "replace": "kilograms"},
+    {"find": "km", "replace": "kilometers"},
+    {"find": "cm", "replace": "centimeters"},
+    {"find": "mm", "replace": "millimeters"},
+    {"find": "ms", "replace": "milliseconds"},
+    {"find": "Pa", "replace": "pascals"},
+    {"find": "Hz", "replace": "hertz"},
+    {"find": "J", "replace": "joules"},
+    {"find": "W", "replace": "watts"}
+  ],
+
+  "symbols": [
+    {"find": "=", "replace": " equals "},
+    {"find": "×", "replace": " times "},
+    {"find": "·", "replace": " times "},
+    {"find": "−", "replace": " minus "},
+    {"find": "→", "replace": " leads to "},
+    {"find": "∝", "replace": " is proportional to "},
+    {"find": "≈", "replace": " is approximately equal to "},
+    {"find": "≠", "replace": " is not equal to "},
+    {"find": "∑", "replace": "the sum of "}
+  ],
+
+  "strip": ["•", "{", "}", "$", "–"],
+
+  "subscript_rule": {
+    "brace_open": "_{",
+    "brace_open_replace": " sub ",
+    "brace_close": "}",
+    "brace_close_replace": "",
+    "underscore": "_",
+    "underscore_replace": " sub "
+  },
+
+  "_why_the_abbreviations_are_a_separate_table": "A single capital N inside a word is not a unit - 'Newton' is a name, not a newton. The abbreviation rules are therefore applied on WORD BOUNDARIES, so they fire on '10 N' and on 'F = ma' but never inside another word. The phrases and symbols are applied as plain substrings, because a formula is a formula wherever it sits in the sentence."
+}

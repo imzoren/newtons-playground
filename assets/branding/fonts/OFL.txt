@@ -1,0 +1,17 @@
+This file is a subset of **Noto Sans**, Copyright 2022 The Noto Project
+Authors, used under the SIL Open Font License, Version 1.1.
+
+  Subset: Greek capitals and subscript digits plus a few math signs
+  (U+0394, U+03A3, U+03A9, U+03B8, U+03BB, U+03BC, U+03C0, U+00D7, U+00F7,
+  U+2081, U+2082).
+
+  Full license: SIL Open Font License, Version 1.1
+  <https://scripts.sil.org/OFL>
+
+  It exists because Nunito (the app's UI face, also OFL) is Latin-only and the
+  ambient Splash formulas draw Greek symbols and subscripts. Subsetting keeps
+  the APK payload negligible; the OFL permits this without any additional
+  obligation beyond retaining this notice.
+
+The UI font (Nunito, weights 400/600/700/800/900) and this subset are both
+published under the SIL Open Font License, Version 1.1.

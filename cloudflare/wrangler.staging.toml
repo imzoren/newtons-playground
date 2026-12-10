@@ -1,0 +1,65 @@
+# Newton's Playground - STAGING.
+#
+# A SEPARATE FILE ON PURPOSE. The production configuration
+# (`cloudflare/wrangler.toml`) is never edited, never read by a staging
+# command, and never passed to `wrangler deploy` from a staging workflow. A
+# staging deploy picks this file up; a production deploy picks the other one.
+# Nothing can reach production by accident, because nothing has to be
+# un-changed to get there.
+#
+# ## What is different from production
+#
+#   worker name     newtons-playground-staging
+#   database        newtons-playground-staging  (an empty, isolated database)
+#   BANK_VERSION    v2-official-150  (the APPROVED 150-question bank; the
+#                   production database still holds the older 60-question
+#                   v1-verified bank and must not be touched until the
+#                   production change is approved on its own)
+#
+# ## What is deliberately absent
+#
+#   - no secret: the live Worker has none, so a staging Worker needs none.
+#     Every credential in this system lives in D1 (a teacher's password hash,
+#     a device credential) or on the build machine (the signing keystore).
+#   - no production database id, name, worker name or hostname.
+#   - no route, alias or custom domain: staging is reachable only on its
+#     own workers.dev hostname.
+#   - ALLOW_TEACHER_REGISTRATION is NOT set: registration stays closed, and
+#     the staging teacher is bootstrapped out of band, exactly as the
+#     production teacher is.
+
+name = "newtons-playground-staging"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "newtons-playground-staging"
+database_id = "6f5a961a-aad8-4e5e-ae0f-a4d86c3cc3e2"
+migrations_dir = "migrations"
+
+[vars]
+# The APPROVED bank, and only the approved bank, is in staging. The version
+# label is the discriminator in every scoring read, so the two banks can never
+# be mixed.
+BANK_VERSION = "v2-official-150"
+# The same CPU budget as production, so a rehearsal measures the real thing.
+# The free plan caps an invocation at 10 ms, which is why this is 10 000 and
+# not OWASP's 260 000.
+PBKDF2_ITERATIONS = "10000"
+# The health route is UNAUTHENTICATED, so whatever it returns is public, and
+# the production deployment keeps it minimal. Staging turns the descriptive
+# branch on so that the deployment can prove WHICH bank it serves -
+# `bank_version` in the health body - instead of a human reading this file.
+#
+# Nothing it adds is a secret: the bank label, the names of the auth headers
+# and the TTLs. No credential, no hash, no token.
+#
+# This is the one deliberate difference between staging and production, and
+# it is a diagnostic switch, not a behaviour: `describe()` is read by the
+# health route and by nothing else.
+HEALTH_VERBOSE = "1"
+
+[observability]
+enabled = true

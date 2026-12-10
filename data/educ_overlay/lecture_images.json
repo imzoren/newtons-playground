@@ -1,0 +1,388 @@
+{
+  "_note": "Authoritative DOCX lecture images for Sessions 1-5. Extracted unmodified from the original EDUC DOCX files in repo root. These are the only lecture materials shown for S1-5. Sessions 6-8 use complete original PPT slide decks (ppt_slides in lessons.json).",
+  "status": "SOURCE - extracted unmodified from authoritative EDUC DOCX lecture sections",
+  "sessions": {
+    "1": {
+      "items": [
+        {
+          "file": "res://assets/official/docx_lecture/s1_lec_01.jpeg",
+          "kind": "docx_lecture_image",
+          "index": 1,
+          "total": 10,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 125,
+          "docx_media": "media/image3.jpeg",
+          "width": 1112,
+          "height": 493,
+          "type": "visual"
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s1_lec_02.png",
+          "kind": "docx_lecture_image",
+          "index": 2,
+          "total": 10,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 125,
+          "docx_media": "media/image4.png",
+          "width": 1080,
+          "height": 599,
+          "type": "visual"
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s1_lec_03.png",
+          "kind": "docx_lecture_image",
+          "index": 3,
+          "total": 10,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 125,
+          "docx_media": "media/image5.png",
+          "width": 675,
+          "height": 377,
+          "type": "visual"
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s1_lec_04.jpg",
+          "kind": "docx_lecture_image",
+          "index": 4,
+          "total": 10,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 135,
+          "docx_media": "media/image6.jpg",
+          "width": 1143,
+          "height": 623,
+          "type": "visual"
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s1_lec_05.jpg",
+          "kind": "docx_lecture_image",
+          "index": 5,
+          "total": 10,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 136,
+          "docx_media": "media/image7.jpg",
+          "width": 1135,
+          "height": 619,
+          "type": "visual"
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s1_lec_06.jpg",
+          "kind": "docx_lecture_image",
+          "index": 6,
+          "total": 10,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 140,
+          "docx_media": "media/image8.jpg",
+          "width": 1110,
+          "height": 606,
+          "type": "visual"
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s1_lec_07.jpg",
+          "kind": "docx_lecture_image",
+          "index": 7,
+          "total": 10,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 146,
+          "docx_media": "media/image9.jpg",
+          "width": 1122,
+          "height": 612,
+          "type": "visual"
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s1_lec_08.png",
+          "kind": "docx_lecture_image",
+          "index": 8,
+          "total": 10,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 151,
+          "docx_media": "media/image10.png",
+          "width": 1036,
+          "height": 583,
+          "type": "visual"
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s1_lec_09.png",
+          "kind": "docx_lecture_image",
+          "index": 9,
+          "total": 10,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 153,
+          "docx_media": "media/image11.png",
+          "width": 770,
+          "height": 420,
+          "type": "visual"
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s1_lec_10.png",
+          "kind": "docx_lecture_image",
+          "index": 10,
+          "total": 10,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 162,
+          "docx_media": "media/image12.png",
+          "width": 762,
+          "height": 415,
+          "type": "visual"
+        }
+      ]
+    },
+    "2": {
+      "items": [
+        {
+          "file": "res://assets/official/docx_lecture/s2_lec_01.png",
+          "kind": "docx_lecture_image",
+          "index": 1,
+          "total": 3,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 486,
+          "docx_media": "media/image23.png",
+          "width": 1063,
+          "height": 598
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s2_lec_02.png",
+          "kind": "docx_lecture_image",
+          "index": 2,
+          "total": 3,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 492,
+          "docx_media": "media/image24.png",
+          "width": 1063,
+          "height": 598
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s2_lec_03.png",
+          "kind": "docx_lecture_image",
+          "index": 3,
+          "total": 3,
+          "source_doc": "Corrected_session_1-2.docx",
+          "docx_para": 496,
+          "docx_media": "media/image25.png",
+          "width": 1063,
+          "height": 598
+        }
+      ]
+    },
+    "3": {
+      "items": [
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_01.png",
+          "kind": "docx_lecture_image",
+          "index": 1,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 89,
+          "docx_media": "media/image3.png",
+          "width": 1024,
+          "height": 559
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_02.jpeg",
+          "kind": "docx_lecture_image",
+          "index": 2,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 89,
+          "docx_media": "media/image4.jpeg",
+          "width": 1087,
+          "height": 581
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_03.png",
+          "kind": "docx_lecture_image",
+          "index": 3,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 89,
+          "docx_media": "media/image5.png",
+          "width": 1024,
+          "height": 559
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_04.png",
+          "kind": "docx_lecture_image",
+          "index": 4,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 89,
+          "docx_media": "media/image6.png",
+          "width": 1024,
+          "height": 559
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_05.png",
+          "kind": "docx_lecture_image",
+          "index": 5,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 89,
+          "docx_media": "media/image7.png",
+          "width": 1024,
+          "height": 559
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_06.png",
+          "kind": "docx_lecture_image",
+          "index": 6,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 90,
+          "docx_media": "media/image8.png",
+          "width": 1024,
+          "height": 559
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_07.png",
+          "kind": "docx_lecture_image",
+          "index": 7,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 91,
+          "docx_media": "media/image9.png",
+          "width": 1059,
+          "height": 612
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_08.png",
+          "kind": "docx_lecture_image",
+          "index": 8,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 92,
+          "docx_media": "media/image10.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_09.png",
+          "kind": "docx_lecture_image",
+          "index": 9,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 94,
+          "docx_media": "media/image11.png",
+          "width": 1067,
+          "height": 494
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_10.png",
+          "kind": "docx_lecture_image",
+          "index": 10,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 95,
+          "docx_media": "media/image12.png",
+          "width": 1072,
+          "height": 495
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s3_lec_11.png",
+          "kind": "docx_lecture_image",
+          "index": 11,
+          "total": 11,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 96,
+          "docx_media": "media/image13.png",
+          "width": 1065,
+          "height": 490
+        }
+      ]
+    },
+    "4": {
+      "items": [
+        {
+          "file": "res://assets/official/docx_lecture/s4_lec_01.png",
+          "kind": "docx_lecture_image",
+          "index": 1,
+          "total": 3,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 337,
+          "docx_media": "media/image19.png",
+          "width": 1108,
+          "height": 739
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s4_lec_02.png",
+          "kind": "docx_lecture_image",
+          "index": 2,
+          "total": 3,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 340,
+          "docx_media": "media/image20.png",
+          "width": 1095,
+          "height": 505
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s4_lec_03.png",
+          "kind": "docx_lecture_image",
+          "index": 3,
+          "total": 3,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 341,
+          "docx_media": "media/image21.png",
+          "width": 1136,
+          "height": 523
+        }
+      ]
+    },
+    "5": {
+      "items": [
+        {
+          "file": "res://assets/official/docx_lecture/s5_lec_01.jpeg",
+          "kind": "docx_lecture_image",
+          "index": 1,
+          "total": 5,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 554,
+          "docx_media": "media/image24.jpeg",
+          "width": 1009,
+          "height": 563
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s5_lec_02.jpeg",
+          "kind": "docx_lecture_image",
+          "index": 2,
+          "total": 5,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 555,
+          "docx_media": "media/image25.jpeg",
+          "width": 986,
+          "height": 550
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s5_lec_03.png",
+          "kind": "docx_lecture_image",
+          "index": 3,
+          "total": 5,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 557,
+          "docx_media": "media/image26.png",
+          "width": 1024,
+          "height": 572
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s5_lec_04.png",
+          "kind": "docx_lecture_image",
+          "index": 4,
+          "total": 5,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 559,
+          "docx_media": "media/image27.png",
+          "width": 1024,
+          "height": 474
+        },
+        {
+          "file": "res://assets/official/docx_lecture/s5_lec_05.png",
+          "kind": "docx_lecture_image",
+          "index": 5,
+          "total": 5,
+          "source_doc": "SESSION 3-5 final.docx",
+          "docx_para": 559,
+          "docx_media": "media/image28.png",
+          "width": 1024,
+          "height": 572
+        }
+      ]
+    }
+  }
+}
