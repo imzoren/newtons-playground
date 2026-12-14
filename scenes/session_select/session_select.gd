@@ -553,7 +553,7 @@ class _TitleBanner extends Control:
 				if measured <= area - 4.0:
 					break
 				fs -= 1
-			_title.add_theme_font_size_override("font_size", fs)
+			TextScale.apply_fitted(_title, fs)
 		queue_redraw()
 
 	func _draw() -> void:
@@ -999,20 +999,20 @@ func _place_track(k: float, n: int, w: float, h: float) -> void:
 		var tag: Label = p["tag"]
 		var tag_w := minf(card_w - 28.0, 150.0 * k)
 		var tag_fs := TextScale.px("body", maxi(9, int(round(10.5 * k))))
-		tag.add_theme_font_size_override("font_size", tag_fs)
+		TextScale.apply_fitted(tag, tag_fs)
 		_put(tag, (card_w - tag_w) * 0.5, 2.0, tag_w, tag_h - 2.0,
 			HORIZONTAL_ALIGNMENT_CENTER, 1, false)
 
 		var title: Label = p["title"]
 		var t_fs := int(title_sizes[sid])
-		title.add_theme_font_size_override("font_size", t_fs)
+		TextScale.apply_fitted(title, t_fs)
 		var title_y := tag_h + 6.0 + pad * 0.20
 		_put(title, pad, title_y, inner_w, title_h, HORIZONTAL_ALIGNMENT_CENTER,
 			title_lines, true)
 
 		var topic: Label = p["topic"]
 		var d_fs := int(topic_sizes[sid])
-		topic.add_theme_font_size_override("font_size", d_fs)
+		TextScale.apply_fitted(topic, d_fs)
 		var topic_y := title_y + title_h + 4.0
 		_put(topic, pad, topic_y, inner_w, topic_h, HORIZONTAL_ALIGNMENT_CENTER,
 			topic_lines, true)
@@ -1029,7 +1029,7 @@ func _place_track(k: float, n: int, w: float, h: float) -> void:
 		var caption: Label = p["caption"]
 		if has_caption and not caption.text.strip_edges().is_empty():
 			var c_fs := int(cap_sizes.get(sid, cap_line_h))
-			caption.add_theme_font_size_override("font_size", c_fs)
+			TextScale.apply_fitted(caption, c_fs)
 			caption.visible = true
 			var cap_y := topic_y + topic_h + 4.0
 			var cap_room := maxf(0.0, action.position.y - cap_y - 3.0)

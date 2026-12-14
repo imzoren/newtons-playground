@@ -120,7 +120,7 @@ func _ready() -> void:
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_title.add_theme_font_override("font", _title_font)
-	_title.add_theme_font_size_override("font_size",
+	TextScale.apply_to(_title, "section",
 		maxi(10, int(clampf(header_h * 0.50, 9.0, 19.0))))
 	_title.add_theme_color_override("font_color", CREAM)
 	_title.add_theme_color_override("font_shadow_color", Color(0.04, 0.13, 0.24, 0.5))
@@ -140,7 +140,9 @@ func _layout_ribbon() -> void:
 	var pad: float = maxf(7.0, 9.0 * k)
 	var icon_s: float = hh * 0.64
 	var avail: float = size.x - maxf(14.0, 20.0 * k)
-	var fs := int(clampf(hh * 0.50, 9.0, 19.0))
+	# The band is taller than the type, so the learner's text size applies
+	# here too; the loop below still shrinks a long name until it fits.
+	var fs := int(clampf(hh * 0.50 * TextScale.factor(), 9.0, 19.0))
 	var tw: float = _title_font.get_string_size(title_text,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	while fs > 8 and pad * 2.0 + icon_s + 7.0 + tw > avail:
@@ -152,7 +154,7 @@ func _layout_ribbon() -> void:
 	_icon_rect = Rect2(_ribbon_rect.position.x + pad - 2.0,
 		_ribbon_rect.position.y + (hh - icon_s) * 0.5, icon_s, icon_s)
 	var tx: float = _icon_rect.end.x + 7.0
-	_title.add_theme_font_size_override("font_size", fs)
+	TextScale.apply_fitted(_title, fs)
 	# The wrapper sits at the content rect, so the ribbon's band is a negative
 	# offset from it.
 	_title.position = Vector2(tx - _content_left,
@@ -414,7 +416,8 @@ static func quality_picker(current: int, kk: float) -> OptionButton:
 	# The popup is the same parchment family as the chip.
 	var popup := b.get_popup()
 	popup.add_theme_font_override("font", ThemeFactory.font(&"bold"))
-	popup.add_theme_font_size_override("font_size", maxi(11, int(round(15.0 * kk))))
+	TextScale.apply_fitted(popup,
+		TextScale.px("body", maxi(11, int(round(15.0 * kk)))))
 	popup.add_theme_color_override("font_color", INK)
 	popup.add_theme_color_override("font_hover_color", INK)
 	popup.add_theme_stylebox_override("panel", _option_style(false, kk, 0.0))

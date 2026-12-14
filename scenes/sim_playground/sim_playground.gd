@@ -426,7 +426,13 @@ func _build_controls_panel(host: Control) -> void:
 
 	var presets: Array = []
 	for v in _variants:
-		presets.append({"name": str((v as Dictionary).get("title", ""))})
+		# Each card carries the lab's own mass range as its one line of context,
+		# so the learner can tell a 10 g coin from a 6 t truck before opening
+		# either. Both numbers come from the variant data itself.
+		presets.append({
+			"name": str((v as Dictionary).get("title", "")),
+			"note": _variant_note(v as Dictionary),
+		})
 	if _compact_view:
 		# At narrow logical sizes the full 9-item grid would be taller than the
 		# panel. One 44px dropdown remains explicit, touch-friendly and leaves
@@ -464,7 +470,25 @@ func _build_controls_panel(host: Control) -> void:
 
 ## The mass / force / resistance controls of the variant that is open now.
 ## `add_slider` prints the label itself, so there is no caption before a slider:
-## doing both was how "PUSH (RIGHT)" came out twice.
+## doing both was how "PUSH (RIGHT)" came out twice. Each slider also gets one
+## short sentence from the localisation table explaining what it changes.
+##
+## One line of context for a scenario card: the mass range this lab opens with.
+## Both numbers are the variant's own, so a card cannot advertise a range the
+## slider does not offer.
+func _variant_note(variant: Dictionary) -> String:
+	var lo: float = float(variant.get("mass_min_kg", 0.0))
+	var hi: float = float(variant.get("mass_max_kg", 0.0))
+	if hi <= 0.0:
+		return ""
+	return "%s - %s kg" % [_short_num(lo), _short_num(hi)]
+
+## Two decimals below 1 kg, whole numbers above it, so a 10 g coin is not
+## printed as "0 kg".
+func _short_num(v: float) -> String:
+	if v < 1.0:
+		return String.num(v, 2)
+	return String.num(v, 1 if v < 10.0 else 0)
 func _build_variant_controls() -> void:
 	if _variant_controls == null or not is_instance_valid(_variant_controls):
 		return
@@ -565,6 +589,19 @@ func _on_resist_slider(v: float) -> void:
 
 func _build_challenges(host: Control) -> void:
 	host.custom_minimum_size = Vector2(PANEL_MIN_W * _k, 0.0)
+	# WHAT TO NOTICE (teaching notes) and the guided experiment open the
+	# panel: at 800x480 the graph + FBD below them are ~260 px tall, so
+	# putting the teaching text after them pushed its tail off the fold and
+	# the scrollbar was the only way to reach it. The whole panel still
+	# scrolls (same ScrollContainer), but the text a learner must read first
+	# now sits in view; the exhibits follow below it.
+	add_caption(host, Localization.t("lab_teaching_notes"))
+	_teach_label = UIKit.label("", int(11 * _k),
+		ThemeFactory.COLORS["text_body"], &"regular")
+	_teach_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+	host.add_child(_teach_label)
+	_fill_teaching_notes()
+	_build_guide(host)
 	add_caption(host, Localization.t("lab_analysis"))
 	_readout = UIKit.label("", int(11 * _k), ThemeFactory.COLORS["text_dark"],
 		&"black")
@@ -601,13 +638,7 @@ func _build_challenges(host: Control) -> void:
 	_fill_log()
 
 	# The session's own approved teaching content, exactly as the Third Law
-	# laboratory does it.
-	add_caption(host, Localization.t("lab_teaching_notes"))
-	_teach_label = UIKit.label("", int(11 * _k),
-		ThemeFactory.COLORS["text_body"], &"regular")
-	_teach_label.autowrap_mode = TextServer.AUTOWRAP_WORD
-	host.add_child(_teach_label)
-	_fill_teaching_notes()
+	# laboratory does it. (Built at the top of this panel - see above.)
 
 	# The design's own "CHALLENGES" list, and the source's physical classroom
 	# challenge where it prints one. Both belong to the VARIANT, not the screen,
@@ -617,12 +648,6 @@ func _build_challenges(host: Control) -> void:
 	_challenge_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	host.add_child(_challenge_box)
 	_fill_challenges()
-
-	# The guided experiment. The design prints an objective, a set of challenges
-	# and (for some variants) its own explanation, but not a procedure: a
-	# learner meeting the coin-drop lab for the first time had a list of
-	# challenges and no statement of what the controls on the left actually do.
-	_build_guide(host)
 
 ## ------------------------------------------------------------------ guide
 

@@ -73,22 +73,34 @@ static var _theme_type_base: Dictionary = {}
 ## instead of only newly created ones.
 static var _tracked: Array[Dictionary] = []
 
+## The same records, keyed by `instance id|theme item`, so looking one up is
+## one dictionary read. Every screen now builds its type through this module,
+## and a long session creates thousands of labels: a linear scan per label
+## would make building a screen cost more the longer the app runs.
+static var _tracked_index: Dictionary = {}
+
 static func load_setting() -> void:
 	_setting = canonical(str(SaveStore.get_setting("text_size", "normal")))
 	apply(_setting, false)
 
 ## Remembers a control and the *unscaled* font size it should honour.
-static func track(ctrl: Control, base_size: int) -> void:
+## `prop` is the theme item the size was written to: almost always
+## `font_size`, but a RichTextLabel reads `normal_font_size` and
+## `bold_font_size` instead.
+static func track(ctrl: Control, base_size: int, prop: String = "font_size") -> void:
 	if not is_instance_valid(ctrl):
 		return
 	# Store as an instance ID, not an Object reference: a freed Control would
 	# otherwise make every later `_tracked` access an invalid-instance error.
 	var id: int = ctrl.get_instance_id()
-	for entry in _tracked:
-		if int(entry.id) == id:
-			entry.base = base_size
-			return
-	_tracked.append({"id": id, "base": base_size})
+	var key: String = "%d|%s" % [id, prop]
+	var known: Variant = _tracked_index.get(key)
+	if known is Dictionary:
+		(known as Dictionary).base = base_size
+		return
+	var entry := {"id": id, "base": base_size, "prop": prop}
+	_tracked.append(entry)
+	_tracked_index[key] = entry
 
 ## The theme types that carry their OWN default font size, so the factor has
 ## to be applied to each of them and not only to the theme's default.
@@ -135,20 +147,22 @@ static func _apply_theme_default() -> void:
 
 
 static func _reapply_to_tracked() -> void:
+	# One pass forwards, and the lookup index is rebuilt as the freed controls
+	# are dropped. This runs once per preference change, not per frame.
 	var alive: Array[Dictionary] = []
-	var i := _tracked.size() - 1
-	while i >= 0:
-		var entry: Dictionary = _tracked[i]
+	var index: Dictionary = {}
+	for entry in _tracked:
 		var obj: Object = instance_from_id(int(entry.id))
 		if obj != null and obj is Control:
 			var c := obj as Control
 			if c.is_inside_tree():
-				c.add_theme_font_size_override("font_size",
+				var prop: String = str(entry.get("prop", "font_size"))
+				c.add_theme_font_size_override(prop,
 					int(round(float(entry.base) * _factor)))
-				alive.push_front(entry)
-		_tracked.remove_at(i)
-		i -= 1
+				alive.append(entry)
+				index["%d|%s" % [int(entry.id), prop]] = entry
 	_tracked = alive
+	_tracked_index = index
 
 static func apply(which: String, persist: bool = true) -> void:
 	var key := canonical(which)
@@ -218,6 +232,28 @@ static func apply_to(ctrl: Control, role: String, base: int = -1) -> void:
 		ctrl.add_theme_font_size_override("font_size", px(role, base))
 		track(ctrl, base_px(role, base))
 
+## Applies a scaled font size to a named theme item, for the controls that do
+## not read `font_size`: a RichTextLabel takes `normal_font_size` and
+## `bold_font_size`. The value is tracked like `apply_to`, so the learner's
+## choice re-sizes it later without the caller connecting a listener.
+static func apply_to_prop(ctrl: Control, prop: String, base: int) -> void:
+	if is_instance_valid(ctrl) and base > 0:
+		ctrl.add_theme_font_size_override(prop, int(round(float(base) * _factor)))
+		track(ctrl, base, prop)
+
+## Sets a pixel size the screen has already fitted to the box it has.
+##
+## Use this where a loop measures the text and shrinks the type until it fits,
+## and that loop already multiplies by `factor()` - the fitted value is a final
+## pixel size, not a design size. The size still goes through this module, so
+## no screen decides a font size on its own, and the screen re-fits whenever it
+## lays out again.
+## `ctrl` is any theme owner: a Control, or a Window such as a PopupMenu.
+static func apply_fitted(ctrl: Node, px: int, prop: String = "font_size") -> void:
+	if ctrl != null and is_instance_valid(ctrl) and px > 0 \
+			and ctrl.has_method("add_theme_font_size_override"):
+		ctrl.call("add_theme_font_size_override", prop, px)
+
 static func on_change(cb: Callable) -> void:
 	if not _listeners.has(cb):
 		_listeners.append(cb)
@@ -225,3 +261,4 @@ static func on_change(cb: Callable) -> void:
 static func clear_listeners() -> void:
 	_listeners.clear()
 	_tracked.clear()
+	_tracked_index.clear()

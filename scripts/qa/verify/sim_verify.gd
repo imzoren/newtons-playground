@@ -166,12 +166,24 @@ func _x(body: Node) -> float:
 	return float(body.call("x_m"))
 
 ## Finds a button by its visible text, so checks drive the real control.
+##
+## The shared footer plate (`_play_btn`) now carries the law's main-action
+## word while IDLE (HOLD TO PUSH, RELEASE), the same words the body plate
+## carries. A plain text search can therefore return the footer first: it
+## sits later in the tree and the stack pops it before the body plate. The
+## footer does not hold a push, so emitting `button_down` on it started the
+## clock with no force and every F/m measurement read zero. Skip it here so
+## the finder returns the control the check means to drive. The footer stays
+## reachable by the checks that look for START and by `_play_btn` directly.
 func _find_button(root: Node, needle: String) -> Button:
+	var foot: Variant = root.get("_play_btn") if root.has_method("get") else null
 	var stack: Array[Node] = [root]
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
 		for c in n.get_children():
 			stack.append(c)
+		if n is Button and foot != null and n == foot:
+			continue
 		if n is Button and str((n as Button).text).to_upper().contains(needle):
 			return n as Button
 	return null

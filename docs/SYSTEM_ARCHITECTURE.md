@@ -84,7 +84,9 @@ Harnesses isolate all of these paths before running.
 - `simulation_base.gd` is the contract for every lab: a `LabState` machine
   (`IDLE`, `RUNNING`, `PAUSED`, `COMPLETE`), `_simulate(delta)` on the **fixed
   physics tick**, pause by freezing bodies (never the scene tree), completion as
-  an edge, and a MARK COMPLETE reward paid once per law/session.
+  an edge, and a completion reward paid once per law/session. There is no MARK
+  COMPLETE button: the lab's own completion condition records the result and
+  opens the completion board by itself.
 - Each lab extends it (`sim_first`, `sim_second`, `sim_third`, `sim_lab`,
   `sim_playground`, `sim_motion`, `sim_fbd`, `sim_third_six`) and adds its own
   bodies, drawer and controls. `scripts/simulation/` holds the shared bodies

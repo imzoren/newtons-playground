@@ -314,17 +314,17 @@ function hideLoginError() {
 
 function handleLogin(event) {
   event.preventDefault();
-  const email = document.getElementById("email").value.trim();
+  const username = document.getElementById("username").value.trim();
   const password = document.getElementById("password").value;
-  if (!email || !password) {
-    setLoginError("Enter both your email and password.");
+  if (!username || !password) {
+    setLoginError("Enter both your username and password.");
     return;
   }
 
   const button = document.getElementById("login-button");
   button.disabled = true;
   button.textContent = "Signing in…";
-  api("POST", "/v1/teacher/login", { email, password })
+  api("POST", "/v1/teacher/login", { username, password })
     .then((data) => {
       // The server returns its session and its public teacher record. It does
       // not echo the password hash or anything else, so what is kept is only
@@ -352,12 +352,12 @@ function enterApp() {
   document.getElementById("login-view").hidden = true;
   document.getElementById("app").hidden = false;
   const who = state.who;
-  const email = (who && who.email) ? who.email : "";
-  document.getElementById("who").textContent = email;
-  // The same address, in the mobile navigation panel. On a phone the header
+  const identity = (who && (who.username || who.email)) ? (who.username || who.email) : "";
+  document.getElementById("who").textContent = identity;
+  // The same identity, in the mobile navigation panel. On a phone the header
   // has room for the logo, the title and the menu button, and nothing else.
   const mobileWho = document.getElementById("who-mobile");
-  if (mobileWho) mobileWho.textContent = email;
+  if (mobileWho) mobileWho.textContent = identity;
   state.view = "home";
   render();
 }
@@ -1518,7 +1518,7 @@ async function renderStudentProfile(studentId) {
     html += '<div class="card"><div class="section-head"><div class="section-head__title">'
       + "<h2>Account activity</h2>"
       + '<span class="section-head__count">teacher actions</span></div></div>'
-      + '<div class="table-wrap"><table class="table--records"><thead><tr>'
+      + '<div class="table-wrap"><table class="table--records table--cards"><thead><tr>'
       + "<th>Action</th><th>Detail</th><th>When</th></tr></thead><tbody>";
     for (const e of auditEntries) {
       html += "<tr>" + cell("Action", esc(e.action || ""))
@@ -2053,8 +2053,8 @@ function renderAccount() {
     + '<div class="identity">'
     + '<div class="identity__row"><span class="identity__label">Name</span>'
     + '<span class="identity__value">' + esc(who.display_name || "—") + "</span></div>"
-    + '<div class="identity__row"><span class="identity__label">Email</span>'
-    + '<span class="identity__value">' + esc(who.email || "—") + "</span></div>"
+    + '<div class="identity__row"><span class="identity__label">Username</span>'
+    + '<span class="identity__value">' + esc(who.username || who.email || "—") + "</span></div>"
     + '<div class="identity__row"><span class="identity__label">Member since</span>'
     + '<span class="identity__value">' + esc(dateOnly(who.created_at)) + "</span></div>"
     + "</div>"
@@ -2545,7 +2545,7 @@ function render() {
 // earlier attempt - "your session ended" left over from a token that expired
 // on a previous page load - otherwise sits there looking like the verdict on
 // the credentials being typed now.
-for (const id of ["email", "password"]) {
+for (const id of ["username", "password"]) {
   const field = document.getElementById(id);
   if (field) {
     field.addEventListener("input", () => {

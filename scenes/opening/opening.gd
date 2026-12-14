@@ -253,8 +253,11 @@ func _layout() -> void:
 	# ---- tagline banner ----------------------------------------------
 	var tag_font: Font = ThemeFactory.font(&"semibold")
 	var tag_base: int = int(clampf(h * 0.032, 13.0, 26.0))
-	var tag_fs: int = _fit_font(tag_font, _tagline.text, w * 0.40, tag_base, 11)
-	_tagline.add_theme_font_size_override("font_size", tag_fs)
+	# The learner's text size is part of the fit, and the fit shrinks the
+	# tagline again if the bigger type would overrun its ribbon.
+	var tag_fs: int = _fit_font(tag_font, _tagline.text, w * 0.40,
+		int(round(float(tag_base) * TextScale.factor())), 11)
+	TextScale.apply_fitted(_tagline, tag_fs)
 	var text_w: float = tag_font.get_string_size(_tagline.text,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, tag_fs).x
 	var ribbon_w: float = minf(w * 0.52, text_w + maxf(44.0, h * 0.10))
@@ -273,7 +276,9 @@ func _layout() -> void:
 	_start_btn.position.y = final_y
 
 func _place_title_line(l: Label, fs: int, outline: int, rect: Rect2) -> void:
-	l.add_theme_font_size_override("font_size", fs)
+	# The title is drawn art: it is fitted to the banner, not to the reading
+	# setting, so a bigger setting does not push it off the plate.
+	TextScale.apply_fitted(l, fs)
 	l.add_theme_constant_override("outline_size", outline)
 	l.position = rect.position
 	l.size = rect.size

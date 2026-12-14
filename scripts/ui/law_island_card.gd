@@ -169,23 +169,27 @@ func _layout_children() -> void:
 	_ordinal.position = Vector2(w * 0.16, 1.0)
 	_ordinal.size = Vector2(w * 0.68, _banner_h - 2.0)
 	var ord_fs: int = maxi(9, int(clampf(w * 0.034, 9.0, 13.0)))
-	_ordinal.add_theme_font_size_override("font_size", ord_fs)
+	TextScale.apply_to(_ordinal, "small", ord_fs)
 
 	var col: VBoxContainer = get_node_or_null("Content")
 	if col == null:
 		return
 
 	var title_fs: int = maxi(13, int(clampf(w * 0.066, 13.0, 25.0)))
-	var sub_fs: int = maxi(10, int(float(title_fs) * 0.58))
-	_title.add_theme_font_size_override("font_size", title_fs)
-	_subtitle.add_theme_font_size_override("font_size", sub_fs)
+	var sub_fs: int = maxi(10, int(float(title_fs) * 0.62))
+	TextScale.apply_to(_title, "section", title_fs)
+	TextScale.apply_to(_subtitle, "small", sub_fs)
+	# Everything that measures the text works in the size that will be drawn,
+	# so the plaque keeps its height at every text-size setting.
+	var title_px: int = TextScale.px("section", title_fs)
+	var sub_px: int = TextScale.px("small", sub_fs)
 
 	# A wrapping Label reports the height of its text at ONE CHARACTER wide
 	# until a width is assigned, which made the column demand 646 px on a
 	# 360 px sign. Pinning the label's own minimum to the measured wrap at the
 	# real inner width gives the container an honest number to lay out.
-	var title_h: float = _wrapped_h(_title.text, &"black", title_fs, inner_w)
-	var sub_h: float = _wrapped_h(_subtitle.text, &"bold", sub_fs, inner_w)
+	var title_h: float = _wrapped_h(_title.text, &"black", title_px, inner_w)
+	var sub_h: float = _wrapped_h(_subtitle.text, &"bold", sub_px, inner_w)
 	_title.custom_minimum_size = Vector2(inner_w, title_h)
 	_subtitle.custom_minimum_size = Vector2(inner_w, sub_h)
 	# Width FIRST: an autowrapping Label measures its minimum height against its

@@ -270,6 +270,6 @@ test('registration is the only route that reads an open env switch', async () =>
   } else {
     // A 201 must not echo the password or its hash back.
     assert.ok(!response.raw.includes(PASSWORD));
-    assert.deepEqual(Object.keys(response.body.teacher).sort(), ['created_at', 'display_name', 'email', 'id']);
+    assert.deepEqual(Object.keys(response.body.teacher).sort(), ['created_at', 'display_name', 'email', 'id', 'username']);
   }
 });

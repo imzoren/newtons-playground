@@ -399,9 +399,10 @@ func _case_back(tgt: Dictionary) -> void:
 			return
 	await _drop()
 
-## The completion path: force the lab into COMPLETE, hammer MARK COMPLETE,
-## then walk the board's REVIEW and TRY AGAIN actions. This is the moment the
-## app navigates away from a simulation, so it is a prime crash suspect.
+## The completion path: force the lab into COMPLETE and check that the record
+## and the board happen on their own, then walk the board's REVIEW and TRY
+## AGAIN actions. This is the moment the app navigates away from a simulation,
+## so it is a prime crash suspect.
 func _case_completion(tgt: Dictionary) -> void:
 	var screen: Node = await _spawn(tgt)
 	if screen == null:
@@ -418,31 +419,11 @@ func _case_completion(tgt: Dictionary) -> void:
 			% [tgt.label, str(screen.get("state"))])
 		await _drop()
 		return
-	var done_b: Button = screen.get("_complete_btn") as Button
-	if done_b == null:
-		# Some activity panels (the Session 3 trials and Session 5 F = ma
-		# demonstration) have no MARK COMPLETE plate at all: their own answer
-		# flow is what drives completion. There is nothing to hammer, but the
-		# forced completion above must still leave the lab alive and clean.
-		print("SIM_STRESS_STEP %s completion: no MARK COMPLETE plate, leaving"
-			% tgt.label)
-		await _ticks(10)
-		if not is_instance_valid(_screen):
-			_fail("%s: screen died after completing without a plate" % tgt.label)
-		await _drop()
-		return
-	if not is_instance_valid(done_b) or done_b.disabled:
-		_fail("%s: MARK COMPLETE not enabled at COMPLETE (disabled=%s state=%s)"
-			% [tgt.label,
-				str(done_b.disabled) if is_instance_valid(done_b) else "n/a",
-				str(screen.get("state"))])
-		await _drop()
-		return
-	print("SIM_STRESS_STEP %s completion: MARK COMPLETE twice" % tgt.label)
-	_press(done_b)
-	_press(done_b)
+	# There is no MARK COMPLETE button any more: reaching COMPLETE is the
+	# completion, and the board must open without a press.
+	print("SIM_STRESS_STEP %s completion: board opens on its own" % tgt.label)
 	if not await _await_popup(4000):
-		_fail("%s: the completion board never appeared" % tgt.label)
+		_fail("%s: the completion board did not open by itself" % tgt.label)
 		await _drop()
 		return
 	# REVIEW closes the board and keeps the learner on the finished stage.
@@ -452,8 +433,8 @@ func _case_completion(tgt: Dictionary) -> void:
 	await _ticks(2)
 	# Reopen it, then TRY AGAIN: a fresh run must start cleanly.
 	print("SIM_STRESS_STEP %s completion: reopen + TRY AGAIN" % tgt.label)
-	if is_instance_valid(done_b):
-		_press(done_b)
+	if is_instance_valid(_screen):
+		_screen.call("_on_complete")
 		if await _await_popup(4000):
 			if is_instance_valid(_screen):
 				_screen.call("_restart_after_completion")

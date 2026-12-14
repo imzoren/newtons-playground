@@ -154,7 +154,7 @@ func _run() -> void:
 		print("  unregistered files: %s" % ", ".join(unregistered.slice(0, 30)))
 
 	# English content must still use the original English bank.
-	var en := "The tendency of an object to resist changes in its state of motion or rest."
+	var en := "The natural tendency of an object to resist any change in its state of rest or uniform motion."
 	var en_plan: Array = AudioManager.speech_plan(en, "en")
 	_check(en_plan.size() == 1 and str((en_plan[0] as Dictionary).get("lang", "")) == "en",
 		"English definition stays in English")

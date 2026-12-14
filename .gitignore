@@ -79,6 +79,7 @@ app_userdata/
 # Gate logs and capture output are regenerated, never source.
 /audit_reports/
 /screenshots/
+/logs/
 
 # Local staging database backups: real data, never committed, whatever the name.
 cloudflare/.staging-d1-backup-*

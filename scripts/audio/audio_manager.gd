@@ -23,6 +23,13 @@ var _current_music: String = ""
 const SFX_LOG_LIMIT := 256
 var _sfx_log: Array[Dictionary] = []
 var _sfx_seq: int = 0
+## Voice dispatch ring, mirroring the SFX log above. Every clip handed to the
+## narration player is recorded here in dispatch order, so a test can prove
+## "the title clip is dispatched first" from the dispatch itself instead of
+## sampling the player's transient current stream.
+const VOICE_LOG_LIMIT := 256
+var _voice_log: Array[Dictionary] = []
+var _voice_seq: int = 0
 const SFX_POOL_SIZE := 8
 ## The QnVoice Filipino VoxCPM2 GGUF runtime.
 const VoxCPM2Runtime := preload("res://scripts/audio/voxcpm2_runtime.gd")
@@ -753,6 +760,16 @@ func sfx_event_log() -> Array:
 func clear_sfx_event_log() -> void:
 	_sfx_log.clear()
 
+## A copy of the voice dispatch ring, oldest first. Each entry is
+## `{file, seq, msec}` for one clip handed to the narration player.
+## Dispatch order is the order clips are heard in; the ring makes that order
+## observable without sampling the player's current stream.
+func voice_event_log() -> Array:
+	return _voice_log.duplicate(true)
+
+func clear_voice_event_log() -> void:
+	_voice_log.clear()
+
 func _play(stream: AudioStream, pitch: float, volume_db: float = -3.0) -> void:
 	if stream == null or _sfx_players.is_empty():
 		return
@@ -765,10 +782,12 @@ func _play(stream: AudioStream, pitch: float, volume_db: float = -3.0) -> void:
 			p.volume_db = volume_db
 			p.play()
 			return
-	_sfx_players[0].stream = stream
-	_sfx_players[0].pitch_scale = pitch
-	_sfx_players[0].volume_db = volume_db
-	_sfx_players[0].play()
+	# Pool exhausted: drop the sound instead of stealing player 0. Reassigning
+	# `stream` on a player that is actively being mixed by the OpenSL
+	# callback crashed the app on the Galaxy A52 with the same deterministic
+	# SIGSEGV family as the SimAudio voice lifecycle (see sim_audio.gd). A
+	# dropped one-shot under eight-way contention is inaudible in practice;
+	# the caller-side cooldowns already rate-limit dispatches.
 
 ## Real CC0 sound effects, bundled locally.
 ##
@@ -1054,6 +1073,13 @@ var _tts_probed: bool = false
 var _tts_voices: Array = []
 var _tts_index: Dictionary = {}
 var _tts_speaking_node: Node = null
+## The text and language the current utterance carries, recorded when it
+## starts. The speaker-button logic compares a new press against this: the
+## same button with the same text stops; a different text replaces. Without
+## it, "is anything speaking" was the only test, and tapping entry B while
+## entry A played stopped A and never played B.
+var _speaking_label: String = ""
+var _speaking_lang: String = ""
 ## The control whose `tree_exiting` is being watched for the current utterance.
 ## Kept so starting a second utterance does not leave a duplicate connection on
 ## the first speaker.
@@ -1126,17 +1152,30 @@ func speak(text: String, lang: String = "", speaker: Node = null) -> bool:
 	# The speaker control's own second tap never reaches here: `ref_kit` checks
 	# `is_speaking()` first and calls `stop_speaking()` itself.
 	_cancel_speech()
+	_speaking_label = who
+	_speaking_lang = lang
 	# The bundled voice first. Fixed educational text uses its recording FIRST:
 	# no inference, no download and no import on the student's device.
-	# An exact match on the original fixed target is authoritative. Some
-	# already-spoken Filipino strings are not idempotent under speakable(),
-	# so reapplying pronunciation conversion must not hide their approved OGG.
-	var clip := VoiceCorpus.clip_for(who, voice_lang)
-	var bundled_body := spoken
+	# An exact match on the original fixed target is authoritative WITHIN the
+	# requested language: some already-spoken Filipino strings are not
+	# idempotent under speakable(), so reapplying pronunciation conversion
+	# must not hide their approved OGG. But a same-language clip for the
+	# speakable form outranks a cross-language clip for the raw form -
+	# otherwise an English narration can be read by the Filipino voice
+	# whenever the raw text also exists in the TL bank (e.g. the term
+	# "Free-Body Diagram (FBD)", whose EN clip is keyed by "(F B D)").
+	# clip_for()'s cross-language fallback remains the last resort.
+	var clip := VoiceCorpus.clip_for_language(who, voice_lang)
+	var bundled_body := who
+	if clip == "":
+		clip = VoiceCorpus.clip_for_language(spoken, voice_lang)
+		bundled_body = spoken
+	if clip == "":
+		clip = VoiceCorpus.clip_for(who, voice_lang)
+		bundled_body = who
 	if clip == "":
 		clip = VoiceCorpus.clip_for(spoken, voice_lang)
-	else:
-		bundled_body = who
+		bundled_body = spoken
 	if clip != "":
 		return _play_bundled([bundled_body], voice_lang, speaker)
 	if VoiceText.is_filipino(voice_lang):
@@ -1192,6 +1231,14 @@ func speak_units(units: Array, lang: String = "", speaker: Node = null) -> bool:
 	if plan.is_empty():
 		return false
 	_cancel_speech()
+	var label_parts: Array[String] = []
+	for unit_text in units:
+		var piece: String = str(unit_text).strip_edges()
+		if not piece.is_empty():
+			label_parts.append(piece)
+	_speaking_label = "
+".join(label_parts)
+	_speaking_lang = lang
 	var neural_count := 0
 	for entry in plan:
 		var route := str(entry.get("route", ""))
@@ -1261,7 +1308,17 @@ func speech_plan(text_or_units: Variant, lang: String = "") -> Array:
 			# Fixed bundled targets are keyed by their authored spoken text.
 			# Check that exact form before speakable() changes pronunciation;
 			# retain it in the plan so bundled playback can load the same OGG.
-			if VoiceCorpus.clip_for(part_body, part_lang) != "":
+			# Same-language first: a clip in the requested language (raw form,
+			# then speakable form) outranks a cross-language clip for the raw
+			# form, so English text is never read by the Filipino voice when
+			# an English clip exists (see speak()). clip_for()'s fallback
+			# remains the last resort before the platform route.
+			if VoiceCorpus.clip_for_language(part_body, part_lang) != "":
+				route = "bundled"
+				output_text = part_body
+			elif VoiceCorpus.clip_for_language(spoken, part_lang) != "":
+				route = "bundled"
+			elif VoiceCorpus.clip_for(part_body, part_lang) != "":
 				route = "bundled"
 				output_text = part_body
 			elif VoiceCorpus.clip_for(spoken, part_lang) != "":
@@ -1848,7 +1905,8 @@ func _play_next_voice() -> void:
 	if _voice_index < 0 or _voice_index >= _voice_queue.size():
 		_finish_bundled_speech()
 		return
-	_voice_player.stream = _voice_queue[_voice_index]
+	var stream: AudioStream = _voice_queue[_voice_index]
+	_voice_player.stream = stream
 	_voice_player.volume_db = _voice_gain_db
 	_voice_player.pitch_scale = speech_rate()
 	_voice_index += 1
@@ -1858,6 +1916,14 @@ func _play_next_voice() -> void:
 	_bundled_start_confirmed = false
 	_bundled_dispatched_msec = Time.get_ticks_msec()
 	_voice_player.play()
+	_voice_seq += 1
+	_voice_log.append({
+		"file": stream.resource_path.get_file(),
+		"seq": _voice_seq,
+		"msec": Time.get_ticks_msec(),
+	})
+	if _voice_log.size() > VOICE_LOG_LIMIT:
+		_voice_log.pop_front()
 
 ## The end of the current clip, whichever path notices it.
 ##
@@ -1908,6 +1974,8 @@ func _finish_bundled_speech() -> void:
 			and not _post_platform_lines.is_empty():
 		_start_post_platform(next_speaker)
 		return
+	_speaking_label = ""
+	_speaking_lang = ""
 	duck_music(false)
 
 func _connect_voice_finished() -> void:
@@ -2029,6 +2097,8 @@ func _finish_platform_speech() -> void:
 	_unwatch_speaker_exit()
 	set_meta("speaking", false)
 	_tts_speaking_node = null
+	_speaking_label = ""
+	_speaking_lang = ""
 	duck_music(false)
 
 ## The playback rate for the current speed setting.
@@ -2060,6 +2130,19 @@ func is_speaking() -> bool:
 	if _platform_index > 0 and _platform_index < _platform_queue.size():
 		return true
 	return _tts_output.speaking() or _tts_output.paused()
+
+## The control the current utterance belongs to, and the text it carries.
+## Speaker buttons use these to tell "the same entry tapped again" (stop)
+## from "a different entry tapped" (replace): global speaking state alone
+## cannot tell them apart, and treating both as stop silenced the new entry.
+func speaking_speaker() -> Node:
+	return _tts_speaking_node
+
+func speaking_text() -> String:
+	return _speaking_label
+
+func speaking_language() -> String:
+	return _speaking_lang
 
 ## Ends any pronunciation and restores the music level.
 ##
@@ -2139,6 +2222,8 @@ func _cancel_speech(_reason: String = "") -> bool:
 	_platform_seen = false
 	set_meta("speaking", false)
 	_tts_speaking_node = null
+	_speaking_label = ""
+	_speaking_lang = ""
 	# Only restore the bed when speech was actually using it. The quiz ducks the
 	# bed for its own verdict modal; an ordinary navigation while nothing is
 	# speaking must not un-duck that.
@@ -2364,7 +2449,7 @@ static func _locale_bucket(locale: String) -> String:
 ##
 ##   1. a voice that says it is MALE, for the language asked for;
 ##   2. a voice that says it is NEUTRAL or does not say;
-##   3. a voice that says it is FEMALE;
+##   3. a voice that says it is FEMALE - refused outright (see below).
 ##
 ## and within each, a LOCAL voice before a network one - a network voice is
 ## not offline, and the app has an explicit offline requirement - and a
@@ -2380,11 +2465,21 @@ func _voice_for(lang: String) -> String:
 	if key.is_empty():
 		key = "en"
 	if _tts_index.has(key):
-		return str(_tts_index[key])
+		var picked: String = str(_tts_index[key])
+		# NEVER A FEMALE VOICE. The index is built male-first, but a phone may
+		# offer only a female voice for a language. Using it would break the
+		# one-teacher rule, so the request is refused instead: no voice, and
+		# the caller shows the readable fallback. A voice with no gender
+		# marker is kept (engines vary; only a marked female voice is refused).
+		if _voice_gender(picked, picked) != 1:
+			return picked
+		return ""
 	if key == FILIPINO_BUCKET:
 		return ""
 	if _tts_index.has("en"):
-		return str(_tts_index["en"])
+		var english: String = str(_tts_index["en"])
+		if _voice_gender(english, english) != 1:
+			return english
 	return ""
 
 ## How a voice says its own gender, and whether it is on the device.

@@ -28,6 +28,9 @@ const SHOTS := [
 	# Hub. The three per-law world captures it used to provide are replaced by one
 	# capture per replacement screen, plus a capture of all three labs.
 	["06", "conceptday", "res://scenes/concept_day/concept_day.tscn", "concept_day"],
+	# Session selection is the screen a learner uses to choose WHICH lesson of a
+	# law to open, and it had no screenshot at all.
+	["07", "sessionselect", "res://scenes/session_select/session_select.tscn", "law_first"],
 
 
 	["08", "choices", "res://scenes/choices/choices.tscn", ""],
@@ -63,7 +66,9 @@ const SHOTS := [
 	["14o", "second_discussion_p4", "res://scenes/discussion/discussion.tscn", "second_disc_page_3"],
 	["14p", "second_discussion_p5", "res://scenes/discussion/discussion.tscn", "second_disc_page_4"],
 	["16", "simfirst", "res://scenes/sim_first/sim_first.tscn", "law_first"],
+	["16b", "simfirst_running", "res://scenes/sim_first/sim_first.tscn", "first_running"],
 	["17", "simsecond", "res://scenes/sim_second/sim_second.tscn", "law_second"],
+	["17b", "simsecond_holding", "res://scenes/sim_second/sim_second.tscn", "second_holding"],
 	["18", "simthird", "res://scenes/sim_third/sim_third.tscn", "law_third"],
 	# The same lab after RELEASE, which is the only state in which the spring, the
 	# two force arrows and the differing speeds are on screen at all. Capturing the
@@ -86,9 +91,23 @@ const SHOTS := [
 		"play_coin"],
 	["19", "progress", "res://scenes/progress/progress.tscn", ""],
 	["20", "badges", "res://scenes/badges/badges.tscn", ""],
+	# The SEE BADGE boards, one earned and one locked. Both are opened from the
+	# real tile, so the capture proves the tile press works as well as the board
+	# it opens.
+	["20b", "badge_detail_earned", "res://scenes/badges/badges.tscn",
+		"see_badge_earned"],
+	["20c", "badge_detail_locked", "res://scenes/badges/badges.tscn",
+		"see_badge_locked"],
 	["21", "settings", "res://scenes/settings/settings.tscn", ""],
 	["21b", "settings_large_text", "res://scenes/settings/settings.tscn", "text_large"],
 	["21c", "settings_small_text", "res://scenes/settings/settings.tscn", "text_small"],
+	# Extra Large was never captured, so the largest text setting had no visual
+	# evidence at all - and it is the setting a learner who needs it will pick.
+	["21e", "settings_xlarge_text", "res://scenes/settings/settings.tscn", "text_xlarge"],
+	# A reading screen at Large and Extra Large, next to the Normal capture in
+	# `09_definitions`, so the size steps can be compared side by side.
+	["09b", "definitions_large_text", "res://scenes/definitions/definitions.tscn", "law_first_large"],
+	["09c", "definitions_xlarge_text", "res://scenes/definitions/definitions.tscn", "law_first_xlarge"],
 	["06b", "home_welcome_popup", "res://scenes/law_select/law_select.tscn", "popup_welcome"],
 	["06c", "badge_unlock_popup", "res://scenes/law_select/law_select.tscn", "popup_badge"],
 	["06d", "confirm_dialog", "res://scenes/law_select/law_select.tscn", "popup_confirm"],
@@ -224,10 +243,12 @@ func _capture(num: String, shot: String, path: String, state: String, view: Vect
 	# Law context likewise has to be set first: Law Hub and every activity
 	# screen resolve their law from Router.nav_params at _ready().
 	match state:
-		"text_large":
+		"text_large", "law_first_large":
 			TextScale.apply("large")
 		"text_small":
 			TextScale.apply("small")
+		"text_xlarge", "law_first_xlarge":
+			TextScale.apply("xlarge")
 		"lang_tl", "law_tl":
 			Localization.set_language("tl")
 		# Results reads its numbers from `Router.last_quiz_data`, which the quiz
@@ -269,6 +290,12 @@ func _capture(num: String, shot: String, path: String, state: String, view: Vect
 		# Releases the Third Law spring and lets the carts actually separate, so
 		# the capture shows the coil under load and both force arrows drawn. The
 		# idle lab would show two carts and an empty road.
+		"first_running":
+			Router.nav_params = {"law": "first", "session": 1}
+			GameState.set_current_law("first")
+		"second_holding":
+			Router.nav_params = {"law": "second", "session": 4}
+			GameState.set_current_law("second")
 		"third_release":
 			Router.nav_params = {"law": "third", "session": 1}
 			GameState.set_current_law("third")
@@ -365,11 +392,13 @@ func _capture(num: String, shot: String, path: String, state: String, view: Vect
 
 	# Restore shared preferences so the next capture is unaffected.
 	match state:
-		"text_large", "text_small":
+		"text_large", "text_small", "text_xlarge", \
+		"law_first_large", "law_first_xlarge":
 			TextScale.apply("medium")
 		"lang_tl", "law_tl":
 			Localization.set_language("en")
-		"law_first", "law_second", "law_third", "lab_session8", \
+		"law_first", "law_first_large", "law_first_xlarge", \
+		"law_second", "law_third", "lab_session8", \
 		"lab_session8_running", "play_second", "play_coin":
 			Router.nav_params = {}
 			GameState.clear_current_law()
@@ -393,10 +422,12 @@ func _clear_screen() -> void:
 ## the tree, so it must not press anything: no panels or buttons exist yet.
 func _apply_state(state: String, inst: Node) -> void:
 	match state:
-		"text_large":
+		"text_large", "law_first_large":
 			TextScale.apply("large")
 		"text_small":
 			TextScale.apply("small")
+		"text_xlarge", "law_first_xlarge":
+			TextScale.apply("xlarge")
 		"lang_tl", "law_tl":
 			Localization.set_language("tl")
 		# Results reads its numbers from `Router.nav_params` in `_ready`, and
@@ -407,7 +438,7 @@ func _apply_state(state: String, inst: Node) -> void:
 				"pct": 80, "perfect": "false",
 			}
 			GameState.set_current_law("first")
-		"law_first":
+		"law_first", "law_first_large", "law_first_xlarge":
 			Router.nav_params = {"law": "first", "session": 1}
 			GameState.set_current_law("first")
 		# The Concept of the Day is a fresh-student screen, so it is captured with
@@ -482,6 +513,23 @@ func _apply_built_state(state: String, inst: Node) -> void:
 		"filled":
 			await _fill_fields(inst)
 			await get_tree().create_timer(0.4).timeout
+		"first_running":
+			# Press the shared transport START and catch the footer word as
+			# RUNNING with the plate disabled, and the bus in motion.
+			_press_by_text(inst, Localization.t("start_sim"))
+			await get_tree().create_timer(0.6).timeout
+		"second_holding":
+			# Hold the body PUSH plate down so the footer word stays RUNNING
+			# while the carts actually accelerate. `button_pressed` alone does
+			# not fire `button_down`, so emit it, keep it held via the flag the
+			# plate writes, and let go only after the shot.
+			var push_btns: Array[Button] = []
+			_collect(inst, push_btns)
+			for b in push_btns:
+				if b.text == Localization.t("push_hold"):
+					b.button_down.emit()
+					break
+			await get_tree().create_timer(0.6).timeout
 		"lab_session8_running":
 			# Press START and catch the 3D laboratory while the action and
 			# reaction arrows are both on screen.
@@ -522,6 +570,22 @@ func _apply_built_state(state: String, inst: Node) -> void:
 			await get_tree().create_timer(0.9).timeout
 		"popup_badge":
 			Router.show_popup(Popups.badge_popup(ContentDB.BADGES[0]))
+			await get_tree().create_timer(0.9).timeout
+		"see_badge_earned", "see_badge_locked":
+			# Press the real tile, not the popup builder: a capture that skips the
+			# tile would still look right after the tile's wiring broke.
+			var want_locked: bool = state == "see_badge_locked"
+			var tiles: Array[Control] = []
+			_collect_tiles(inst, tiles)
+			for tile in tiles:
+				var id: String = str(tile.name).trim_prefix("BadgeTile_")
+				var earned: bool = id in GameState.unlocked_badges
+				if earned == want_locked:
+					continue
+				var hit := tile.get_node_or_null("SeeBadgeButton") as Button
+				if hit != null:
+					hit.pressed.emit()
+					break
 			await get_tree().create_timer(0.9).timeout
 		"popup_confirm":
 			Router.show_popup(Popups.confirm_dialog(
@@ -595,6 +659,14 @@ func _fill_fields(inst: Node) -> void:
 	if fields.size() > 1:
 		fields[1].text = "9 - Mercury"
 		fields[1].text_changed.emit("9 - Mercury")
+
+## Every badge tile on the screen, in board order.
+func _collect_tiles(node: Node, out: Array[Control]) -> void:
+	if node is Control and str(node.name).begins_with("BadgeTile_"):
+		out.append(node as Control)
+		return
+	for c in node.get_children():
+		_collect_tiles(c, out)
 
 func _collect(node: Node, out: Array[Button]) -> void:
 	if node is Button:

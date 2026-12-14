@@ -2526,14 +2526,38 @@ func _verify_navigation_flow() -> void:
 			if not body.is_empty():
 				expected.append(VoiceCorpus.clip_for(body, lang))
 		var player: AudioStreamPlayer = AudioManager.get("_voice_player")
+		AudioManager.clear_voice_event_log()
 		speaker.pressed.emit()
-		var deadline: int = Time.get_ticks_msec() + 30000
+		# Dispatch is SYNCHRONOUS: speak_units() -> _play_bundled() ->
+		# _play_streams() -> _play_next_voice() hands the first clip to the
+		# player (and records it in the voice dispatch log) before
+		# pressed.emit() returns, so the title clip is readable at once.
+		# The old version awaited a 0.2 s timer BEFORE its first read: a
+		# short title clip finishes inside that window and the player has
+		# already advanced to the definition clip, so the poll recorded the
+		# definition as "first" even though dispatch order was correct (the
+		# definition-dispatched and completion checks passed). That sampling
+		# race was the failure; the assertion below is unchanged.
 		var first_clip: String = ""
+		var dispatched_log: Array = AudioManager.voice_event_log()
+		if not dispatched_log.is_empty():
+			var first_entry: Dictionary = dispatched_log[0] as Dictionary
+			if first_entry != null:
+				first_clip = str(first_entry.get("file", ""))
+		if first_clip.is_empty() and player.stream != null:
+			first_clip = player.stream.resource_path.get_file()
+		var deadline: int = Time.get_ticks_msec() + 30000
 		var second_clip: String = expected[1] if expected.size() >= 2 else ""
 		var second_dispatched := false
 		var completed := false
 		while Time.get_ticks_msec() < deadline:
-			await get_tree().create_timer(0.2).timeout
+			await get_tree().process_frame
+			for entry in AudioManager.voice_event_log():
+				var logged_entry: Dictionary = entry as Dictionary
+				var logged: String = str(logged_entry.get("file", "")) \
+					if logged_entry != null else ""
+				if not second_clip.is_empty() and logged == second_clip:
+					second_dispatched = true
 			if player.stream != null:
 				var current: String = player.stream.resource_path.get_file()
 				if first_clip.is_empty() and not current.is_empty():
@@ -2546,6 +2570,9 @@ func _verify_navigation_flow() -> void:
 					and not AudioManager.is_speaking():
 				completed = true
 				break
+		print("VOICE-DISPATCH first='%s' expected0='%s' second='%s' dispatched=%s completed=%s" % [
+			first_clip, expected[0] if expected.size() >= 1 else "<none>",
+			second_clip, second_dispatched, completed])
 		check("voice: the title clip is dispatched first",
 			first_clip == (expected[0] if expected.size() >= 1 else first_clip))
 		check("voice: the definition clip is actually dispatched after the title",
@@ -2856,20 +2883,43 @@ func _verify_navigation_flow() -> void:
 	if card3 != null:
 		card3.pressed.emit()
 		await _wait_for_screen("session_select", 10.0)
-		await _enter_level(session_for("first"), "first")
-		# No grant: the Progress Check opens like every other activity. Its
-		# Discussion is read first, which is the learning prerequisite, not an
-		# authorization gate.
+		# Mark the Discussion BEFORE entering the level. Choices builds its cards
+		# in _ready/_build_doors and never rebuilds them, and a locked card has no
+		# pressed handler. Marking after entry therefore left this card disabled
+		# for the whole visit, the tap below did nothing, no quiz ever opened,
+		# and Results was never reached. This is the harness order, not app
+		# behaviour: a learner reaches Choices only after finishing Discussion.
 		GameState.mark_discussion(GameState.resolve_session())
+		await _enter_level(session_for("first"), "first")
 		await _tap_category(ContentDB.ACTIVITY_QUIZ)
+		# Await the screen here, not only in _expect_screen below: the tile loop
+		# after this block collects immediately, and an un-awaited _expect_screen
+		# coroutine does not block it. On a slow load the loop saw the Choices
+		# tree, found no tiles, and the run went on with no wrong answer.
+		await _wait_for_screen("quiz.tscn", 10.0)
 		_expect_screen("flow: First Law PROGRESS CHECK -> Quiz", "quiz.tscn")
 	# Answer one question wrongly on purpose so the review has something to show.
+	# The tile to tap must be wrong in DISPLAY space: the quiz shuffles each
+	# question (`_shuffled` remaps `correct` onto the shuffled order), so the
+	# bank key from ContentDB names a different tile than the one on screen.
+	# Reading the bank key here made this tap a coin flip: whenever the shuffle
+	# put the bank-wrong tile in the correct display slot, the run came back
+	# perfect, Results offered REVIEW ALL ANSWERS, and the meta lookup below
+	# failed even though the screen was built correctly. `_shown` is the same
+	# source `_finish_quiz` and `_correct_tile_index` already trust.
 	var tiles: Array[Button] = []
-	await get_tree().process_frame
-	_collect_answer_buttons(Router.current_screen, tiles)
+	for attempt in 8:
+		tiles.clear()
+		_collect_answer_buttons(Router.current_screen, tiles)
+		if tiles.size() >= 2:
+			break
+		await get_tree().process_frame
 	if tiles.size() >= 2:
-		var shown: Dictionary = ContentDB.question(GameState.resolve_session(), 0)
-		var wrong_index: int = 0 if int(shown.get("correct", 0)) != 0 else 1
+		var shown_var: Variant = Router.current_screen.get("_shown")
+		var shown_correct: int = -1
+		if shown_var is Dictionary:
+			shown_correct = int((shown_var as Dictionary).get("correct", -1))
+		var wrong_index: int = 0 if shown_correct != 0 else 1
 		tiles[wrong_index].pressed.emit()
 		await get_tree().create_timer(0.4).timeout
 	await _finish_quiz()
@@ -9152,6 +9202,39 @@ func _verify_voice_interruption() -> void:
 		AudioManager._voice_gender("en-us-x-tpf#male_1-local", "") == 2
 			and AudioManager._voice_gender("en-us-x-sfg#female_1-local", "") == 1
 			and AudioManager._voice_gender("fil-ph-x-fil-local", "Filipino") == 0)
+	# A phone whose ONLY voice for a language is marked female must get
+	# NO voice (the readable fallback shows), never the female voice.
+	var saved_index: Dictionary = AudioManager.get("_tts_index")
+	AudioManager.set("_tts_index", {"en": "en-us-x-sfg#female_1-local"})
+	AudioManager.set("_tts_probed", true)
+	check("voice: a lone marked-female voice is refused, never used",
+		str(AudioManager._voice_for("en")) == "")
+	AudioManager.set("_tts_index", {"en": "en-us-x-tpf#male_1-local"})
+	check("voice: a lone marked-male voice is accepted",
+		str(AudioManager._voice_for("en")) == "en-us-x-tpf#male_1-local")
+	# Switching entries: press entry A (starts speaking), then press a
+	# DIFFERENT speaker button B. Old code stopped everything and played
+	# nothing. Required now: B replaces A, speech continues with B's text.
+	var btn_a: Button = RefKit.say_button("Inertia", 1.0, "sound", Color.WHITE, "en")
+	var btn_b: Button = RefKit.say_button("Mass", 1.0, "sound", Color.WHITE, "en")
+	add_child(btn_a)
+	add_child(btn_b)
+	btn_a.pressed.emit()
+	var a_speaking: bool = AudioManager.is_speaking()
+	var a_text: String = str(AudioManager.speaking_text())
+	btn_b.pressed.emit()
+	check("voice: pressing a different entry replaces the speech (no silence)",
+		a_speaking and AudioManager.is_speaking()
+			and AudioManager.speaking_speaker() == btn_b)
+	check("voice: after switching, the speaking text is the new entry",
+		a_speaking and AudioManager.is_speaking()
+			and str(AudioManager.speaking_text()) != a_text)
+	btn_b.pressed.emit()
+	check("voice: pressing the same entry again stops it",
+		not AudioManager.is_speaking())
+	btn_a.queue_free()
+	btn_b.queue_free()
+	AudioManager.set("_tts_index", saved_index)
 
 	# 11c. THE PLATFORM VOICE BREATHES BETWEEN SENTENCES.
 	# One rate parameter and no pause control: handing over a three-sentence

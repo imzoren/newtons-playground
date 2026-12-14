@@ -641,11 +641,13 @@ class Handler(BaseHTTPRequestHandler):
             body = self._json_body()
             return 201, {"teacher": _directory().create_teacher(
                 body.get("email", ""), body.get("display_name", ""),
-                body.get("password", ""))}
+                body.get("password", ""), username=body.get("username"))}
         if method == "POST" and route == "/v1/teacher/login":
             body = self._json_body()
             return 200, _directory().authenticate_teacher(
-                body.get("email", ""), body.get("password", ""),
+                body.get("username") or body.get("email")
+                or body.get("identifier") or "",
+                body.get("password", ""),
                 now_iso=directory_mod.now())
         if method == "POST" and route == "/v1/teacher/logout":
             _directory().revoke_session(

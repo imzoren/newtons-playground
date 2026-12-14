@@ -61,14 +61,28 @@ func _build() -> void:
 	var sz: Vector2 = get_viewport_rect().size
 	var k: float = _k()
 
-	var page := RefUI.fixed_page(k)
-	add_child(page[0])
-	var root: VBoxContainer = page[2]
+	# Adventure scaffold: the learning-hub world and floating HUD plates every
+	# modern screen uses, replacing the retired pale RefUI page. The review
+	# cards, texts and navigation below are unchanged.
+	var world := LearningHubWorld.new()
+	world.k = k
+	world.set_anchors_preset(Control.PRESET_FULL_RECT)
+	world.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(world)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left",
+		int(float(ThemeFactory.SCREEN_MARGIN) * k))
+	margin.add_theme_constant_override("margin_right",
+		int(float(ThemeFactory.SCREEN_MARGIN) * k))
+	margin.add_theme_constant_override("margin_top", int(10 * k))
+	margin.add_theme_constant_override("margin_bottom", int(10 * k))
+	add_child(margin)
+	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", int(10 * k))
+	margin.add_child(root)
 
-	# ---- compact game header: back arrow + REVIEW + settings gear ---------
-	root.add_child(RefUI.game_header(Localization.t("review_wrong_chip").to_upper(),
-		"back", k, true, true))
+	root.add_child(_header(k))
 
 	# ---- cards -------------------------------------------------------------
 	# The reference's small red REVIEW - WRONG ANSWERS chip is NOT repeated
@@ -127,10 +141,45 @@ func _build() -> void:
 					str(_perfect)]), "slide"))
 	add_child(_done_btn)
 
+## The floating HUD: BACK plate, parchment REVIEW banner, XP pill, Settings gear.
+func _header(k: float) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", int(maxf(6.0, 10.0 * k)))
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var back: Button = AdventureHud.back_plate(k)
+	back.set_meta("goto", "back")
+	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(func() -> void:
+		AudioManager.sfx("back")
+		Router.go_back("slide"))
+	row.add_child(back)
+
+	var banner: Control = AdventureHud.banner(
+		Localization.t("review_wrong_chip"), Localization.t("app_name"), k)
+	banner.custom_minimum_size = Vector2(0, maxf(66.0, 82.0 * k))
+	banner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	banner.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(banner)
+
+	var xp: Control = AdventureHud.xp_pill(k)
+	xp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(xp)
+
+	var gear: Button = AdventureHud.icon_plate(
+		"res://assets/icons/lucide/settings.svg", Localization.t("settings"), k)
+	gear.set_meta("goto", "settings")
+	gear.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	gear.pressed.connect(func() -> void:
+		AudioManager.sfx("click")
+		Router.goto("res://scenes/settings/settings.tscn", "slide"))
+	row.add_child(gear)
+	return row
+
 func _empty_panel(k: float) -> Control:
 	var p := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(ThemeFactory.COLORS["paper"], 0.98)
+	sb.bg_color = AdventureHud.PARCHMENT
 	sb.set_corner_radius_all(ThemeFactory.radius("xl"))
 	sb.content_margin_left = int(24 * k)
 	sb.content_margin_right = int(24 * k)
@@ -167,7 +216,7 @@ func _empty_panel(k: float) -> Control:
 func _wrong_card(item: Dictionary, index: int, k: float) -> Control:
 	var card := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(ThemeFactory.COLORS["paper"], 0.98)
+	sb.bg_color = AdventureHud.PARCHMENT
 	sb.set_corner_radius_all(ThemeFactory.radius("lg"))
 	sb.content_margin_left = int(16 * k)
 	sb.content_margin_right = int(16 * k)
@@ -177,7 +226,7 @@ func _wrong_card(item: Dictionary, index: int, k: float) -> Control:
 	sb.border_width_right = ThemeFactory.stroke("hairline")
 	sb.border_width_top = maxi(3, int(3 * k))
 	sb.border_width_bottom = ThemeFactory.stroke("hairline")
-	sb.border_color = Color(ThemeFactory.COLORS["amber_500"], 0.55)
+	sb.border_color = AdventureHud.GOLD_DEEP
 	ThemeFactory.apply_shadow(sb, "raised", 0.10)
 	card.add_theme_stylebox_override("panel", sb)
 
@@ -254,12 +303,12 @@ func _answer_line(tag: String, value: String, col: Color, k: float) -> Control:
 func _paint(b: Button) -> void:
 	var s := StyleBoxFlat.new()
 	s.bg_color = ThemeFactory.COLORS["coral_500"]
-	s.set_corner_radius_all(6)
+	s.set_corner_radius_all(ThemeFactory.radius("md"))
 	s.border_width_left = 2
 	s.border_width_right = 2
 	s.border_width_top = 2
 	s.border_width_bottom = 2
-	s.border_color = ThemeFactory.COLORS["white"]
+	s.border_color = AdventureHud.GOLD_DEEP
 	b.add_theme_stylebox_override("normal", s)
 	var h := s.duplicate()
 	h.bg_color = ThemeFactory.COLORS["coral_400"]

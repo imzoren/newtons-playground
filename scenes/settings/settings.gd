@@ -395,8 +395,13 @@ func _on_open_profile() -> void:
 ## Who is signed in on this device, in student words: the name and the
 ## permanent Student ID used at login. No sync status, no connection
 ## plumbing - synchronization is automatic and invisible.
+##
+## The plate used to carry the SAME header as the profile plate beside it, and
+## the same name and Student ID under it, so the row read as one card printed
+## twice. It now carries the account title and says who is signed in, which is
+## what it actually holds.
 func _class_card(k: float) -> AdventurePanel:
-	var p := AdventurePanel.make(Localization.t("student_profile"), "cloud", k)
+	var p := AdventurePanel.make(Localization.t("section_account"), "cloud", k)
 	var body := HBoxContainer.new()
 	body.add_theme_constant_override("separation", int(maxf(8.0, 12.0 * k)))
 	p.add_child(body)
@@ -409,8 +414,10 @@ func _class_card(k: float) -> AdventurePanel:
 	var active_name: String = GameState.student_name.strip_edges()
 	if active_name.is_empty():
 		active_name = Localization.t("profile_not_set")
-	col.add_child(_caption(active_name, ThemeFactory.fs("section", k),
-		AdventurePanel.INK, &"black"))
+	# The name and the grade/section are the profile plate's job. This plate adds
+	# the one fact that plate does not carry: which account the device is on.
+	col.add_child(_caption(Localization.tf("signed_in_as", [active_name]),
+		ThemeFactory.fs("small", k), Color("4E5F78"), &"regular"))
 
 	var profile_id: String = GameState.current_profile_local_id()
 	var code: String = Profiles.student_code_for(profile_id) \

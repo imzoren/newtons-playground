@@ -89,8 +89,12 @@ func _build() -> void:
 		Router.go_back("slide"))
 	_stage.add_child(_back)
 
+	var greet_sub: String = Localization.t("choose_your_path_sub")
+	if not GameState.student_name.strip_edges().is_empty():
+		greet_sub = Localization.tf("welcome_back_name",
+			GameState.student_name.strip_edges())
 	_banner = AdventureHud.banner(Localization.t("choose_your_path"),
-		Localization.t("app_name"), k)
+		Localization.t("app_name"), k, "", greet_sub)
 	_stage.add_child(_banner)
 
 	_xp = AdventureHud.xp_pill(k)

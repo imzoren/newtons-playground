@@ -327,7 +327,9 @@ func _layout() -> void:
 	var tag_font: Font = ThemeFactory.font(&"semibold")
 	var max_ribbon_w: float = w * (0.86 if _portrait else 0.52)
 	var min_ribbon_w: float = w * (0.62 if _portrait else 0.34)
-	var tag_fs: int = int(clampf(basis * 0.024, 10.0, 34.0))
+	# The learner's text size is part of this fit; the loop below shrinks the
+	# tagline again if the bigger type would overrun the ribbon.
+	var tag_fs: int = int(clampf(basis * 0.024 * TextScale.factor(), 10.0, 34.0))
 	var pad: float = maxf(22.0, float(tag_fs) * 2.2)
 	var text_w: float = tag_font.get_string_size(_tagline_text,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, tag_fs).x
@@ -345,7 +347,7 @@ func _layout() -> void:
 	_ribbon.queue_redraw()
 	_tagline.position = _ribbon.position
 	_tagline.size = _ribbon.size
-	_tagline.add_theme_font_size_override("font_size", tag_fs)
+	TextScale.apply_fitted(_tagline, tag_fs)
 
 	# ---- Newton, his halo and the apple light -------------------------
 	var loader_h: float = clampf(h * 0.050, 24.0, 54.0)
@@ -387,7 +389,7 @@ func _layout() -> void:
 	# ---- Skip Intro plate ---------------------------------------------
 	var skip_fs: int = TextScale.px("button",
 		int(clampf(h * 0.019, 11.0, 17.0)))
-	_skip.add_theme_font_size_override("font_size", skip_fs)
+	TextScale.apply_fitted(_skip, skip_fs)
 	var skip_font: Font = ThemeFactory.font(&"extrabold")
 	var skip_text_w: float = skip_font.get_string_size(_skip.text,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, skip_fs).x
@@ -405,11 +407,12 @@ func _layout() -> void:
 
 func _place_title(label: Label, shadow: Label, fs: int, outline: int,
 		rect: Rect2) -> void:
-	label.add_theme_font_size_override("font_size", fs)
+	# Drawn art: the title is fitted to the banner, not to the reading setting.
+	TextScale.apply_fitted(label, fs)
 	label.add_theme_constant_override("outline_size", outline)
 	label.position = rect.position
 	label.size = rect.size
-	shadow.add_theme_font_size_override("font_size", fs)
+	TextScale.apply_fitted(shadow, fs)
 	shadow.add_theme_constant_override("outline_size", outline)
 	shadow.position = rect.position + Vector2(0.0, maxf(2.0, float(fs) * 0.065))
 	shadow.size = rect.size

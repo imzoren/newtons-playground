@@ -1427,24 +1427,14 @@ func _explanation_panel(it: Dictionary, k: float) -> Control:
 	body.add_theme_font_override("normal_font", ThemeFactory.font(&"bold"))
 	body.add_theme_font_override("bold_font", ThemeFactory.font(&"black"))
 	body.add_theme_color_override("default_color", AdventureHud.NAVY)
+	# A RichTextLabel reads its own two theme items and ignores `font_size`, so
+	# both go through the property-aware route. TextScale tracks them, so the
+	# screen no longer connects a listener of its own: a listener that outlives
+	# the screen reported "Lambda capture was freed" on the next text-size
+	# change (seen in --layout-check and --capture-qa runs).
 	var base: int = maxi(13, int(round(23.0 * k)))
-	body.add_theme_font_size_override("normal_font_size",
-		TextScale.px("body", base))
-	body.add_theme_font_size_override("bold_font_size",
-		TextScale.px("body", base))
-	# TextScale's tracker only writes "font_size", which a RichTextLabel
-	# ignores, so its two sizes are re-applied when the preference changes.
-	# Capture a WeakRef, not the node. TextScale keeps listeners for the life of
-	# the process, so a lambda holding this RichTextLabel directly outlives the
-	# screen and Godot reports "Lambda capture at index 0 was freed" on the next
-	# text-size change (visible in --layout-check and --capture-qa runs).
-	var body_ref: WeakRef = weakref(body)
-	TextScale.on_change(func(f: float) -> void:
-		var b: Variant = body_ref.get_ref()
-		if b is RichTextLabel:
-			var px: int = int(round(float(base) * f))
-			(b as RichTextLabel).add_theme_font_size_override("normal_font_size", px)
-			(b as RichTextLabel).add_theme_font_size_override("bold_font_size", px))
+	TextScale.apply_to_prop(body, "normal_font_size", base)
+	TextScale.apply_to_prop(body, "bold_font_size", base)
 	body.text = _explanation_bbcode(it)
 	row.add_child(body)
 	return panel
@@ -1477,7 +1467,9 @@ func _update_footer() -> void:
 	_next_btn.visible = not lecture_page
 	_back_btn.visible = true
 	_back_btn.disabled = _page == PAGE_ILLUSTRATION
-	_back_btn.modulate.a = 1.0
+	# Page 1's BACK is disabled; fade it so it reads as disabled at a glance
+	# instead of looking like a second, live exit next to the header's BACK.
+	_back_btn.modulate.a = 0.45 if _back_btn.disabled else 1.0
 	if not lecture_page:
 		if _page == PAGE_EVALUATION:
 			_next_btn.text = Localization.t("done")

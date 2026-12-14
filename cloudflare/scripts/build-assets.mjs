@@ -61,6 +61,7 @@ const FILES = [
 const BINARY_FILES = [
   { name: 'logo.png', type: 'image/png' },
   { name: 'brandmark.png', type: 'image/png' },
+  { name: 'mascot_cutout.png', type: 'image/png' },
   { name: 'favicon.ico', type: 'image/x-icon' },
   { name: 'favicon-32x32.png', type: 'image/png' },
   { name: 'favicon-16x16.png', type: 'image/png' },

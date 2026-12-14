@@ -91,7 +91,7 @@ func _run() -> void:
 
 	# Consistent English vs Filipino gain.
 	AudioManager.set_voxcpm_enabled(false)
-	var en_text := "The tendency of an object to resist changes in its state of motion or rest."
+	var en_text := "Inertia (Inertia): The tendency of an object to resist changes in its state of motion or rest."
 	var tl_text := "Ang isang passenger ay patuloy na umuusad kapag ang isang bus ay biglang huminto dahil sa inertia."
 	var was := AudioManager.speak(en_text, "en")
 	_check(was, "English bundled speech starts")

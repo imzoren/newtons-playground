@@ -29,20 +29,20 @@
     <!-- The current app icon: the same mascot artwork the Android app ships
          (assets/branding/mascot/icon_main_192.png, the configured launcher
          and project icon), shown square above the heading. -->
-    <img class="auth__lockup" src="/static/brandmark.png" width="96" height="96"
-         alt="Newton's Playground app icon">
+    <img class="auth__lockup" src="/static/mascot_cutout.png" width="467" height="461"
+         alt="Newton's Playground mascot holding an apple">
     <h1 class="auth__title">Teacher Dashboard</h1>
     <p class="auth__tag">Monitor your students' progress across every class,
       grade and section.</p>
 
-    <label for="email">Email</label>
-    <input id="email" name="email" type="email" autocomplete="username"
-           required spellcheck="false" placeholder="Your school email">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username"
+           required spellcheck="false" placeholder="Enter your username">
 
     <label for="password">Password</label>
     <div class="password-field">
       <input id="password" name="password" type="password"
-             autocomplete="current-password" required>
+             autocomplete="current-password" required placeholder="Enter your password">
       <button type="button" id="password-toggle" class="password-toggle"
               aria-label="Show password" title="Show password" aria-pressed="false"
               aria-controls="password">
@@ -100,6 +100,13 @@
        set of icons in the dashboard; the shell is here so the layout does not
        depend on the script having run. -->
   <nav class="nav" id="primary-nav" aria-label="Sections">
+    <div class="side-brand">
+      <img class="side-brand__mascot" src="/static/mascot_cutout.png" width="467" height="461" alt="" aria-hidden="true">
+      <span class="side-brand__names">
+        <strong>Newton's Playground</strong>
+        <span>Teacher Dashboard</span>
+      </span>
+    </div>
     <div class="nav__items"></div>
     <!-- On a phone the account details and the sign-out live in the menu, so
          the header itself stays a logo and a title. -->

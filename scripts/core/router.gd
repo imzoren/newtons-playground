@@ -353,6 +353,17 @@ const PAUSE_MENU_OWNERS := {
 const QUIZ_PATH := "res://scenes/quiz/quiz.tscn"
 
 func _ready() -> void:
+	# Android Back must reach handle_back() (pause in sims, in-app back
+	# elsewhere), never the engine default. SceneTree quits on
+	# go_back_requested while quit_on_go_back is true (the default), and
+	# that signal fires independently of the KEY_BACK input event - which
+	# is why the _unhandled_input hook alone did not stop the quit on
+	# device (reproduced on a physical RMX2180: Back in a simulation
+	# exited the app cleanly instead of opening Pause). Own the signal.
+	get_tree().quit_on_go_back = false
+	var root_window: Window = get_tree().root
+	if root_window != null and not root_window.go_back_requested.is_connected(_request_back):
+		root_window.go_back_requested.connect(_request_back)
 	current_screen = get_tree().current_scene
 	if is_instance_valid(current_screen):
 		_current_path = current_screen.scene_file_path
@@ -559,9 +570,14 @@ func _slide_transition(new_screen: Node) -> void:
 		tw.tween_property(old, "modulate:a", 0.0, 0.24)
 		if old is Control:
 			tw.tween_property(old, "position:y", -18.0, 0.24).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	# WeakRef capture: the outgoing screen can be freed by another path
+	# (splash self-teardown, overlapping goto) before this callback fires;
+	# a strong capture then errors "Lambda capture ... was freed" on device.
+	var old_ref: WeakRef = weakref(old)
 	tw.chain().tween_callback(func() -> void:
-		if old and is_instance_valid(old):
-			old.queue_free()
+		var o: Object = old_ref.get_ref()
+		if o != null:
+			o.queue_free()
 	)
 	await tw.finished
 
@@ -589,10 +605,12 @@ func _scale_transition(new_screen: Node) -> void:
 		tw.tween_property(new_screen, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if old and is_instance_valid(old):
 		tw.tween_property(old, "modulate:a", 0.0, 0.22)
+	var old_ref2: WeakRef = weakref(old)
 	tw.chain().tween_callback(func() -> void:
 		_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		if old and is_instance_valid(old):
-			old.queue_free()
+		var o2: Object = old_ref2.get_ref()
+		if o2 != null:
+			o2.queue_free()
 	)
 	await tw.finished
 
@@ -971,17 +989,50 @@ func handle_back() -> void:
 	AudioManager.sfx("back")
 	_confirm_exit()
 
+## Debounce for system Back: the engine delivers one physical press on
+## two channels (a KEY_BACK key event AND NOTIFICATION_WM_GO_BACK_REQUEST),
+## and handle_back() must run exactly once per press.
+var _last_back_request_msec: int = 0
+
+
+func _request_back() -> void:
+	var now: int = Time.get_ticks_msec()
+	if now - _last_back_request_msec < 250:
+		return
+	_last_back_request_msec = now
+	handle_back()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	# Android/system Back reaches the same handle_back() the on-screen Back
 	# controls mirror (popup -> screen back -> parent -> exit confirm).
 	# Without this consumption the ui_back action was dead wiring and the
 	# system button fell through to the engine default.
-	if event.is_action_pressed("ui_back"):
-		handle_back()
+	#
+	# `ui_back` is bound to KEY_ESCAPE only, but Android's BACK button
+	# arrives as Key::BACK (android_keys_utils.h), which matches neither
+	# ui_back nor ui_cancel - so on device the press was never consumed,
+	# the activity finished, and the app quit cleanly instead of opening
+	# Pause (reproduced on a physical RMX2180: BACK in a simulation exited
+	# the app). Accept the raw BACK keycode too, and the engine's
+	# WM_GO_BACK_REQUEST notification in _notification below; whichever
+	# channel lands first wins, the debounce absorbs the duplicate.
+	if event.is_action_pressed("ui_back") or event.is_action_pressed("ui_cancel"):
+		_request_back()
 		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey:
+		var k := event as InputEventKey
+		if k.pressed and not k.echo \
+				and (k.keycode == KEY_BACK or k.physical_keycode == KEY_BACK):
+			_request_back()
+			get_viewport().set_input_as_handled()
+
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_request_back()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
 		AudioManager.cancel_pending_speech("close_request")
 		_confirm_exit()
 	elif what == NOTIFICATION_EXIT_TREE:

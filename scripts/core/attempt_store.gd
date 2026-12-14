@@ -364,6 +364,30 @@ func set_sync_state(attempt_id: String, state: String, reason: String = "") -> b
 	return _update_sync_state(attempt_id, state, reason, false)
 
 
+## Stamps WHY a failed record failed, in machine-readable form.
+##
+## `credential_dead` means the record was refused only because its owner's
+## credential was gone: once the student holds a credential again (open
+## re-registration queued by `Profiles.revoke_dead_credential`), promotion
+## resurrects exactly these records to `pending` for another offer.
+## `permanent` refusals (the server rejected this record itself) stay failed
+## forever. The distinction is what lets a credential death be recoverable
+## without resurrecting genuinely refused attempts into a retry loop.
+func set_failure_kind(attempt_id: String, kind: String) -> bool:
+	_ensure_loaded()
+	for i in range(_records.size()):
+		var rec: Dictionary = _records[i] as Dictionary
+		if str(rec.get("attempt_id", "")) != attempt_id:
+			continue
+		if kind.is_empty():
+			rec.erase("sync_failure_kind")
+		else:
+			rec["sync_failure_kind"] = kind
+		_do_write()
+		return true
+	return false
+
+
 func _update_sync_state(attempt_id: String, state: String, reason: String,
 		keep_counter: bool) -> bool:
 	_ensure_loaded()
@@ -373,6 +397,8 @@ func _update_sync_state(attempt_id: String, state: String, reason: String,
 			continue
 		rec["sync_status"] = state
 		rec["last_sync_error"] = reason
+		if state != SYNC_FAILED:
+			rec.erase("sync_failure_kind")
 		if state == SYNC_SYNCED:
 			rec["last_sync_at_ms"] = int(Time.get_unix_time_from_system() * 1000.0)
 		elif state == SYNC_SYNCING:
@@ -434,6 +460,13 @@ func recover_interrupted() -> int:
 ## that identity is established, and the record becomes offerable. Matching
 ## is on the stamped `profile_local_id` ONLY - a record with no profile id is
 ## never reassigned to whoever happens to be active now.
+##
+## The same sweep also resurrects records quarantined by a dead credential
+## (`failed` with `sync_failure_kind == "credential_dead"`): the record was
+## never refused on its own merits, only because there was no live
+## credential to offer it under. With a credential held again it returns to
+## `pending` with a fresh attempt budget. Genuinely refused records
+## (`permanent`, or pre-dating the failure-kind stamp) stay failed.
 func promote_local_only_for_profile(profile_id: String) -> int:
 	_ensure_loaded()
 	if profile_id.is_empty():
@@ -443,12 +476,16 @@ func promote_local_only_for_profile(profile_id: String) -> int:
 		var rec: Dictionary = r as Dictionary
 		if str(rec.get("profile_local_id", "")) != profile_id:
 			continue
-		if sync_state_of(rec) != SYNC_LOCAL_ONLY:
+		var state: String = sync_state_of(rec)
+		var resurrect: bool = state == SYNC_FAILED \
+			and str(rec.get("sync_failure_kind", "")) == "credential_dead"
+		if state != SYNC_LOCAL_ONLY and not resurrect:
 			continue
 		rec["sync_status"] = SYNC_PENDING
 		rec["sync_attempts"] = 0
 		rec["last_sync_at_ms"] = 0
 		rec["last_sync_error"] = ""
+		rec.erase("sync_failure_kind")
 		changed += 1
 	if changed > 0:
 		_do_write()
@@ -499,6 +536,7 @@ func quarantine_pending_for_profile(profile_id: String, reason: String) -> int:
 		if state != SYNC_PENDING and state != SYNC_SYNCING:
 			continue
 		rec["sync_status"] = SYNC_FAILED
+		rec["sync_failure_kind"] = "credential_dead"
 		rec["last_sync_error"] = reason
 		rec["last_sync_at_ms"] = int(Time.get_unix_time_from_system() * 1000.0)
 		changed += 1

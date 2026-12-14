@@ -233,15 +233,16 @@ class Portal extends Button:
 		var avail: float = ribbon.size.x - pad * 1.2
 		var shown: String = _title.text
 		while title_fs > 8 and f.get_string_size(shown,
-				HORIZONTAL_ALIGNMENT_LEFT, -1, title_fs).x > avail:
+				HORIZONTAL_ALIGNMENT_LEFT, -1,
+				TextScale.px("body", title_fs)).x > avail:
 			title_fs -= 1
-		_title.add_theme_font_size_override("font_size",
-			TextScale.px("body", title_fs))
+		TextScale.apply_to(_title, "body", title_fs)
 		_title.position = ribbon.position + Vector2(pad * 0.6, 0.0)
 		_title.size = Vector2(ribbon.size.x - pad * 1.2, ribbon.size.y)
 
 		var desc_top: float = ribbon.end.y + pad * 0.55
-		var desc_fs: int = TextScale.px("body", maxi(8, int(round(clampf(w * 0.060, 8.0, 12.0)))))
+		var desc_base: int = maxi(8, int(round(clampf(w * 0.060, 8.0, 13.0))))
+		var desc_fs: int = TextScale.px("body", desc_base)
 		var desc_line_h: float = ceilf(ThemeFactory.font(&"semibold").get_height(desc_fs)) + 2.0
 		# Reserve a consistent description block (up to two lines) so PLAY buttons
 		# and lower content anchors stay aligned across cards, while keeping the
@@ -252,7 +253,7 @@ class Portal extends Button:
 		_desc.position = Vector2(pad * 0.9, desc_top)
 		_desc.size = Vector2(w - pad * 1.8, desc_h)
 		_desc.visible = desc_h > 10.0 and not desc_text.strip_edges().is_empty()
-		_desc.add_theme_font_size_override("font_size", desc_fs)
+		TextScale.apply_to(_desc, "small", desc_base)
 		_desc.max_lines_visible = 2 if desc_h < desc_line_h * 2.6 else 3
 
 		# The plate's glyph lives on the left, so the word sits beside it. The
@@ -266,8 +267,7 @@ class Portal extends Button:
 		while play_fs > 8 and f_play.get_string_size(_play.text,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, TextScale.px("body", play_fs)).x > face_w:
 			play_fs -= 1
-		_play.add_theme_font_size_override("font_size",
-			TextScale.px("body", play_fs))
+		TextScale.apply_to(_play, "body", play_fs)
 		_play.position = pill.position + Vector2(inset, 0.0)
 		_play.size = Vector2(face_w, pill.size.y)
 
@@ -276,8 +276,8 @@ class Portal extends Button:
 				maxf(46.0, w * 0.44))
 			_best.position = Vector2(w - pad - tag_w, scene_top + pad * 0.55)
 			_best.size = Vector2(tag_w, maxf(15.0, h * 0.038))
-			_best_label.add_theme_font_size_override("font_size",
-				TextScale.px("body", maxi(8, int(round(clampf(w * 0.048, 8.0, 11.0))))))
+			var best_base: int = maxi(8, int(round(clampf(w * 0.048, 8.0, 11.0))))
+			TextScale.apply_to(_best_label, "small", best_base)
 		pivot_offset = size * 0.5
 
 

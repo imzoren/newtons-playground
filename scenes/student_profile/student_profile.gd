@@ -10,9 +10,14 @@ extends Control
 ##
 ##   - shared game header with Back and the title
 ##   - a hero card: large circular avatar, name, grade/section, EDIT PROFILE
-##   - Student Information: full name, a six-plate grade selector, section
+##   - Student Information: full name, a three-by-two grade selector, section
 ##   - Avatar Selection: a centred grid of all bundled characters
 ##   - SAVE CHANGES / CANCEL, and a separate RESET PROFILE
+##
+## Every surface, plate and field here is built from the same pieces Settings
+## and the Learning Hub use: `LearningHubWorld` for the sky, `AdventurePanel`
+## for the ribbon cards, `AdventureHud` for the header and `GameButtons` for
+## the actions. Nothing on this screen invents a colour of its own.
 ##
 ## ## Working copy
 ##
@@ -71,14 +76,32 @@ func _build() -> void:
 	if not ProfileStore.is_valid_avatar(_selected_avatar):
 		_selected_avatar = ProfileStore.DEFAULT_AVATAR
 
-	var page := RefUI.peach_page(k)
-	add_child(page[0])
-	var root: VBoxContainer = page[2]
-	_scroll = page[1] as ScrollContainer
+	# Adventure scaffold: the learning-hub world and floating HUD plates every
+	# modern screen uses, replacing the retired pale RefUI page. The scroll
+	# structure, form, avatar grid and save behaviour below are unchanged;
+	# Back still routes through _on_back's discard-confirmation.
+	var world := LearningHubWorld.new()
+	world.k = k
+	world.set_anchors_preset(Control.PRESET_FULL_RECT)
+	world.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(world)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	# Narrower than the shared page margin: at XL text the wide layout's two
+	# cards (form + 8-column avatar grid) need the extra width, and the old
+	# full-bleed scroll page had none.
+	margin.add_theme_constant_override("margin_left", int(maxf(8.0, 8.0 * k)))
+	margin.add_theme_constant_override("margin_right", int(maxf(8.0, 8.0 * k)))
+	margin.add_theme_constant_override("margin_top", int(10 * k))
+	margin.add_theme_constant_override("margin_bottom", int(10 * k))
+	add_child(margin)
+	var sc := UIKit.scroll_page(VBoxContainer.new())
+	margin.add_child(sc)
+	_scroll = sc
+	var root: VBoxContainer = sc.get_child(0) as VBoxContainer
 	root.add_theme_constant_override("separation", int(maxf(9.0, 14.0 * k)))
 
-	root.add_child(RefUI.game_header(Localization.t("student_profile"),
-		"back", k, false, true, Color(1, 1, 1, 1), _on_back))
+	root.add_child(_header(k))
 
 	root.add_child(_hero_card(k))
 
@@ -111,24 +134,55 @@ func _build() -> void:
 
 # ---------------------------------------------------------------- cards
 
+## A plain parchment board, for the hero card only: it already carries the
+## learner's own name, so a second ribbon title above it would say nothing.
+## The colours are `AdventurePanel`'s, so this board and every ribbon board
+## beside it are the same material.
 func _card(k: float) -> PanelContainer:
 	var p := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = ThemeFactory.COLORS["paper"]
+	sb.bg_color = AdventurePanel.BOARD
 	sb.set_corner_radius_all(ThemeFactory.radius("lg") + 2)
 	sb.content_margin_left = int(maxf(14.0, 20.0 * k))
 	sb.content_margin_right = int(maxf(14.0, 20.0 * k))
 	sb.content_margin_top = int(maxf(12.0, 16.0 * k))
 	sb.content_margin_bottom = int(maxf(12.0, 16.0 * k))
-	sb.border_width_left = ThemeFactory.stroke("hairline")
-	sb.border_width_right = ThemeFactory.stroke("hairline")
-	sb.border_width_top = ThemeFactory.stroke("hairline")
-	sb.border_width_bottom = ThemeFactory.stroke("hairline")
-	sb.border_color = ThemeFactory.COLORS["paper_border"]
-	ThemeFactory.apply_shadow(sb, "raised", 0.12)
+	sb.border_width_left = 3
+	sb.border_width_right = 3
+	sb.border_width_top = 3
+	sb.border_width_bottom = 3
+	sb.border_color = AdventurePanel.BOARD_EDGE
+	ThemeFactory.apply_shadow(sb, "raised", 0.16)
 	p.add_theme_stylebox_override("panel", sb)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return p
+
+## The floating HUD: BACK plate (through _on_back's discard-confirmation,
+## exactly as the old game_header's back_action did), banner, XP pill.
+func _header(k: float) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", int(maxf(6.0, 10.0 * k)))
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var back: Button = AdventureHud.back_plate(k)
+	back.set_meta("goto", "back")
+	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(_on_back)
+	row.add_child(back)
+
+	# The banner names the job, not the screen it is reached from: the learner
+	# pressed EDIT PROFILE on the profile card, so this header says the same.
+	var banner: Control = AdventureHud.banner(
+		Localization.t("edit_profile"), Localization.t("app_name"), k)
+	banner.custom_minimum_size = Vector2(0, maxf(66.0, 82.0 * k))
+	banner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	banner.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(banner)
+
+	var xp: Control = AdventureHud.xp_pill(k)
+	xp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(xp)
+	return row
 
 func _hero_card(k: float) -> PanelContainer:
 	var p := _card(k)
@@ -153,7 +207,7 @@ func _hero_card(k: float) -> PanelContainer:
 	rsb.border_width_right = maxi(2, int(3 * k))
 	rsb.border_width_top = maxi(2, int(3 * k))
 	rsb.border_width_bottom = maxi(2, int(3 * k))
-	rsb.border_color = ThemeFactory.COLORS["blue_600"]
+	rsb.border_color = AdventureHud.GOLD_DEEP
 	ThemeFactory.apply_shadow(rsb, "raised", 0.14)
 	ring.add_theme_stylebox_override("panel", rsb)
 	row.add_child(ring)
@@ -180,7 +234,7 @@ func _hero_card(k: float) -> PanelContainer:
 	_hero_name = UIKit.label(
 		GameState.student_name if _has_profile()
 		else Localization.t("profile_not_set"),
-		maxi(20, int(27 * k)), ThemeFactory.COLORS["text_dark"], &"black")
+		maxi(20, int(27 * k)), AdventurePanel.INK, &"black")
 	_hero_name.clip_text = true
 	_hero_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	col.add_child(_hero_name)
@@ -191,7 +245,9 @@ func _hero_card(k: float) -> PanelContainer:
 	_hero_meta.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	col.add_child(_hero_meta)
 
-	var edit := GameButtons.primary(
+	# A quiet cream plate, not a second gold primary: SAVE CHANGES below is the
+	# screen's one gold action. This plate only moves focus to the first field.
+	var edit := GameButtons.cream(
 		Localization.t("edit_profile") if _has_profile()
 		else Localization.t("set_up_profile"), k * 0.92)
 	edit.custom_minimum_size = Vector2(maxf(150.0, 180.0 * k),
@@ -212,20 +268,16 @@ func _meta_text() -> String:
 
 # ---------------------------------------------------------------- form
 
-func _build_form_card(k: float) -> PanelContainer:
-	var p := _card(k)
+func _build_form_card(k: float) -> AdventurePanel:
+	# The same ribbon board Settings wears, so the form does not read as a
+	# separate white form dropped onto the world.
+	var p := AdventurePanel.make(Localization.t("profile_details"), "pencil", k)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", int(maxf(5.0, 8.0 * k)))
+	vb.add_theme_constant_override("separation", int(maxf(6.0, 9.0 * k)))
 	p.add_child(vb)
 
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	vb.add_child(head)
-	head.add_child(_icon("settings", k))
-	head.add_child(UIKit.label(Localization.t("profile_details"), int(16 * k),
-		ThemeFactory.COLORS["text_dark"], &"bold"))
 	vb.add_child(_field_label(Localization.t("full_name"), k))
-	_name_input = RefUI.input_plate(Localization.t("profile_name_placeholder"), k)
+	_name_input = _field(Localization.t("profile_name_placeholder"), k)
 	_name_input.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_name_input.max_length = ProfileStore.MAX_NAME_LENGTH
 	_name_input.text = GameState.student_name
@@ -235,22 +287,31 @@ func _build_form_card(k: float) -> PanelContainer:
 	vb.add_child(_name_input)
 
 	vb.add_child(_field_label(Localization.t("grade_level"), k))
+	# Three columns, not six: at Extra Large text a six-across row of these
+	# plates was 75 px per plate against the 86 px the label needs, so the
+	# grade the learner had already chosen could clip on the widest frame.
 	var grid := GridContainer.new()
-	grid.columns = 6
+	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", int(5 * k))
 	grid.add_theme_constant_override("v_separation", int(5 * k))
 	vb.add_child(grid)
 	for grade in ProfileStore.GRADES:
-		var b := RefUI.plate(grade, k * 0.9)
-		b.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 40.0 * k))
+		var b := Button.new()
+		b.text = grade
+		b.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 44.0 * k))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.focus_mode = Control.FOCUS_ALL
+		b.clip_text = true
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.add_theme_font_override("font", ThemeFactory.font(&"bold"))
+		TextScale.apply_to(b, "button", maxi(11, int(round(15.0 * k))))
 		b.set_meta("grade", grade)
 		b.pressed.connect(_on_grade_pressed.bind(grade))
 		grid.add_child(b)
 		_grade_buttons[grade] = b
 
 	vb.add_child(_field_label(Localization.t("section"), k))
-	_section_input = RefUI.input_plate(Localization.t("profile_section_placeholder"), k)
+	_section_input = _field(Localization.t("profile_section_placeholder"), k)
 	_section_input.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_section_input.max_length = ProfileStore.MAX_SECTION_LENGTH
 	_section_input.text = GameState.student_section
@@ -274,15 +335,19 @@ func _build_form_card(k: float) -> PanelContainer:
 	actions.add_theme_constant_override("separation", int(8 * k))
 	vb.add_child(actions)
 
-	var save := GameButtons.primary(Localization.t("save_changes"), k)
-	save.custom_minimum_size = Vector2(0, maxf(44.0, 50.0 * k))
+	# SAVE is the one gold action on the screen: the same deep-gold rim and
+	# gold face the adventure plates use, with navy type for contrast. CANCEL
+	# stays a cream plate so it never competes with it.
+	var save := GameButtons.primary(Localization.t("save_changes"), k,
+		AdventureHud.GOLD, AdventureHud.GOLD_DEEP)
+	save.custom_minimum_size = Vector2(0, maxf(46.0, 52.0 * k))
 	save.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	save.set_meta("goto", "profile_save")
 	save.pressed.connect(_on_save)
 	actions.add_child(save)
 
-	var cancel := GameButtons.secondary(Localization.t("cancel"), k)
-	cancel.custom_minimum_size = Vector2(0, maxf(44.0, 50.0 * k))
+	var cancel := GameButtons.cream(Localization.t("cancel"), k)
+	cancel.custom_minimum_size = Vector2(0, maxf(46.0, 52.0 * k))
 	cancel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cancel.pressed.connect(_on_cancel)
 	actions.add_child(cancel)
@@ -297,13 +362,12 @@ func _build_form_card(k: float) -> PanelContainer:
 	# data rather than changing it. It is absent when there is nothing to reset.
 	if _has_profile():
 		var rule := ColorRect.new()
-		rule.color = ThemeFactory.COLORS["paper_border"]
+		rule.color = Color(AdventurePanel.CREAM_EDGE, 0.55)
 		rule.custom_minimum_size = Vector2(0, 1)
 		vb.add_child(rule)
-		var reset := RefUI.plate(Localization.t("reset_profile"), k * 0.9)
-		_paint(reset, ThemeFactory.COLORS["coral_500"], ThemeFactory.COLORS["white"])
+		var reset := GameButtons.danger(Localization.t("reset_profile"), k * 0.9)
 		reset.custom_minimum_size = Vector2(0,
-			maxf(ThemeFactory.TOUCH_MIN, 44.0 * k))
+			maxf(ThemeFactory.TOUCH_MIN, 46.0 * k))
 		reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		reset.set_meta("goto", "profile_reset")
 		reset.pressed.connect(_on_reset)
@@ -316,39 +380,68 @@ func _build_form_card(k: float) -> PanelContainer:
 		(f as LineEdit).focus_entered.connect(_on_field_focus)
 	return p
 
+## A parchment text field: cream face, warm gold rim, navy type. The white
+## plate with the near-black border that used to sit here belonged to the
+## retired RefUI page and read as a form from a different application.
+func _field(placeholder: String, k: float) -> LineEdit:
+	var le := LineEdit.new()
+	le.placeholder_text = placeholder
+	le.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 46.0 * k))
+	le.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	le.add_theme_font_override("font", ThemeFactory.font(&"bold"))
+	TextScale.apply_to(le, "body", ThemeFactory.fs("body", k))
+	le.add_theme_color_override("font_color", AdventurePanel.INK)
+	le.add_theme_color_override("font_placeholder_color", Color("6B6350"))
+	le.add_theme_color_override("caret_color", AdventurePanel.SELECT)
+	_field_neutral(le, k)
+	return le
+
+## The resting and focused skins of a field, shared with `_fail` so a rejected
+## field and a clean one keep exactly the same geometry.
+func _field_neutral(le: LineEdit, k: float) -> void:
+	if not is_instance_valid(le):
+		return
+	le.add_theme_stylebox_override("normal",
+		_field_style(AdventurePanel.CREAM, AdventurePanel.CREAM_EDGE, k))
+	le.add_theme_stylebox_override("focus",
+		_field_style(Color("FFFFFF"), AdventurePanel.SELECT, k))
+
+func _field_invalid(le: LineEdit, k: float) -> void:
+	if not is_instance_valid(le):
+		return
+	le.add_theme_stylebox_override("normal",
+		_field_style(Color("FFF0EC"), ThemeFactory.COLORS["coral_500"], k))
+	le.add_theme_stylebox_override("focus",
+		_field_style(Color("FFF8F6"), ThemeFactory.COLORS["coral_500"], k))
+
+func _field_style(bg: Color, border: Color, k: float) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.set_corner_radius_all(int(maxf(8.0, 9.0 * k)))
+	sb.content_margin_left = int(14 * k)
+	sb.content_margin_right = int(14 * k)
+	sb.content_margin_top = int(9 * k)
+	sb.content_margin_bottom = int(9 * k)
+	sb.border_width_left = 2
+	sb.border_width_right = 2
+	sb.border_width_top = 2
+	sb.border_width_bottom = 3
+	sb.border_color = border
+	return sb
+
 func _field_label(text: String, k: float) -> Label:
 	var l := UIKit.label(text, maxi(11, ThemeFactory.fs("label", k)),
-		ThemeFactory.COLORS["blue_700"], &"bold")
+		AdventurePanel.INK, &"bold")
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	return l
 
-func _icon(kind: String, k: float) -> Control:
-	var icon: Control = load("res://scripts/ui/game_icon.gd").new()
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon.set("kind", kind)
-	icon.set("tint", ThemeFactory.COLORS["blue_600"])
-	# The glyph beside a field has to be RECOGNISABLE. At 22 * k it was
-	# 14 px on the smallest phone, which is a smudge rather than an icon.
-	var side: float = maxf(24.0, 28.0 * k)
-	icon.custom_minimum_size = Vector2(side, side)
-	icon.size = Vector2(side, side)
-	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return icon
-
 # ---------------------------------------------------------------- avatars
 
-func _avatar_card(k: float) -> PanelContainer:
-	var p := _card(k)
+func _avatar_card(k: float) -> AdventurePanel:
+	var p := AdventurePanel.make(Localization.t("choose_avatar"), "star", k)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", int(maxf(8.0, 12.0 * k)))
 	p.add_child(vb)
-
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	vb.add_child(head)
-	head.add_child(_icon("star", k))
-	head.add_child(UIKit.label(Localization.t("choose_avatar"), int(16 * k),
-		ThemeFactory.COLORS["text_dark"], &"bold"))
 
 	var hold := CenterContainer.new()
 	hold.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -444,15 +537,14 @@ func _refresh_avatar_selection() -> void:
 		if check != null and is_instance_valid(check):
 			check.visible = avatar_id == _selected_avatar
 
+## The selected grade wears the same filled blue plate a chosen Settings
+## option wears; the rest stay cream with the gold rim.
 func _refresh_grade_buttons() -> void:
 	for grade in _grade_buttons:
 		var b: Button = _grade_buttons[grade]
 		if not is_instance_valid(b):
 			continue
-		if str(grade) == _selected_grade:
-			_paint(b, ThemeFactory.COLORS["blue_600"], ThemeFactory.COLORS["white"])
-		else:
-			_paint(b, ThemeFactory.COLORS["white"], ThemeFactory.COLORS["text_dark"])
+		_paint_grade(b, str(grade) == _selected_grade)
 
 # ---------------------------------------------------------------- events
 
@@ -554,9 +646,9 @@ func _fail(field: LineEdit, message: String) -> void:
 	_error_label.text = message
 	_error_label.visible = true
 	_saved_label.visible = false
-	RefUI.input_plate_neutral(_name_input, _k())
-	RefUI.input_plate_neutral(_section_input, _k())
-	RefUI.input_plate_invalid(field, _k())
+	_field_neutral(_name_input, _k())
+	_field_neutral(_section_input, _k())
+	_field_invalid(field, _k())
 	Motion.shake(field, 7.0, 0.30)
 	AudioManager.sfx("error")
 	field.grab_focus()
@@ -635,25 +727,39 @@ func _rebuild() -> void:
 
 # ---------------------------------------------------------------- painting
 
-## The same flat plate skin Settings uses for its selected segmented controls.
-func _paint(b: Button, bg: Color, fg: Color) -> void:
+## The selectable plate `AdventurePanel.option` uses (cream with a gold rim
+## when idle, blue with white type when chosen), without its fixed minimum
+## width: six of these share one row, so the grid must stay flexible on the
+## narrowest phone.
+func _paint_grade(b: Button, selected: bool, lighten: float = 0.0) -> void:
+	var bg: Color = AdventurePanel.SELECT if selected else AdventurePanel.CREAM
+	if lighten > 0.0:
+		bg = bg.lightened(lighten)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
-	sb.set_corner_radius_all(6)
-	sb.content_margin_left = 12
-	sb.content_margin_right = 12
+	sb.set_corner_radius_all(int(maxf(7.0, 9.0 * _k())))
 	sb.border_width_left = 2
 	sb.border_width_right = 2
 	sb.border_width_top = 2
-	sb.border_width_bottom = 2
-	sb.border_color = ThemeFactory.COLORS["blue_600"] if bg != ThemeFactory.COLORS["white"] \
-		else ThemeFactory.COLORS["charcoal_500"]
+	sb.border_width_bottom = 3
+	sb.border_color = AdventurePanel.SELECT_DEEP if selected \
+		else AdventurePanel.CREAM_EDGE
+	sb.content_margin_left = 6
+	sb.content_margin_right = 6
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 4
 	b.add_theme_stylebox_override("normal", sb)
-	var h := sb.duplicate()
-	h.bg_color = bg.lightened(0.10)
+	var h := sb.duplicate() as StyleBoxFlat
+	h.bg_color = bg.lightened(0.06)
 	b.add_theme_stylebox_override("hover", h)
-	var pr := sb.duplicate()
-	pr.bg_color = bg.darkened(0.12)
+	var pr := sb.duplicate() as StyleBoxFlat
+	pr.bg_color = bg.darkened(0.10)
 	b.add_theme_stylebox_override("pressed", pr)
-	for st in ["font_color", "font_color_hover", "font_color_pressed"]:
+	var foc := sb.duplicate() as StyleBoxFlat
+	foc.border_color = ThemeFactory.COLORS["blue_500"]
+	foc.set_border_width_all(3)
+	b.add_theme_stylebox_override("focus", foc)
+	var fg: Color = AdventurePanel.CREAM if selected else AdventurePanel.INK
+	for st in ["font_color", "font_hover_color", "font_pressed_color",
+			"font_focus_color", "font_hover_pressed_color"]:
 		b.add_theme_color_override(st, fg)

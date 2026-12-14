@@ -334,6 +334,8 @@ func _build_controls_panel(host: Control) -> void:
 func _build_controls_body(host: Control) -> void:
 	# The shared fixed plate already carries the EXPERIMENT CONTROLS title and
 	# pictogram, so the body begins directly with the first control.
+	if not _compact_view:
+		control_group(host, Localization.t("experiment_setup"))
 
 	# Rolling resistance switch. This is a real opposing force proportional to
 	# the normal load, applied by the solver - not a per-frame speed decrement.
@@ -396,6 +398,8 @@ func _build_controls_body(host: Control) -> void:
 	# --- the PASSENGER SELECTOR (mockup image47.jpg) -----------------------
 	# Three presets, exactly the three the design prints. A ButtonGroup makes
 	# the choice exclusive, so one button is always the selected one.
+	if not _compact_view:
+		control_group(host, Localization.t("passenger_setup"))
 	var preset_row := HBoxContainer.new()
 	preset_row.add_theme_constant_override("separation", int(4 * _k))
 	host.add_child(preset_row)
@@ -408,6 +412,8 @@ func _build_controls_body(host: Control) -> void:
 	# --- the mockup's VEHICLE ACTION button and INERTIA METER ------------------
 	# These share one destructive-action row so the transport controls fit even
 	# with Extra Large text enabled. Both remain fully visible and functional.
+	if not _compact_view:
+		control_group(host, Localization.t("experiment_actions"))
 	var danger_row := HBoxContainer.new()
 	danger_row.add_theme_constant_override("separation", int(6 * _k))
 	danger_row.custom_minimum_size = Vector2(0, maxf(48.0, 48.0 * _k))
@@ -423,7 +429,7 @@ func _build_controls_body(host: Control) -> void:
 	inertia_col.custom_minimum_size = Vector2(118.0, 0.0)
 	danger_row.add_child(inertia_col)
 	var inertia_title := UIKit.label(Localization.t("inertia_force").to_upper(),
-		maxi(8, int(8 * _k)), AdventureHud.NAVY, &"black")
+		maxi(10, int(10 * _k)), AdventureHud.NAVY, &"black")
 	inertia_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	inertia_col.add_child(inertia_title)
 	var inertia_meter := HBoxContainer.new()
@@ -437,7 +443,7 @@ func _build_controls_body(host: Control) -> void:
 	_inertia_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_inertia_bar.custom_minimum_size = Vector2(0, maxf(12.0, 12.0 * _k))
 	inertia_meter.add_child(_inertia_bar)
-	var inertia_value := UIKit.label("–", maxi(8, int(8 * _k)),
+	var inertia_value := UIKit.label("–", maxi(10, int(10 * _k)),
 		AdventureHud.NAVY, &"black")
 	inertia_value.custom_minimum_size.x = maxf(40.0, 46.0 * _k)
 	inertia_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -457,6 +463,7 @@ func _build_controls_body(host: Control) -> void:
 	_brake_btn = RefUI.sim_button(Localization.t("brake"), "reset", _k)
 	_brake_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_brake_btn.toggle_mode = true
+	_brake_btn.text = Localization.t("brake_off")
 	_brake_btn.toggled.connect(_on_brake_toggled)
 	action_row.add_child(_brake_btn)
 	var right := RefUI.sim_button(Localization.t("push") + " >", "go", _k)
@@ -469,7 +476,8 @@ func _build_controls_body(host: Control) -> void:
 	# The design's other playgrounds for this law. The mockups in the approved
 	# DOCX show them as variants of the same laboratory frame, so this opens the
 	# playground for the learner's current law and session.
-	var more := RefUI.sim_button(Localization.t("more_labs"), "navy", _k)
+	var more := GameButtons.quiet(Localization.t("more_labs"), _k)
+	more.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
 	more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	more.pressed.connect(func() -> void:
 		Router.goto("res://scenes/sim_playground/sim_playground.tscn?law=%s&session=%d"
@@ -494,7 +502,7 @@ func _preset_button(preset: Dictionary, group: ButtonGroup) -> Button:
 	# comes from the row; the height is the target.
 	b.custom_minimum_size = Vector2(0, maxf(44.0, 46.0 * _k))
 	b.add_theme_font_override("font", ThemeFactory.font(&"extrabold"))
-	TextScale.apply_to(b, "button", maxi(8, int(9 * _k)))
+	TextScale.apply_to(b, "button", maxi(11, int(12 * _k)))
 	for st in ["font_color", "font_hover_color"]:
 		b.add_theme_color_override(st, ThemeFactory.COLORS["text_dark"])
 	for st in ["font_pressed_color", "font_hover_pressed_color"]:
@@ -582,6 +590,7 @@ func _sudden_stop() -> void:
 		_sim_audio.brake(clampf(v / MOCKUP_SPEED_M_S, 0.25, 1.0))
 	if is_instance_valid(_brake_btn):
 		_brake_btn.set_pressed_no_signal(true)
+		_brake_btn.text = Localization.t("brake_on")
 	_refresh_formula()
 	_update_hud()
 
@@ -614,15 +623,21 @@ func _update_observation() -> void:
 	if not is_instance_valid(_obs_label):
 		return
 	if _last_action.is_empty():
-		_obs_label.text = Localization.t("observation_log_hint")
+		var hint: String = Localization.t("observation_log_hint")
+		if _obs_label.text != hint:
+			_obs_label.text = hint
 		return
 	var f: float = inertia_force_n()
 	var result: String = "Passenger flew forward" if rider_slip_m() > SLIP_TARGET \
 		else "Passenger stayed in the seat"
-	_obs_label.text = "Passenger: %s (%d kg).  Seatbelt: %s.\nAction: %s.\nResult: %s.\nInertia force: %s (%d N)." % [
+	# Same-string guard: this runs every physics tick via `_update_hud`, and
+	# assigning `.text` reshapes the wrapped label even when unchanged.
+	var txt: String = "Passenger: %s (%d kg).  Seatbelt: %s.\nAction: %s.\nResult: %s.\nInertia force: %s (%d N)." % [
 		_passenger_name(), int(_passenger_mass_kg),
 		"ON" if _seatbelt_on else "OFF", _last_action, result,
 		inertia_band(f), int(round(f))]
+	if _obs_label.text != txt:
+		_obs_label.text = txt
 
 ## Re-paints the meter. Called from `_update_hud`, so the bar is always the
 ## solver's latest acceleration times the chosen passenger mass.
@@ -631,7 +646,9 @@ func _update_inertia_meter() -> void:
 	if is_instance_valid(_inertia_bar):
 		_inertia_bar.value = clampf(f, 0.0, _inertia_bar.max_value)
 	if is_instance_valid(_inertia_label):
-		_inertia_label.text = "%s · %d N" % [inertia_band(f), int(round(f))]
+		var il: String = "%s · %d N" % [inertia_band(f), int(round(f))]
+		if _inertia_label.text != il:
+			_inertia_label.text = il
 	_update_observation()
 
 func _build_challenges(host: Control) -> void:
@@ -665,6 +682,8 @@ func _build_challenges(host: Control) -> void:
 func _on_brake_toggled(on: bool) -> void:
 	AudioManager.sfx("select")
 	_braking = on
+	if is_instance_valid(_brake_btn):
+		_brake_btn.text = Localization.t("brake_on" if on else "brake_off")
 	if on:
 		_last_action = "BRAKE"
 		var v: float = absf(float(_bus.call("speed_m_s"))) if is_instance_valid(_bus) else 0.0
@@ -923,12 +942,61 @@ func _update_hud() -> void:
 	set_hud(_hud_mph, "v mph: %.0f" % (v * 2.236936))
 	set_hud(_hud_t, "t: %.1f s" % _time)
 	set_hud(_hud_dist, "dist: %.1f m" % maxf(0.0, float(_bus.call("x_m")) - _bus_start_x))
+	# Same-string guard like `set_hud`: assigning `.text` reshapes the label
+	# even when the string is unchanged, and this runs every physics tick.
 	if is_instance_valid(_analysis_value):
-		_analysis_value.text = "a = %+.2f m/s²" % a
+		var av: String = "a = %+.2f m/s²" % a
+		if _analysis_value.text != av:
+			_analysis_value.text = av
 	if is_instance_valid(_analysis_detail):
-		_analysis_detail.text = "F %+.0f N  ÷  m %.0f kg\nrider slip %+.2f m" \
+		var ad: String = "F %+.0f N  ÷  m %.0f kg\nrider slip %+.2f m" \
 			% [f, system_mass_kg(), rider_slip_m()]
+		if _analysis_detail.text != ad:
+			_analysis_detail.text = ad
 	_update_inertia_meter()
+
+## Presentation-interpolation snapshots: the last two PHYSICS poses, in the
+## same units `_push_to_drawer` hands the drawer. `_process` lerps the drawer
+## between them so motion stays smooth when the render rate drops below the
+## 60 Hz physics tick (the realme C15 renders this lab under 60 fps): without
+## interpolation some tick poses display twice and others never, which is
+## exactly the "choppy bus" judder. Purely presentational - the bodies, the
+## forces and every readout keep the raw tick values.
+var _ix_prev_bus_x: float = 0.0
+var _ix_prev_passenger_x: float = 0.0
+var _ix_prev_cam_x: float = 0.0
+var _ix_prev_zoom: float = 1.0
+var _ix_prev_wheel_roll: float = 0.0
+var _ix_prev_speed: float = 0.0
+var _ix_bus_x: float = 0.0
+var _ix_passenger_x: float = 0.0
+var _ix_cam_x: float = 0.0
+var _ix_zoom: float = 1.0
+var _ix_wheel_roll: float = 0.0
+var _ix_speed: float = 0.0
+var _ix_t: float = 0.0
+var _ix_valid: bool = false
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	_ix_t += delta
+	if state != LabState.RUNNING or not _ix_valid:
+		return
+	if not is_instance_valid(_drawer):
+		return
+	var f: float = clampf(_ix_t * float(Engine.physics_ticks_per_second), 0.0, 1.0)
+	if f <= 0.0:
+		return
+	_drawer.set("cam_x_m", lerpf(_ix_prev_cam_x, _ix_cam_x, f))
+	_drawer.set("zoom", lerpf(_ix_prev_zoom, _ix_zoom, f))
+	_drawer.set("bus_x_m", lerpf(_ix_prev_bus_x, _ix_bus_x, f))
+	_drawer.set("bus_wheel_roll", lerpf(_ix_prev_wheel_roll, _ix_wheel_roll, f))
+	_drawer.set("bus_speed_m_s", lerpf(_ix_prev_speed, _ix_speed, f))
+	_drawer.set("passenger_x_m", lerpf(_ix_prev_passenger_x, _ix_passenger_x, f))
+	_drawer.call("refresh_layout")
+	_drawer.call("request_redraw")
+
 
 ## Physics -> presentation. The one and only metres-to-pixels conversion in
 ## this lab, and it is pure: it reads the bodies' accessors and hands the drawer
@@ -939,8 +1007,10 @@ func _push_to_drawer() -> void:
 		return
 	var k: float = LabUnits.PX_PER_M
 	_drawer.set("px_per_m", k)
-	_drawer.set("cam_x_m", _cam.cam_x_m if _cam != null else 0.0)
-	_drawer.set("zoom", _cam.zoom if _cam != null else 1.0)
+	var cam_x_new: float = _cam.cam_x_m if _cam != null else 0.0
+	var zoom_new: float = _cam.zoom if _cam != null else 1.0
+	_drawer.set("cam_x_m", cam_x_new)
+	_drawer.set("zoom", zoom_new)
 	_drawer.set("start_m", BUS_START_M)
 	_drawer.set("stop_m", BARRIER_M)
 
@@ -957,21 +1027,55 @@ func _push_to_drawer() -> void:
 				float(_bus.get("measured_accel_m_s2")),
 				float(_bus.get("net_n")), rider_slip_m()])
 
-	_drawer.set("bus_x_m", float(_bus.call("x_m")))
+	var bus_x_new: float = float(_bus.call("x_m"))
+	var wheel_new: float = float(_bus.call("wheel_roll"))
+	var speed_new: float = float(_bus.call("speed_m_s"))
+	var passenger_x_new: float = LabUnits.u_to_m(_passenger.position.x)
+	# Snapshot for presentation interpolation (see the `_ix_*` vars). A jump
+	# (reset/teleport) snaps instead of lerping across the stage.
+	if _ix_valid and absf(bus_x_new - _ix_bus_x) < 2.0:
+		_ix_prev_bus_x = _ix_bus_x
+		_ix_prev_passenger_x = _ix_passenger_x
+		_ix_prev_cam_x = _ix_cam_x
+		_ix_prev_zoom = _ix_zoom
+		_ix_prev_wheel_roll = _ix_wheel_roll
+		_ix_prev_speed = _ix_speed
+	else:
+		_ix_prev_bus_x = bus_x_new
+		_ix_prev_passenger_x = passenger_x_new
+		_ix_prev_cam_x = cam_x_new
+		_ix_prev_zoom = zoom_new
+		_ix_prev_wheel_roll = wheel_new
+		_ix_prev_speed = speed_new
+	_ix_bus_x = bus_x_new
+	_ix_passenger_x = passenger_x_new
+	_ix_cam_x = cam_x_new
+	_ix_zoom = zoom_new
+	_ix_wheel_roll = wheel_new
+	_ix_speed = speed_new
+	_ix_t = 0.0
+	_ix_valid = true
+	_drawer.set("bus_x_m", bus_x_new)
 	_drawer.set("bus_length_m", float(_bus.call("length_m")))
 	_drawer.set("bus_height_m", float(_bus.call("total_height_m")))
 	_drawer.set("bus_floor_to_ground_m", float(_bus.call("floor_to_ground_m")))
-	_drawer.set("bus_wheel_roll", float(_bus.call("wheel_roll")))
+	_drawer.set("bus_wheel_roll", wheel_new)
 	_drawer.set("bus_suspension_m", float(_bus.call("suspension_offset_m")))
 	_drawer.set("bus_braking", bool(_bus.call("brake_lights_on")))
-	_drawer.set("bus_speed_m_s", float(_bus.call("speed_m_s")))
+	_drawer.set("bus_speed_m_s", speed_new)
+	# Literal body read (source contract): presentation interpolation in
+	# `_process` lerps between snapshots taken from this same value; while
+	# paused/idle this direct set is what the drawer shows.
 	_drawer.set("passenger_x_m", LabUnits.u_to_m(_passenger.position.x))
 	_drawer.set("passenger_accel_m_s2", float(_passenger.get("measured_accel_m_s2")))
 	# Seats the bus and the rider from the values just pushed in, BEFORE the
 	# stage repaints. This is a layout step and must not live in `_draw()`: see
 	# `inertia_drawer.refresh_layout`.
 	_drawer.call("refresh_layout")
-	_drawer.queue_redraw()
+	# Repaint only when the stage actually changed (see the drawer's
+	# `request_redraw`): a stopped bus otherwise re-tessellates the whole
+	# dynamic background every physics tick.
+	_drawer.call("request_redraw")
 
 ## Formula readout: the numbers that decide whether the passenger slips, and
 ## the mass the brakes actually have to stop.
@@ -1073,6 +1177,7 @@ func _reset_sim() -> void:
 	_braking = false
 	if is_instance_valid(_brake_btn):
 		_brake_btn.set_pressed_no_signal(false)
+		_brake_btn.text = Localization.t("brake_off")
 	_last_action = ""
 	# The next run is a new run: it cranks again and its barrier contact is a
 	# fresh impact. `_sim_audio.set_active(false)` in the IDLE transition has

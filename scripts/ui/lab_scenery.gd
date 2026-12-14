@@ -149,21 +149,45 @@ static func draw_skyline(ci: CanvasItem, sz: Vector2, road_y: float,
 	_skyline_layer(ci, sz, horizon, sz.y * 0.075, 0.055, Color("A9C4CC"), 26.0, 0, travel_px)
 	_skyline_layer(ci, sz, horizon, sz.y * 0.095, 0.115, Color("C1D6DC"), 34.0, 3, travel_px)
 
+## Per-layer building templates, keyed by (min_w, seed_offset, max_h): the
+## deterministic height/width/window pattern per building index never
+## changes for a given max height, so it is hashed once here instead of
+## ~400 sin() calls rescored every frame. Values are [h_frac, w_px,
+## window_mask] with h in units of max_h and the mask over r*3+c cells.
+static var _skyline_cache: Dictionary = {}
+
+
 static func _skyline_layer(ci: CanvasItem, sz: Vector2, base_y: float,
 		max_h: float, speed_f: float, col: Color, min_w: float,
 		seed_offset: int, travel_px: float) -> void:
 	var step: float = min_w * 1.75
 	var offset: float = fposmod(travel_px * speed_f + float(seed_offset) * step, step)
+	var cache_key: String = "%s|%d|%.1f" % [str(min_w), seed_offset, max_h]
+	var templates: Array = _skyline_cache.get(cache_key, [])
+	if templates.is_empty():
+		for n_idx in range(-4, 80):
+			var n: float = float(n_idx + seed_offset)
+			var hf: float = 0.45 + 0.55 * fposmod(sin(n * 12.9898) * 43758.5453, 1.0)
+			var w: float = min_w * (0.7 + 0.6 * fposmod(sin(n * 78.233) * 12345.6789, 1.0))
+			var mask: int = 0
+			for r in 2:
+				for c in 3:
+					if fposmod(sin(n * 31.0 + float(r * 7 + c * 3)) * 999.0, 1.0) > 0.55:
+						mask |= 1 << (r * 3 + c)
+			templates.append([hf, w, mask])
+		_skyline_cache[cache_key] = templates
 	var i: int = -2
 	while i < int(sz.x / step) + 3:
+		var t: Array = templates[i + 4]
+		var h: float = max_h * float(t[0])
+		var w: float = float(t[1])
+		var mask: int = int(t[2])
 		var n: float = float(i + seed_offset)
-		var h: float = max_h * (0.45 + 0.55 * fposmod(sin(n * 12.9898) * 43758.5453, 1.0))
-		var w: float = min_w * (0.7 + 0.6 * fposmod(sin(n * 78.233) * 12345.6789, 1.0))
 		var x: float = n * step - offset
 		ci.draw_rect(Rect2(x, base_y - h, w, h), col)
 		for r in 2:
 			for c in 3:
-				if fposmod(sin(n * 31.0 + float(r * 7 + c * 3)) * 999.0, 1.0) > 0.55:
+				if mask & (1 << (r * 3 + c)):
 					ci.draw_rect(Rect2(x + 4.0 + float(c) * (w / 3.4),
 						base_y - h + 6.0 + float(r) * (h / 3.0), 3.0, 4.0),
 						Color(1, 1, 1, 0.30))
@@ -300,21 +324,29 @@ static func draw_asphalt(ci: CanvasItem, sz: Vector2, top_y: float,
 ## does not shimmer between frames, and it costs a fixed ~90 rects instead of a
 ## texture fetch. This is what stops the road reading as an empty rectangle at
 ## 1280x720 without adding noise the learner has to look past.
+## Deterministic grain positions, hashed once: [fx, fy, w, light] per speck.
+## The pattern is a pure function of the index, so recomputing 96 sin()
+## hashes per frame bought nothing.
+static var _grain_cache: Array = []
+
+
 static func _asphalt_grain(ci: CanvasItem, sz: Vector2, top_y: float,
 		height: float) -> void:
 	var usable: float = height - 8.0
 	if usable <= 6.0:
 		return
-	var count: int = 96
-	for i in count:
-		var fx: float = fposmod(sin(float(i) * 127.1 + 43.7) * 43758.5453, 1.0)
-		var fy: float = fposmod(sin(float(i) * 311.7 + 17.3) * 24634.6345, 1.0)
-		var x: float = fx * sz.x
-		var y: float = top_y + 8.0 + fy * usable
-		var w: float = 2.0 + fposmod(float(i) * 7.0, 4.0)
-		var light: bool = i % 3 == 0
-		ci.draw_rect(Rect2(x, y, w, 1.0),
-			Color(1, 1, 1, 0.035) if light else Color(0, 0, 0, 0.055))
+	if _grain_cache.is_empty():
+		for i in 96:
+			_grain_cache.append([
+				fposmod(sin(float(i) * 127.1 + 43.7) * 43758.5453, 1.0),
+				fposmod(sin(float(i) * 311.7 + 17.3) * 24634.6345, 1.0),
+				2.0 + fposmod(float(i) * 7.0, 4.0),
+				i % 3 == 0])
+	for g in _grain_cache:
+		var x: float = float(g[0]) * sz.x
+		var y: float = top_y + 8.0 + float(g[1]) * usable
+		ci.draw_rect(Rect2(x, y, float(g[2]), 1.0),
+			Color(1, 1, 1, 0.035) if bool(g[3]) else Color(0, 0, 0, 0.055))
 
 ## Distance ticks along the top of the road, labelled in metres. The Second Law
 ## lab uses these to make "how far did it go" a number the learner can read

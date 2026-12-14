@@ -97,21 +97,42 @@ function tokenOf(authorization) {
 
 // ------------------------------------------------------------------ teachers
 
-export async function createTeacher(env, config, email, displayName, password) {
+const USERNAME_RE = /^[a-z0-9][a-z0-9._-]{2,29}$/;
+
+/**
+ * Normalise an optional teacher username. Usernames are login identifiers,
+ * stored lower-cased and unique case-insensitively by a partial unique index.
+ * Null/empty means "no username assigned" (legacy email-only accounts).
+ */
+export function normaliseUsername(value) {
+  if (value === null || value === undefined || String(value).trim() === '') return null;
+  const username = required(value, 'username', 30).toLowerCase();
+  if (!USERNAME_RE.test(username)) {
+    throw new errors.ApiError(
+      errors.INVALID_USERNAME,
+      'username must be 3-30 characters: letters, digits, dot, underscore or hyphen, starting with a letter or digit',
+    );
+  }
+  return username;
+}
+
+export async function createTeacher(env, config, email, displayName, password, username = null) {
   const normalisedEmail = required(email, 'email', 254);
   if (!normalisedEmail.includes('@')) {
     throw new errors.ApiError(errors.INVALID_EMAIL, 'not an email address');
   }
   const name = required(displayName, 'display_name', 120);
+  const normalisedUsername = normaliseUsername(username);
   checkPassword(password);
 
   const passwordHash = await identity.hashSecret(password, config.pbkdf2Iterations);
   try {
     const result = await db.run(
       env,
-      'INSERT INTO teachers (email, display_name, password_hash, created_at)'
-        + " VALUES (lower(?), ?, ?, ?)",
+      'INSERT INTO teachers (email, username, display_name, password_hash, created_at)'
+        + " VALUES (lower(?), ?, ?, ?, ?)",
       normalisedEmail,
+      normalisedUsername,
       name,
       passwordHash,
       nowIso(),
@@ -130,7 +151,7 @@ export async function createTeacher(env, config, email, displayName, password) {
 export async function teacherPublic(env, teacherId) {
   const row = await db.first(
     env,
-    'SELECT id, email, display_name, created_at FROM teachers WHERE id = ?',
+    'SELECT id, email, username, display_name, created_at FROM teachers WHERE id = ?',
     teacherId,
   );
   return row ?? {};
@@ -139,19 +160,27 @@ export async function teacherPublic(env, teacherId) {
 /**
  * Verify a teacher and issue a session.
  *
+ * The identifier may be a username or, for backward compatibility with
+ * existing accounts/clients, an email address. Usernames never contain '@'
+ * (enforced at creation), so the presence of '@' selects the email path.
+ *
  * Lockout is checked AFTER the password is verified, and a wrong password, an
- * unknown address and a disabled account are the same refusal in the same words.
+ * unknown identifier and a disabled account are the same refusal in the same words.
  */
-export async function authenticateTeacher(env, config, email, password) {
+export async function authenticateTeacher(env, config, identifier, password) {
   const now = nowIso();
-  const normalisedEmail = required(email, 'email', 254);
+  const field = typeof identifier === 'string' && identifier.includes('@') ? 'email' : 'username';
+  const ident = required(identifier, field, 254);
   checkPassword(password);
 
+  const byEmail = ident.includes('@');
   const row = await db.first(
     env,
     'SELECT id, password_hash, is_disabled, failed_logins, last_failed_at'
-      + ' FROM teachers WHERE lower(email) = lower(?)',
-    normalisedEmail,
+      + (byEmail
+        ? ' FROM teachers WHERE lower(email) = lower(?)'
+        : ' FROM teachers WHERE lower(username) = lower(?)'),
+    ident,
   );
 
   // A uniform refusal first: no "no such teacher", no "account disabled".

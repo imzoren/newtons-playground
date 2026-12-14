@@ -168,6 +168,9 @@ const EXAMPLE_PRESETS := [
 	{"label": "40 kg · 40 N", "mass": 40.0, "force": 40.0},
 ]
 
+## The worked-example plates currently on the panel, so their tick can follow
+## the numbers without rebuilding the whole panel.
+var _preset_buttons: Array[Button] = []
 ## Per-lane: applied force (N) and cart-only mass (kg).
 var _force := [40.0, 80.0]
 var _cart_mass := [20.0, 20.0]
@@ -322,6 +325,9 @@ func sim_title() -> String:
 	if _session_no == 5:
 		return Localization.t("fma_title")
 	return Localization.t("second_law_of_motion").to_upper()
+
+func guide_play_text() -> String:
+	return Localization.t("push_hold")
 
 func sim_objective() -> String:
 	if _session_no == 3:
@@ -521,12 +527,30 @@ func _build_controls_panel(host: Control) -> void:
 func _build_controls_body(host: Control) -> void:
 	# The shared fixed plate already carries the EXPERIMENT CONTROLS title and
 	# pictogram, so the body begins directly with the worked examples.
-	var ex_row := HBoxContainer.new()
-	ex_row.add_theme_constant_override("separation", 6)
-	host.add_child(ex_row)
+	# The three worked examples are a LIST, not a row. Each label reads
+	# "20 kg · 40 N" - about 80 px at body size - so three of them across the
+	# narrow setup plate left each button around 44 px and the numbers were cut.
+	# A full-width row keeps each label whole, gives every button the shared
+	# 44 px touch floor, and the setup plate scrolls when the list is taller.
+	if not _compact_view:
+		control_group(host, Localization.t("sim2_examples"))
+	var presets := VBoxContainer.new()
+	presets.add_theme_constant_override("separation", int(6 * _k))
+	host.add_child(presets)
+	_preset_buttons.clear()
 	for e in EXAMPLE_PRESETS:
 		var preset: Dictionary = e
-		var b: Button = GameButtons.secondary(str(preset["label"]), _k * 0.92)
+		# The example that matches the numbers on the sliders is the one in use,
+		# so it is filled and ticked: a learner can see which example they are
+		# looking at without tapping it again.
+		var active: bool = is_equal_approx(_cart_mass[0], float(preset["mass"])) \
+			and is_equal_approx(_force[0], float(preset["force"]))
+		var face: String = ("✓  " if active else "") + str(preset["label"])
+		# Only the example in use is filled. An unselected example is a quiet
+		# paper row, so the rail has one clear primary action instead of four
+		# equally loud plates.
+		var b: Button = GameButtons.primary(face, _k * 0.92) if active \
+			else GameButtons.quiet(face, _k * 0.92)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		# The shared touch minimum, not a scaled-down one. At 38 px these were
 		# under it on every supported resolution - the layout audit reported all
@@ -534,32 +558,48 @@ func _build_controls_body(host: Control) -> void:
 		b.custom_minimum_size = Vector2(0,
 			maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
 		b.pressed.connect(func() -> void: _apply_preset(preset))
-		ex_row.add_child(b)
+		presets.add_child(b)
+		_preset_buttons.append(b)
 
 	for i in LANES:
-		var trial_row := HBoxContainer.new()
-		trial_row.add_theme_constant_override("separation", int(6 * _k))
-		host.add_child(trial_row)
-		var trial_label := UIKit.label(Localization.tf("trial_x", i + 1),
-			maxi(8, int(9 * _k)), AdventureHud.NAVY, &"black")
-		trial_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		trial_row.add_child(trial_label)
-		var cargo_btn: Button = GameButtons.secondary(
-			"Cargo  %d kg" % int(_cargo[i]), _k * 0.86)
-		cargo_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cargo_btn.custom_minimum_size = Vector2(0, maxf(
-			ThemeFactory.TOUCH_MIN, 44.0 * _k))
+		var cargo_btn: Button
+		if _compact_view:
+			# Compact keeps the original one-row shape, because the tab split
+			# is counted in children: the tabs already name each trial.
+			var trial_row := HBoxContainer.new()
+			trial_row.add_theme_constant_override("separation", int(6 * _k))
+			host.add_child(trial_row)
+			var trial_label := UIKit.label(Localization.tf("trial_x", i + 1),
+				maxi(8, int(9 * _k)), AdventureHud.NAVY, &"black")
+			trial_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			trial_row.add_child(trial_label)
+			cargo_btn = GameButtons.quiet(
+				"Cargo  %d kg" % int(_cargo[i]), _k * 0.86)
+			cargo_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			cargo_btn.custom_minimum_size = Vector2(0, maxf(
+				ThemeFactory.TOUCH_MIN, 44.0 * _k))
+			trial_row.add_child(cargo_btn)
+		else:
+			# One heading per trial, then the trial's own controls under it.
+			# The heading replaces the 9 px label that used to sit inside a
+			# row of the same size as the buttons.
+			control_group(host, Localization.tf("trial_x", i + 1))
+			cargo_btn = GameButtons.quiet(
+				"Cargo  %d kg" % int(_cargo[i]), _k * 0.86)
+			cargo_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			cargo_btn.custom_minimum_size = Vector2(0, maxf(
+				ThemeFactory.TOUCH_MIN, 44.0 * _k))
+			host.add_child(cargo_btn)
 		cargo_btn.pressed.connect(func() -> void:
 			_cargo[i] = 0.0 if _cargo[i] > 0.0 else 12.0
 			_sync_cart(i)
 			cargo_btn.text = "Cargo  %d kg" % int(_cargo[i])
 			_refresh_formula())
-		trial_row.add_child(cargo_btn)
-		add_slider(host, Localization.t("force"), 0.0, 160.0, _force[i], 5.0,
+		add_slider(host, Localization.t("play_push_force"), 0.0, 160.0, _force[i], 5.0,
 			" N", func(v: float) -> void:
 				_force[i] = v
 				_refresh_formula())
-		add_slider(host, Localization.t("mass"), 8.0, 60.0, _cart_mass[i], 2.0,
+		add_slider(host, Localization.t("play_cart_weight"), 8.0, 60.0, _cart_mass[i], 2.0,
 			" kg", func(v: float) -> void:
 				_cart_mass[i] = v
 				_sync_cart(i)
@@ -575,12 +615,14 @@ func _build_controls_body(host: Control) -> void:
 	# The name is printed under the slider as well as in the formula panel,
 	# because "mu 0.10" on its own says nothing to a nine-year-old and
 	# "ICE" does.
+	if not _compact_view:
+		control_group(host, Localization.t("surface"))
 	var surface_holder := add_slider(host, Localization.t("surface"),
 		SURFACE_MIN_MU, SURFACE_MAX_MU, _surface_mu, 0.01, " μ",
 		func(v: float) -> void:
 			_surface_mu = v
 			if is_instance_valid(_surface_label):
-				_surface_label.text = surface_name()
+				_surface_label.text = "%s μ %.2f" % [surface_name(), _surface_mu]
 			_refresh_formula())
 	# The slider itself is kept, so the verification harness can drive the REAL
 	# control - the same number the learner moves - instead of setting the
@@ -588,11 +630,10 @@ func _build_controls_body(host: Control) -> void:
 	for child in surface_holder.get_children():
 		if child is HSlider:
 			_surface_slider = child
-			break
-	# The same surface choice and coefficient are already printed in the formula
-	# readout beside the coast-down prediction; duplicating it here would cost
-	# the space the zero-scroll panel needs.
-	_surface_label = null
+		# The value pill already shows the word (see the lambda above); keep the
+		# reference so `_refresh_formula` can keep it fresh.
+		elif child is Label:
+			_surface_label = child
 
 	# PUSH is a HOLD, because the lesson includes what happens when the student
 	# lets go: the force stops and rolling resistance slows the cart down. A
@@ -616,7 +657,8 @@ func _build_controls_body(host: Control) -> void:
 	# The design's other playgrounds for this law. The mockups in the approved
 	# DOCX show them as variants of the same laboratory frame, so this opens the
 	# playground for the learner's current law and session.
-	var more := RefUI.sim_button(Localization.t("more_labs"), "navy", _k)
+	var more := GameButtons.quiet(Localization.t("more_labs"), _k)
+	more.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
 	more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	more.pressed.connect(func() -> void:
 		Router.goto("res://scenes/sim_playground/sim_playground.tscn?law=%s&session=%d"
@@ -821,7 +863,7 @@ func _rebuild_sliders() -> void:
 	# The rebuilt panel is brand new: its transport plate is enabled and reads
 	# START SIM even when the lab is RUNNING. Put the live state back on it.
 	if state == LabState.RUNNING:
-		_play_btn_set_enabled(false, Localization.t("start_sim"))
+		_play_btn_set_enabled(false, Localization.t("running"))
 		_pause_btn_set_enabled(true, Localization.t("pause"))
 	elif state == LabState.PAUSED:
 		_play_btn_set_enabled(true, Localization.t("resume"))
@@ -855,6 +897,8 @@ func _accel(i: int) -> float:
 	return _force[i] / maxf(_total_mass(i), 0.001)
 
 func _refresh_formula() -> void:
+	if is_instance_valid(_surface_label):
+		_surface_label.text = "%s μ %.2f" % [surface_name(), _surface_mu]
 	if _formula_label == null:
 		return
 	# The panel is repainted only when a value it prints has changed.
@@ -874,16 +918,58 @@ func _refresh_formula() -> void:
 		return
 	_formula_sig = sig
 	_formula_label.text = sim_formula()
+	_refresh_preset_ticks()
+
+## Re-paints the worked-example list so the tick follows the numbers.
+##
+## The panel is rebuilt when a preset is applied, but a slider drag changes the
+## numbers without a rebuild. A tick left sitting on an example the stages no
+## longer match would claim something untrue about what is on screen.
+func _refresh_preset_ticks() -> void:
+	for i in _preset_buttons.size():
+		var b: Button = _preset_buttons[i]
+		if not is_instance_valid(b) or i >= EXAMPLE_PRESETS.size():
+			continue
+		var preset: Dictionary = EXAMPLE_PRESETS[i]
+		var active: bool = is_equal_approx(_cart_mass[0], float(preset["mass"])) \
+			and is_equal_approx(_force[0], float(preset["force"]))
+		var face: String = ("✓  " if active else "") + str(preset["label"])
+		if b.text == face:
+			continue
+		b.text = face
+		# The two faces are built by the shared button factory, so the swap is a
+		# copy of that factory's own styles rather than a second look-alike here.
+		var look: Button = GameButtons.primary(face, _k * 0.92) if active \
+			else GameButtons.quiet(face, _k * 0.92)
+		for state in ["normal", "hover", "pressed", "focus"]:
+			b.add_theme_stylebox_override(state, look.get_theme_stylebox(state))
+		for color in ["font_color", "font_hover_color", "font_pressed_color"]:
+			b.add_theme_color_override(color, look.get_theme_color(color))
+		look.free()
+
+func transport_primary_text() -> String:
+	return Localization.t("push_hold")
 
 func _on_play() -> void:
 	# RESUME continues the run. Re-seating the carts here wiped their velocity
 	# and (Session 3) rewound the trial, because PAUSED reuses this same plate
 	# with the text "resume".
 	var starting: bool = state == LabState.IDLE
+	if starting and _session_no == 4:
+		# The footer plate reads HOLD TO PUSH. A press must do what the body
+		# PUSH plate does: start the lab with the force actually applied.
+		# Pressing it when idle used to start the clock with _pushing false,
+		# so the carts sat still under a button that promised a push.
+		_pushing = true
+		AudioManager.sfx("sim_action")
+		_sim_audio.push(0.6)
 	super._on_play()
 	_finished = false
 	if starting:
 		_place_carts()
+		if _session_no == 4:
+			# The push must survive the seat: _place_carts clears _pushing.
+			_pushing = true
 
 ## One fixed physics step: hand the force to the solver, nothing else.
 func _simulate(delta: float) -> void:

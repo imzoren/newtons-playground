@@ -210,8 +210,22 @@ func set_sync_state(attempt_id: String, state: String, reason: String = "") -> v
 		return
 	r["sync_status"] = state
 	r["last_sync_error"] = reason
+	if state != SYNC_FAILED:
+		r.erase("sync_failure_kind")
 	if state == SYNC_SYNCED or state == SYNC_PENDING or state == SYNC_SYNCING:
 		r["last_sync_at_ms"] = int(Time.get_unix_time_from_system() * 1000.0)
+	_do_write()
+## Stamps WHY a failed record failed (`credential_dead` vs `permanent`).
+## Mirrors AttemptStore.set_failure_kind: promotion resurrects only
+## credential-dead failures, once the owner holds a credential again.
+func set_failure_kind(attempt_id: String, kind: String) -> void:
+	var r: Dictionary = _find(attempt_id)
+	if r.is_empty():
+		return
+	if kind.is_empty():
+		r.erase("sync_failure_kind")
+	else:
+		r["sync_failure_kind"] = kind
 	_do_write()
 func set_server_received_at(attempt_id: String, stamp: String) -> void:
 	var r: Dictionary = _find(attempt_id)
@@ -226,6 +240,9 @@ func recover_interrupted() -> void:
 ## Promotes one student's device-only learning records to `pending` once the
 ## student holds a server credential. Same rule as the official store:
 ## match on the stamped profile id only, never on the active profile.
+## Also resurrects `failed` records whose only refusal was a dead
+## credential (`sync_failure_kind == "credential_dead"`); permanent
+## refusals stay failed. Mirrors AttemptStore.promote_local_only_for_profile.
 func promote_local_only_for_profile(profile_id: String) -> int:
 	_ensure_loaded()
 	if profile_id.is_empty():
@@ -235,12 +252,16 @@ func promote_local_only_for_profile(profile_id: String) -> int:
 		var d: Dictionary = r as Dictionary
 		if str(d.get("profile_local_id", "")) != profile_id:
 			continue
-		if str(d.get("sync_status", SYNC_LOCAL_ONLY)) != SYNC_LOCAL_ONLY:
+		var state: String = str(d.get("sync_status", SYNC_LOCAL_ONLY))
+		var resurrect: bool = state == SYNC_FAILED \
+			and str(d.get("sync_failure_kind", "")) == "credential_dead"
+		if state != SYNC_LOCAL_ONLY and not resurrect:
 			continue
 		d["sync_status"] = SYNC_PENDING
 		d["sync_attempts"] = 0
 		d["last_sync_at_ms"] = 0
 		d["last_sync_error"] = ""
+		d.erase("sync_failure_kind")
 		changed += 1
 	if changed > 0:
 		_do_write()
@@ -262,6 +283,7 @@ func quarantine_pending_for_profile(profile_id: String, reason: String) -> int:
 		if st != SYNC_PENDING and st != SYNC_SYNCING:
 			continue
 		d["sync_status"] = SYNC_FAILED
+		d["sync_failure_kind"] = "credential_dead"
 		d["last_sync_error"] = reason
 		d["last_sync_at_ms"] = int(Time.get_unix_time_from_system() * 1000.0)
 		changed += 1

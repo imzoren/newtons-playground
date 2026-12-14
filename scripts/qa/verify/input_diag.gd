@@ -93,9 +93,15 @@ func _run() -> void:
 			if entry.size() > 2 and entry[2] is Dictionary else {}
 		await _probe_scene(label, str(entry[1]), settle)
 	Router.nav_params = {}
-	print("--- Part B: START press -> Student Information ---")
-	await _check_start("mouse")
-	await _check_start("touch")
+	print("--- Part B: START press -> route ---")
+	# The Opening screen has ONE route decision and two states, so both are
+	# checked with a real press: a device with nobody enrolled must land on
+	# Student Information, and a device whose student is already signed in must
+	# land on Concept of the Day.
+	await _check_start("mouse", "new")
+	await _check_start("touch", "new")
+	await _check_start("mouse", "returning")
+	await _check_start("touch", "returning")
 	_report()
 	get_tree().quit(0 if _fails == 0 else 1)
 
@@ -205,14 +211,37 @@ func _is_within(node: Node, ancestor: Node) -> bool:
 
 # ---------------------------------------------------------------- part B
 
-func _check_start(mode: String) -> void:
+## The route the Opening screen takes, checked for one student state with a
+## real press and release.
+##
+## `state` is "new" (nobody enrolled on this device) or "returning" (a student
+## is enrolled and their session is signed in).
+##
+## The state is built with `Profiles.begin_isolated()`, which is memory-only:
+## no file is read and none is written, so the developer's students are never
+## touched and nothing is deleted. The state may not be inherited from the
+## machine either - a scratch index left behind by an earlier harness run is
+## what used to send this check to Concept of the Day.
+##
+## `GameState.has_profile` is NOT what the route reads. It is set as well, so
+## the rest of the screen agrees with the index.
+func _check_start(mode: String, state: String) -> void:
 	_checks += 1
-	var where := "START/" + mode
-	# Fresh, profile-less state so START always routes to Student Information.
-	GameState.has_profile = false
+	var where := "%s/%s" % [state, mode]
+	var expected := "student_info" if state == "new" else "concept_day"
+	Profiles.begin_isolated()
+	if state == "returning":
+		var seeded: Dictionary = Profiles.create_profile("Diag Student",
+			"Grade 9", "9A")
+		if not seeded.is_empty():
+			Profiles.mark_logged_in(str(seeded.get("id", "")))
+		GameState.has_profile = true
+	else:
+		GameState.has_profile = false
 	Router.reset_history()
 	var host: Node = await _spawn("res://scenes/opening/opening.tscn")
 	if host == null:
+		_end_start_state()
 		return
 	# Wait for the entrance tween to enable the button.
 	var buttons: Array[Button] = []
@@ -234,11 +263,13 @@ func _check_start(mode: String) -> void:
 		_fail(where, "Opening has no enabled button after entrance")
 		host.queue_free()
 		await get_tree().process_frame
+		_end_start_state()
 		return
 	if start == null:
 		_fail(where, "Opening has no enabled StartButton after entrance")
 		host.queue_free()
 		await get_tree().process_frame
+		_end_start_state()
 		return
 	var centre: Vector2 = start.global_position + start.size * 0.5
 
@@ -278,25 +309,26 @@ func _check_start(mode: String) -> void:
 		_fail(where, "'%s' at %s did not fire pressed" % [_name_of(start), centre])
 		host.queue_free()
 		await get_tree().process_frame
+		_end_start_state()
 		return
 	_pass(where, "START button fired")
 
-	# The tap must actually move the app on to Student Information.
+	# The tap must actually move the app on to the screen this state belongs to.
 	var landed := false
 	for i in 300:
 		await get_tree().process_frame
 		var cs: Node = Router.current_screen
-		if is_instance_valid(cs) and cs.scene_file_path.contains("student_info"):
+		if is_instance_valid(cs) and cs.scene_file_path.contains(expected):
 			landed = true
 			break
 	if landed:
-		_pass(where, "routed to Student Information")
+		_pass(where, "routed to %s" % expected)
 	else:
 		var cur := "<none>"
 		var cs2: Node = Router.current_screen
 		if is_instance_valid(cs2):
 			cur = str(cs2.scene_file_path)
-		_fail(where, "did not reach Student Information (current: %s)" % cur)
+		_fail(where, "did not reach %s (current: %s)" % [expected, cur])
 
 	# Clean up whatever the Router built.
 	var cs3: Node = Router.current_screen
@@ -306,6 +338,13 @@ func _check_start(mode: String) -> void:
 	if is_instance_valid(host):
 		host.queue_free()
 	await get_tree().process_frame
+	_end_start_state()
+
+## Puts the profile index back to the real one. Nothing was written, so there
+## is nothing to undo on disk - only the in-memory view changes back.
+func _end_start_state() -> void:
+	Profiles.end_isolated()
+	GameState.has_profile = Profiles.profile_count() > 0
 
 # ---------------------------------------------------------------- plumbing
 

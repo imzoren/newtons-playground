@@ -48,8 +48,8 @@ const SCALE_SOURCES := [
 	"res://scripts/ui/text_scale.gd",
 	"res://scripts/ui/theme_factory.gd",
 	# This harness NAMES the call it is looking for, so it cannot scan
-	# itself.
-	"res://scripts/core/font_scale_verify.gd",
+	# itself. (It lives in `qa/verify`, not where it once did.)
+	"res://scripts/qa/verify/font_scale_verify.gd",
 ]
 
 var _failures: int = 0

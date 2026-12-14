@@ -12,7 +12,9 @@
 ##     live physics plates along the bottom edge
 ##   - RIGHT : a parchment learning panel with objective, inquiry challenges
 ##     and observation log sections
-##   - START / RESET / MARK COMPLETE controls stay in the LEFT panel footer
+##   - START / RESET stay in the LEFT panel footer. There is no MARK COMPLETE
+##     button: the lab's own completion condition records the result and opens
+##     the game-style completion board by itself
 ##
 ## Subclasses only implement _build_controls_panel() and _build_challenges();
 ## physics remains owned by the law-specific classes.
@@ -55,8 +57,8 @@ var _sim_id: String = "sim"
 ## Latched when the completion reward has been paid, so a replay or a resume
 ## cannot pay the same points twice.
 var _rewarded: bool = false
-## Latched once MARK COMPLETE has started its reward sequence, so a double-tap
-## cannot run it - and its navigation - twice.
+## Latched once the automatic completion sequence has started, so a second
+## trigger cannot run it - and its navigation - twice.
 var _completing: bool = false
 
 ## Guards the completion edge. The old code called `_on_sim_finished()` from
@@ -96,7 +98,6 @@ var _analysis_card: Control
 var _play_btn: Button
 var _pause_btn: Button
 var _reset_btn: Button
-var _complete_btn: Button
 
 ## The one in-game PAUSE overlay, shared with the quiz by `PauseMenu`.
 ##
@@ -141,6 +142,12 @@ func _ready() -> void:
 	_enable_physics_debug()
 	_build_layout()
 	_setup()
+	# The lab opens IDLE, so `_set_state(IDLE)` never fires on entry and the
+	# footer plate keeps its creation word. Set the idle word now that the
+	# lab has built its own controls, so the footer names the law's main
+	# action (HOLD TO PUSH, RELEASE) from the first frame rather than START.
+	if is_instance_valid(_play_btn) and state == LabState.IDLE:
+		_play_btn.text = transport_primary_text()
 	_update_hud()
 	_sim_log("SIM_INITIALIZED", "state=%s" % LabState.keys()[state])
 
@@ -347,12 +354,17 @@ func _build_layout() -> void:
 	add_child(_pause_menu)
 
 ## One HUD chip. Values are written by `set_hud()` from the live body state.
+##
+## The chip sizes to its own text minimum, not to a fixed width. A fixed
+## 64 px did not fit "p: +0.00 kg·m/s" at compact sizes, so the label cut the
+## unit with an ellipsis and a learner could not read the momentum total.
+## Sizing to content keeps every chip whole; the HFlowContainer wraps the
+## row when the wider plates need a second line, and `_fit_hud` re-seats
+## the band. Short chips stay short, so the row does not waste stage width
+## on empty plate space.
 func add_hud_chip(key: String) -> Label:
 	var chip := PanelContainer.new()
-	var chip_width := 58.0 if _compact_view else maxf(88.0, 96.0 * _k)
-	if not _compact_view and TextScale.factor() > 1.1:
-		chip_width = maxf(118.0, 124.0 * _k)
-	chip.custom_minimum_size = Vector2(chip_width, 0.0)
+	chip.custom_minimum_size = Vector2(0.0, 0.0)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(AdventureHud.NAVY, 0.96)
 	sb.set_corner_radius_all(int(maxf(6.0, 8.0 * _k)))
@@ -381,11 +393,13 @@ func add_hud_chip(key: String) -> Label:
 		or compact_second_trial_b or ultra_second)
 	chip.tooltip_text = key
 	chip.add_theme_stylebox_override("panel", sb)
-	var l := UIKit.label(key, maxi(9, int(11 * _k)), AdventureHud.GOLD_LIGHT, &"black")
+	var l := UIKit.label(key, maxi(10, int(12 * _k)), AdventureHud.GOLD_LIGHT, &"black")
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.custom_minimum_size = Vector2(0, 0)
-	l.clip_text = true
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# No clip and no ellipsis: the plate grows to hold the whole reading, so
+	# a long unit such as kg·m/s is never cut at small sizes.
+	l.clip_text = false
+	l.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	chip.add_child(l)
 	_hud.add_child(chip)
@@ -445,12 +459,6 @@ func sim_subtitle() -> String:
 ## largest reasonable share of the width and the controls stay compact.
 func sim_wide_stage() -> bool:
 	return false
-
-## The shared transport shows MARK COMPLETE. The client activities record their
-## own completion edge, so they return false and the footer keeps only the
-## actions the activity actually needs.
-func sim_show_mark_complete() -> bool:
-	return true
 
 ## One shared layout, three law identities. The banner pictograms come from
 ## AdventurePanel's primitive glyph set.
@@ -578,7 +586,7 @@ func _section_header(title: String, icon_kind: String, accent: Color) -> Control
 	icon.custom_minimum_size = Vector2(maxf(20.0, 24.0 * _k), maxf(20.0, 24.0 * _k))
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(icon)
-	var label := UIKit.label(title.to_upper(), int(12 * _k),
+	var label := UIKit.label(title.to_upper(), maxi(12, int(13 * _k)),
 		ThemeFactory.COLORS["white"], &"black")
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -677,7 +685,7 @@ func add_challenge(host: Control, index: int, text: String) -> void:
 	badge.add_child(badge_label)
 	row.add_child(badge)
 
-	var l := UIKit.label(text, int(10 * _k), AdventureHud.NAVY, &"semibold")
+	var l := UIKit.label(text, maxi(11, int(12 * _k)), AdventureHud.NAVY, &"semibold")
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -698,6 +706,7 @@ func _add_objective_card(host: Control) -> void:
 	sb.border_width_top = 2
 	sb.border_width_bottom = 2
 	sb.border_color = AdventureHud.GOLD
+	sb.border_width_left = maxi(2, int(6 * _k))
 	ThemeFactory.apply_shadow(sb, "raised", 0.10)
 	card.add_theme_stylebox_override("panel", sb)
 	host.add_child(card)
@@ -706,18 +715,121 @@ func _add_objective_card(host: Control) -> void:
 	card.add_child(content)
 	content.add_child(_mini_section_header(Localization.t("gameplay_objective"),
 		"target", _law_accent()))
-	var objective := UIKit.label(sim_objective(), int(10 * _k),
+	var objective := UIKit.label(sim_objective(), int(11 * _k),
 		AdventureHud.NAVY, &"bold")
 	objective.name = "ObjectiveText"
 	objective.autowrap_mode = TextServer.AUTOWRAP_WORD
 	content.add_child(objective)
+	# Guided steps: LOOK -> CHANGE -> PLAY -> WATCH. Short lines, one idea
+	# each, in the scrollable learning panel (never the fixed left rail).
+	# Highlight follows lab state: IDLE = step 3 (Play) is active; RUNNING =
+	# step 4 (Watch); COMPLETE = all done. Compact keeps step 3 only.
+	var steps := VBoxContainer.new()
+	steps.add_theme_constant_override("separation", int(2 * _k))
+	steps.name = "GuideSteps"
+	content.add_child(steps)
+	var s1 := _guide_step(steps, Localization.t("guide_look"))
+	var s2 := _guide_step(steps, Localization.t("guide_change"))
+	var s3 := _guide_step(steps, "3 · %s" % guide_play_text())
+	var s4 := _guide_step(steps, Localization.t("guide_watch"))
+	if _compact_view:
+		s1.visible = false
+		s2.visible = false
+		s4.visible = false
+	_guide_steps = [s1, s2, s3, s4]
+	_refresh_guide_steps(state)
+	lab_state_changed.connect(_refresh_guide_steps)
+
+## The law's main action in child words, for guide step 3. Default is the
+## shared transport START. Second Law overrides (hold to push); Third
+## overrides (release the spring) — each names its real main action.
+func guide_play_text() -> String:
+	return Localization.t("tap_to_start")
+
+var _guide_steps: Array[Label] = []
+
+func _guide_step(host: Control, text: String) -> Label:
+	var l := UIKit.label(text, maxi(10, int(11 * _k)),
+		ThemeFactory.COLORS["text_muted"], &"bold")
+	l.name = "GuideStep"
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	host.add_child(l)
+	return l
+
+func _refresh_guide_steps(s: LabState) -> void:
+	var active: int = 2
+	if s == LabState.RUNNING:
+		active = 3
+	elif s == LabState.COMPLETE:
+		active = 4
+	for i in _guide_steps.size():
+		var l := _guide_steps[i]
+		if not is_instance_valid(l):
+			continue
+		if i == active:
+			l.add_theme_color_override("font_color", _law_accent().darkened(0.25))
+		elif s == LabState.COMPLETE:
+			l.add_theme_color_override("font_color", ThemeFactory.COLORS["text_body"])
+		else:
+			l.add_theme_color_override("font_color", ThemeFactory.COLORS["text_muted"])
+
+## A quiet GROUP HEADING inside the experiment-control rail.
+##
+## The rail holds several kinds of control - worked examples, one block per
+## trial, a shared surface - and without a heading they read as one undivided
+## column of buttons. This draws a small law-coloured bar, the group name in
+## upper case, and a hairline rule, so the eye can find "Trial B" without
+## reading every label. It is deliberately quieter than `_section_header`:
+## that one names the whole panel, this one splits the panel into parts.
+##
+## The heading is decorative: it takes no mouse input and no focus, so it can
+## never become a control by accident.
+func control_group(host: Control, title: String) -> Control:
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_theme_constant_override("separation", int(maxf(1.0, 2.0 * _k)))
+	box.set_meta("role", "control_group")
+
+	var top_gap := Control.new()
+	top_gap.custom_minimum_size = Vector2(0, maxf(4.0, 5.0 * _k))
+	top_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(top_gap)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", int(maxf(4.0, 6.0 * _k)))
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(row)
+
+	var bar := ColorRect.new()
+	bar.color = _law_accent().darkened(0.10)
+	bar.custom_minimum_size = Vector2(maxf(3.0, 4.0 * _k), maxf(11.0, 13.0 * _k))
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(bar)
+
+	var label := UIKit.label(title.to_upper(), maxi(10, int(11 * _k)),
+		AdventureHud.NAVY, &"black")
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.clip_text = true
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	row.add_child(label)
+
+	var rule := ColorRect.new()
+	rule.color = Color(_law_accent().darkened(0.10), 0.35)
+	rule.custom_minimum_size = Vector2(0, 1)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(rule)
+
+	host.add_child(box)
+	return box
 
 ## A compact heading for objective, inquiry and observation sections. It is
 ## inset on purpose: the panel owns the outer board, cards own the inner
 ## sections, so the copy remains short and readable on a narrow screen.
 func _mini_section_header(title: String, icon_kind: String, accent: Color) -> Control:
 	var plate := PanelContainer.new()
-	plate.custom_minimum_size = Vector2(0, maxf(24.0, 29.0 * _k))
+	plate.custom_minimum_size = Vector2(0, maxf(28.0, 30.0 * _k))
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = accent.darkened(0.12)
 	sb.set_corner_radius_all(int(maxf(6.0, 8.0 * _k)))
@@ -741,7 +853,7 @@ func _mini_section_header(title: String, icon_kind: String, accent: Color) -> Co
 	icon.custom_minimum_size = Vector2(maxf(15.0, 18.0 * _k), maxf(15.0, 18.0 * _k))
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(icon)
-	var label := UIKit.label(title.to_upper(), int(9 * _k),
+	var label := UIKit.label(title.to_upper(), maxi(10, int(10 * _k)),
 		ThemeFactory.COLORS["white"], &"black")
 	label.clip_text = true
 	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -791,7 +903,7 @@ func _wrap_compact_tabs(host: Control, content: Control, labels: Array[String],
 ## law-coloured knob; the track and filled area use the same law accent.
 func add_slider(host: Control, label: String, min_v: float, max_v: float,
 		value: float, step: float, suffix: String, on_change: Callable,
-		decimals: int = 0) -> Control:
+		decimals: int = 0, hint: String = "") -> Control:
 	# Compact widths put the caption and the reading on one line ABOVE a
 	# full-width slider. The single-row layout needs caption + track + reading
 	# to fit side by side, and on an 800 px-wide landscape phone the panel is
@@ -799,9 +911,12 @@ func add_slider(host: Control, label: String, min_v: float, max_v: float,
 	# parchment board and the number was clipped off its right edge. Stacking
 	# removes that minimum entirely, and gives the track the full panel width
 	# and a taller touch target on the devices this build targets.
+	# A control that carries a one-line explanation stacks as well: caption and
+	# reading on the top line, the track under them, the explanation last.
+	var stacked: bool = _compact_view or not hint.is_empty()
 	var holder: Control
 	var label_row: HBoxContainer
-	if _compact_view:
+	if stacked:
 		holder = VBoxContainer.new()
 		holder.add_theme_constant_override("separation", int(2 * _k))
 		label_row = HBoxContainer.new()
@@ -813,24 +928,23 @@ func add_slider(host: Control, label: String, min_v: float, max_v: float,
 		label_row = holder as HBoxContainer
 	host.add_child(holder)
 
-	var caption := UIKit.label(label, maxi(8, int(9 * _k)),
+	# 11-12 px is the floor. The brief's readability requirement is met by
+	# giving the caption its own line where it needs one, never by shrinking it
+	# below a size a student can read on a phone.
+	var caption := UIKit.label(label, maxi(11, int(12 * _k)),
 		AdventureHud.NAVY, &"bold")
 	caption.clip_text = true
 	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	# 70 px, not 78: with a 62 px reading column and the 48 px grabber's own
-	# minimum, the single-row layout ended 1 px past the board's content edge,
-	# and the panel's `clip_contents` shaved the last glyph off "4500 N".
-	caption.custom_minimum_size = Vector2(56.0 if _compact_view else 70.0, 0.0)
+	caption.custom_minimum_size = Vector2(0.0 if stacked else 84.0, 0.0)
 	caption.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	if _compact_view:
+	if stacked:
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		caption.custom_minimum_size = Vector2(0.0, 0.0)
 	label_row.add_child(caption)
 
-	var val := UIKit.label("%s%s" % [_fmt(value, decimals), suffix], maxi(8, int(9 * _k)),
+	var val := UIKit.label("%s%s" % [_fmt(value, decimals), suffix], maxi(11, int(12 * _k)),
 		_law_accent().darkened(0.18), &"black")
-	val.custom_minimum_size = Vector2(46.0 if _compact_view else 56.0, 0.0)
-	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	val.custom_minimum_size = Vector2(52.0, 0.0)
+	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	val.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	val.size_flags_horizontal = Control.SIZE_SHRINK_END
 
@@ -850,8 +964,13 @@ func add_slider(host: Control, label: String, min_v: float, max_v: float,
 		val.text = "%s%s" % [_fmt(v, decimals), suffix]
 		if on_change.is_valid():
 			on_change.call(v))
-	if _compact_view:
-		holder.add_child(s)
+	if stacked:
+		# The track gets the full board width on its own line.
+		var track_row := HBoxContainer.new()
+		track_row.add_theme_constant_override("separation", int(4 * _k))
+		track_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		track_row.add_child(s)
+		holder.add_child(track_row)
 		label_row.add_child(val)
 	else:
 		holder.add_child(s)
@@ -862,10 +981,18 @@ func add_slider(host: Control, label: String, min_v: float, max_v: float,
 	var reading_pad := Control.new()
 	reading_pad.custom_minimum_size = Vector2(4.0, 0.0)
 	reading_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if _compact_view:
+	if stacked:
 		label_row.add_child(reading_pad)
 	else:
 		holder.add_child(reading_pad)
+
+	# One short sentence saying what this control changes. Optional: only the
+	# laboratories whose sliders are not self-explanatory pass one.
+	if not hint.is_empty():
+		var note := UIKit.label(hint, maxi(10, int(10 * _k)),
+			ThemeFactory.COLORS["text_muted"], &"regular")
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		holder.add_child(note)
 	return holder
 
 func _slider_track(filled: bool) -> StyleBoxFlat:
@@ -1015,7 +1142,7 @@ func add_section_line(host: Control, text: String) -> void:
 
 ## Section caption inside a control panel, e.g. "Lane 1".
 func add_caption(host: Control, text: String) -> void:
-	host.add_child(UIKit.label(text, int(12 * _k),
+	host.add_child(UIKit.label(text, maxi(12, int(13 * _k)),
 		ThemeFactory.COLORS["text_dark"], &"black"))
 
 ## A light, clearly interactive dropdown for the client-update labs.
@@ -1049,7 +1176,9 @@ func style_select(opt: OptionButton) -> void:
 	opt.add_theme_color_override("font_color", AdventureHud.NAVY)
 	opt.add_theme_color_override("font_hover_color", AdventureHud.NAVY)
 	opt.add_theme_color_override("font_pressed_color", _law_accent().darkened(0.2))
-	opt.add_theme_font_size_override("font_size", maxi(10, int(13 * _k)))
+	# Through TextScale, so the learner's text-size setting reaches the dropdowns
+	# too. A direct override would ignore it.
+	TextScale.apply_to(opt, "body", maxi(11, int(13 * _k)))
 
 func _fmt(v: float, decimals: int = 0) -> String:
 	if decimals > 0:
@@ -1058,11 +1187,16 @@ func _fmt(v: float, decimals: int = 0) -> String:
 
 # ------------------------------------------------------------------ transport
 
-## START / RESET / MARK COMPLETE row, appended under the controls.
+## START / RESET row, appended under the controls.
 ##
 ## There is deliberately no PAUSE button here any more. Pausing is the single
 ## control in the HUD's top corner, and two of them meant two answers to "how do
 ## I stop this", one of them buried in a scrolling side panel.
+##
+## There is deliberately no MARK COMPLETE button either. It asked the learner to
+## claim a result the lab had already measured, and a lab that never showed it
+## recorded nothing. The lab's own condition now records the completion and
+## opens the board, so every laboratory completes the same way.
 func add_transport(host: Control) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", int(8 * _k))
@@ -1082,21 +1216,21 @@ func add_transport(host: Control) -> void:
 
 	_play_btn = RefUI.sim_button(Localization.t("start_sim"), "go", _k)
 	_play_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_play_btn.custom_minimum_size = Vector2(0, maxf(48.0, 47.0 * _k))
 	_play_btn.pressed.connect(_on_play)
 	row.add_child(_play_btn)
 
-	_reset_btn = RefUI.sim_button(Localization.t("reset"), "reset", _k)
+	# RESET is a quiet action, not a red one. A red plate beside the green START
+	# gave two equally loud buttons, so neither read as the primary action - and
+	# on every screen RESET is NOT destructive: it only puts the same experiment
+	# back to its opening state. Red is kept for the actions that really are
+	# destructive (SUDDEN STOP, LOG OUT, EXIT).
+	_reset_btn = GameButtons.quiet(Localization.t("reset"), _k)
+	_reset_btn.custom_minimum_size = Vector2(maxf(96.0, 112.0 * _k),
+		maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
 	_reset_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_reset_btn.pressed.connect(_on_reset)
 	row.add_child(_reset_btn)
-
-	_complete_btn = RefUI.sim_button(Localization.t("mark_complete"), "gold", _k)
-	_complete_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# Locked until the lab's own scenario says the experiment is done. Nothing
-	# else may enable it.
-	_complete_btn.disabled = true
-	_complete_btn.pressed.connect(_on_complete)
-	row.add_child(_complete_btn)
 
 # ------------------------------------------------------------------ pause menu
 
@@ -1220,11 +1354,21 @@ func handle_android_back() -> bool:
 ## (brief sections 3 and 23). Everything physical - forces, impulses, reading
 ## velocities - happens here, so the result is identical at 30, 60 or 120 fps.
 ## Only presentation is refreshed in `_process`.
+## HUD refresh cadence: every 3rd physics tick (20 Hz). The chips re-shape
+## their labels whenever the formatted numbers change, which on a slow phone
+## is most ticks while anything moves; 20 Hz is far beyond readout legibility
+## and cuts that shaping cost by two thirds. Event handlers still call
+## `_update_hud()` directly for instant feedback.
+var _hud_tick: int = 0
+
+
 func _physics_process(delta: float) -> void:
 	if state == LabState.RUNNING:
 		_time += delta
 		_simulate(delta)
-		_update_hud()
+		_hud_tick += 1
+		if _hud_tick % 3 == 0:
+			_update_hud()
 		_guard_finite_state()
 
 ## Ticks between finite-state checks. A diverging body reaches Inf and then
@@ -1280,17 +1424,11 @@ func _set_state(next: LabState) -> void:
 	state = next
 	match state:
 		LabState.IDLE:
-			_play_btn_set_enabled(true, Localization.t("start_sim"))
+			_play_btn_set_enabled(true, transport_primary_text())
 			_pause_btn_set_enabled(false, Localization.t("pause"))
-			# Deliberately NOT enabled here. RESET drops the lab back to IDLE, so
-			# enabling it on this branch let a learner press RESET and then claim
-			# the reward without ever running the experiment - which contradicts the
-			# "locked until the scenario is done" contract asserted at _ready. Only
-			# the COMPLETE branch below may unlock it.
-			_complete_btn_set_enabled(false)
 			_freeze_bodies(false)
 		LabState.RUNNING:
-			_play_btn_set_enabled(false, Localization.t("start_sim"))
+			_play_btn_set_enabled(false, Localization.t("running"))
 			_pause_btn_set_enabled(true, Localization.t("pause"))
 			_freeze_bodies(false)
 		LabState.PAUSED:
@@ -1298,17 +1436,18 @@ func _set_state(next: LabState) -> void:
 			_pause_btn_set_enabled(false, Localization.t("pause"))
 			_freeze_bodies(true)
 		LabState.COMPLETE:
-			# Completing the scenario is what ENABLES MARK COMPLETE: until the
-			# lab's own condition is met the learner has nothing to claim, and
-			# afterwards claiming the reward is their action. Disabling it here
-			# locked the lab into a state where the reward could never be taken.
-			_play_btn_set_enabled(false, Localization.t("start_sim"))
+			# The scenario is finished. The bodies stop where the experiment ended
+			# and `_reach_complete()` has already opened the completion board, so
+			# neither START nor PAUSE is offered here.
+			_play_btn_set_enabled(false, Localization.t("done"))
 			_pause_btn_set_enabled(false, Localization.t("pause"))
-			_complete_btn_set_enabled(true)
 			_freeze_bodies(true)
 	if _sim_audio != null:
 		_sim_audio.set_active(state == LabState.RUNNING)
 	lab_state_changed.emit(state)
+
+func transport_primary_text() -> String:
+	return Localization.t("start_sim")
 
 func _play_btn_set_enabled(enabled: bool, text: String) -> void:
 	if is_instance_valid(_play_btn):
@@ -1319,10 +1458,6 @@ func _pause_btn_set_enabled(enabled: bool, text: String) -> void:
 	if is_instance_valid(_pause_btn):
 		_pause_btn.disabled = not enabled
 		_pause_btn.text = text
-
-func _complete_btn_set_enabled(enabled: bool) -> void:
-	if is_instance_valid(_complete_btn):
-		_complete_btn.disabled = not enabled
 
 ## True while the lab is stepping physics. Subclasses and tests use this
 ## instead of reading a second, competing flag.
@@ -1457,6 +1592,11 @@ func _reach_complete() -> void:
 	_set_state(LabState.COMPLETE)
 	AudioManager.play_completion_sound()
 	lab_completed.emit()
+	# The record and the board open by themselves: the activity's own condition
+	# has been met, so there is nothing for the learner to declare. Deferred,
+	# because this is reached from inside the physics step and the board must be
+	# built outside a solver callback.
+	_on_complete.call_deferred()
 
 ## Subclasses call this after teleporting bodies, so the next rendered frame
 ## does not interpolate a long streak from the old position to the new one.
@@ -1499,7 +1639,10 @@ func _reset_sim() -> void:
 ## Points a lab awards for reaching its completion state.
 const COMPLETE_XP := 15
 
-## MARK COMPLETE, and the reward it shows.
+## The completion sequence, and the board it shows.
+##
+## Runs automatically from `_reach_complete()`; it is still public so a
+## verification harness can drive it directly.
 ##
 ## The popup used to read "+15 XP" while nothing was added: `add_xp` was never
 ## called from any simulation, so all three labs advertised a reward they did not
@@ -1510,13 +1653,11 @@ const COMPLETE_XP := 15
 ## latch both refuse a second award - so replaying the lab, resetting it, or
 ## pausing and resuming cannot pay twice.
 func _on_complete() -> void:
-	if is_instance_valid(_complete_btn) and _complete_btn.disabled:
-		return
-	# MARK COMPLETE stays live once the lab reaches COMPLETE, so a double-tap
-	# used to run this whole sequence twice: two reward popups stacked on the
-	# Router layer, and two independent waits that each navigated away when
-	# their popup closed - which destroyed whatever screen the learner had
-	# actually moved on to. One sequence per completion.
+	# One sequence per completion. Without this latch the same double trigger
+	# that a double-tap used to cause ran the whole sequence twice: two reward
+	# boards stacked on the Router layer, and two independent waits that each
+	# navigated away when their board closed - which destroyed whatever screen
+	# the learner had actually moved on to.
 	if _completing:
 		return
 	_completing = true
@@ -1567,8 +1708,8 @@ func _on_complete() -> void:
 	Router.show_popup(popup)
 
 ## REVIEW closes the completion board and leaves the learner on the finished
-## stage. MARK COMPLETE becomes available again, so the board can be reopened
-## without running the experiment again.
+## stage. The latch is released, so the board can be raised again without
+## running the experiment again.
 func _review_after_completion() -> void:
 	_completing = false
 
@@ -1582,12 +1723,30 @@ func _restart_after_completion() -> void:
 	_on_reset()
 	start_lab()
 
-## CONTINUE leaves the law flow exactly as the old reward popup did: back to
-## the Learning Hub this lab was launched from.
+## CONTINUE returns to the CHOICES / Learning Hub for this law and session.
+##
+## It used to call `Router.leave_law_flow()`, which lands on SELECT A LAW and
+## clears the law context. That is the wrong screen: the learner finished one
+## activity inside a law, so the picker for that law's four activities
+## (Vocabulary, Lecture, Simulation, Progress Check) is the destination. The
+## destination is built from THIS lab's law and session, the same way the
+## pause-menu EXIT above builds it, so a Third Law lab can never land on the
+## First Law's hub. The stale dynamic-return entry for this lab is cleared
+## on the way out, so a later Back cannot be sent into the finished lab
+## again. Law context is kept: entering Choices sets it from the route.
 func _continue_after_completion() -> void:
 	if not is_inside_tree():
 		return
-	Router.leave_law_flow("slide")
+	var law := str(law_id) if not str(law_id).is_empty() else GameState.resolve_law()
+	var session_no: int = int(Router.nav_params.get("session", 0))
+	if session_no <= 0:
+		session_no = GameState.resolve_session()
+	session_no = ContentDB.resolve_session(law, session_no)
+	var dest: String = Router.choices_path(law, session_no)
+	Router.clear_dynamic_return_for(Router.current_destination())
+	if GameState != null:
+		GameState.clear_discussion_return()
+	Router.goto(dest, "slide")
 
 # ------------------------------------------------------------------ completion copy
 ##
@@ -1645,7 +1804,9 @@ class SegmentedTabs extends VBoxContainer:
 			b.custom_minimum_size = Vector2(0.0, 44.0)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.add_theme_font_override("font", ThemeFactory.font(&"extrabold"))
-			b.add_theme_font_size_override("font_size", 10)
+			# Through TextScale, so the setting reaches the tab strips as well.
+			TextScale.apply_to(b, "button",
+				maxi(11, int(12 * clampf(get_viewport_rect().size.y / 720.0, 0.62, 1.0))))
 			b.pressed.connect(_select.bind(i))
 			_style_button(b, i == 0)
 			row.add_child(b)

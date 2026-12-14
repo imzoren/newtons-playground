@@ -645,7 +645,16 @@ func _on_pause_exit() -> void:
 ## Shown when challenge is routed at with no attempt built.
 func _show_empty() -> void:
 	var k: float = _k()
+	# Centred with a real minimum width: without both, the panel took its
+	# width from the unwrapped label's longest word and the message rendered
+	# as a crushed column at the screen edge.
+	var centre := CenterContainer.new()
+	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(centre)
 	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.custom_minimum_size = Vector2(maxf(300.0, 480.0 * k), 0.0)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = ThemeFactory.COLORS["paper"]
 	sb.set_corner_radius_all(int(12 * k))
@@ -660,7 +669,7 @@ func _show_empty() -> void:
 	sb.border_color = ThemeFactory.COLORS["coral_500"]
 	panel.add_theme_stylebox_override("panel", sb)
 	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	add_child(panel)
+	centre.add_child(panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", int(8 * k))
 	panel.add_child(vb)

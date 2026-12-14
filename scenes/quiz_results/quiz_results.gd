@@ -63,7 +63,6 @@ func _ready() -> void:
 		total = ContentDB.quiz_count(session_no)
 	_xp_earned = xp_earned
 	_resolve_attempt_saved()
-	_build_background()
 	_build_ui(xp_earned)
 	# The completion celebration is shown only for a genuine first completion,
 	# and only once per session. Deferred so the Results screen is on stage
@@ -159,17 +158,6 @@ func _result_query() -> String:
 		% [law_id, session_no, total, correct_count, points, pct, str(perfect),
 			_xp_earned])
 
-func _build_background() -> void:
-	var bg := ColorRect.new()
-	bg.color = ThemeFactory.COLORS["navy_800"]
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	var drawer := preload("res://scripts/ui/background_drawer.gd").new()
-	drawer.set_anchors_preset(Control.PRESET_FULL_RECT)
-	drawer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(drawer)
-
 func _build_ui(xp_earned: int = 0) -> void:
 	## QUIZ RESULTS AND TOTAL POINTS
 	## Reference composition (board screen 11):
@@ -179,16 +167,31 @@ func _build_ui(xp_earned: int = 0) -> void:
 	var sz: Vector2 = get_viewport_rect().size
 	var k: float = clampf(sz.y / 720.0, 0.62, 1.0)
 
-	var page := RefUI.fixed_page(k)
-	add_child(page[0])
-	var root: VBoxContainer = page[2]
+	# Adventure scaffold: the learning-hub world and floating HUD plates every
+	# modern screen uses, replacing the retired pale RefUI page. The score
+	# summary, texts and navigation below are unchanged.
+	var world := LearningHubWorld.new()
+	world.k = k
+	world.set_anchors_preset(Control.PRESET_FULL_RECT)
+	world.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(world)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left",
+		int(float(ThemeFactory.SCREEN_MARGIN) * k))
+	margin.add_theme_constant_override("margin_right",
+		int(float(ThemeFactory.SCREEN_MARGIN) * k))
+	margin.add_theme_constant_override("margin_top", int(10 * k))
+	margin.add_theme_constant_override("margin_bottom", int(10 * k))
+	add_child(margin)
+	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", int(10 * k))
+	margin.add_child(root)
 
-	# ---- compact game header: back arrow + QUIZ RESULTS + gear ----------
+	# ---- floating HUD: BACK plate + QUIZ RESULTS banner + XP + gear ----------
 	# Results is a nested screen under Choices, so Back returns to the
 	# Learning Hub choices for this session (router parent).
-	root.add_child(RefUI.game_header(Localization.t("quiz_results_title"),
-		"back", k, true, true))
+	root.add_child(_header(k))
 
 	# ---- pale summary panel ------------------------------------------------
 	var card := PanelContainer.new()
@@ -196,17 +199,17 @@ func _build_ui(xp_earned: int = 0) -> void:
 	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(card)
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(ThemeFactory.COLORS["paper"], 0.97)
+	sb.bg_color = AdventureHud.PARCHMENT
 	sb.set_corner_radius_all(ThemeFactory.radius("xl"))
 	sb.content_margin_left = int(22 * k)
 	sb.content_margin_right = int(22 * k)
 	sb.content_margin_top = int(14 * k)
 	sb.content_margin_bottom = int(16 * k)
-	sb.border_width_left = ThemeFactory.stroke("hairline")
-	sb.border_width_right = ThemeFactory.stroke("hairline")
+	sb.border_width_left = 2
+	sb.border_width_right = 2
 	sb.border_width_top = maxi(4, int(4 * k))
-	sb.border_width_bottom = ThemeFactory.stroke("hairline")
-	sb.border_color = Color(ThemeFactory.COLORS["blue_300"], 0.65)
+	sb.border_width_bottom = 2
+	sb.border_color = AdventureHud.GOLD_DEEP
 	ThemeFactory.apply_shadow(sb, "raised", 0.12)
 	card.add_theme_stylebox_override("panel", sb)
 
@@ -259,7 +262,7 @@ func _build_ui(xp_earned: int = 0) -> void:
 	# RIGHT: the big percentage card.
 	var pct_card := PanelContainer.new()
 	var psb := StyleBoxFlat.new()
-	psb.bg_color = Color(ThemeFactory.COLORS["paper"], 0.99)
+	psb.bg_color = AdventureHud.PARCHMENT
 	psb.set_corner_radius_all(ThemeFactory.radius("xl"))
 	psb.content_margin_left = int(20 * k)
 	psb.content_margin_right = int(20 * k)
@@ -269,7 +272,7 @@ func _build_ui(xp_earned: int = 0) -> void:
 	psb.border_width_right = ThemeFactory.stroke("hairline")
 	psb.border_width_top = maxi(4, int(4 * k))
 	psb.border_width_bottom = ThemeFactory.stroke("hairline")
-	psb.border_color = Color(ThemeFactory.COLORS["amber_500"], 0.70)
+	psb.border_color = AdventureHud.GOLD_DEEP
 	ThemeFactory.apply_shadow(psb, "raised", 0.14)
 	pct_card.add_theme_stylebox_override("panel", psb)
 	pct_card.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -474,14 +477,14 @@ func _sync_banner(k: float) -> Control:
 func _paint(b: Button, bg: Color, fg: Color) -> void:
 	var s := StyleBoxFlat.new()
 	s.bg_color = bg
-	s.set_corner_radius_all(6)
+	s.set_corner_radius_all(ThemeFactory.radius("md"))
 	s.content_margin_left = 20
 	s.content_margin_right = 20
 	s.border_width_left = 2
 	s.border_width_right = 2
 	s.border_width_top = 2
 	s.border_width_bottom = 2
-	s.border_color = ThemeFactory.COLORS["white"]
+	s.border_color = AdventureHud.GOLD_DEEP
 	b.add_theme_stylebox_override("normal", s)
 	var h := s.duplicate()
 	h.bg_color = bg.lightened(0.10)
@@ -558,6 +561,41 @@ func _on_review() -> void:
 func _on_hub() -> void:
 	AudioManager.sfx("click")
 	Router.goto(Router.choices_path(law_id, session_no), "slide")
+
+## The floating HUD: BACK plate, parchment QUIZ RESULTS banner, XP pill, gear.
+func _header(k: float) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", int(maxf(6.0, 10.0 * k)))
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var back: Button = AdventureHud.back_plate(k)
+	back.set_meta("goto", "back")
+	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(func() -> void:
+		AudioManager.sfx("back")
+		Router.go_back("slide"))
+	row.add_child(back)
+
+	var banner: Control = AdventureHud.banner(
+		Localization.t("quiz_results_title"), Localization.t("app_name"), k)
+	banner.custom_minimum_size = Vector2(0, maxf(66.0, 82.0 * k))
+	banner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	banner.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(banner)
+
+	var xp: Control = AdventureHud.xp_pill(k)
+	xp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(xp)
+
+	var gear: Button = AdventureHud.icon_plate(
+		"res://assets/icons/lucide/settings.svg", Localization.t("settings"), k)
+	gear.set_meta("goto", "settings")
+	gear.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	gear.pressed.connect(func() -> void:
+		AudioManager.sfx("click")
+		Router.goto("res://scenes/settings/settings.tscn", "slide"))
+	row.add_child(gear)
+	return row
 
 func _animate_in(card: PanelContainer) -> void:
 	card.modulate.a = 0.0

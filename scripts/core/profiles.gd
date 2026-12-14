@@ -1090,8 +1090,8 @@ func forget_credential(profile_id: String) -> void:
 ## Effects, scoped to THIS student only:
 ##   - the sealed credential is forgotten (the dead value can never be
 ##     offered again, under any session);
-##   - any queued logout revocation / pending registration for the student is
-##     dropped (both are meaningless against a dead credential);
+##   - any queued logout revocation is dropped (meaningless against a dead
+##     credential);
 ##   - the sealed local PIN is erased, so the previously-authenticated
 ##     offline-login fallback cannot resurrect the session until a successful
 ##     online login re-establishes it (which re-seals the PIN);
@@ -1099,21 +1099,46 @@ func forget_credential(profile_id: String) -> void:
 ##     the in-memory identity dropped, so a restart routes to Login instead
 ##     of resuming their learning screens.
 ##
+## RECOVERY (open-registered students only): a student whose enrollment came
+## from open registration (`class_code` empty, server student id present)
+## gets a FRESH pinless pending registration queued, so the very next drain
+## re-registers idempotently by `profile_id`, receives a new credential, and
+## promotion resurrects their quarantined records. The server keeps any
+## existing PIN untouched when none is presented. Class-linked students
+## are NOT queued an open registration - that would silently create a
+## second, wrong server account - they re-link through the class screens.
+##
 ## NOTHING is deleted: the profile, its progress file and every local record
 ## survive under their owner. Returns true when the terminated student held
 ## the active session (the caller may then route to Login).
 func revoke_dead_credential(profile_id: String) -> bool:
 	_ensure_loaded()
-	if profile_id.is_empty() or profile_by_id(profile_id).is_empty():
+	var before: Dictionary = profile_by_id(profile_id)
+	if profile_id.is_empty() or before.is_empty():
 		return false
+	var enrollment_before: Dictionary = before.get("enrollment", {}) \
+		if typeof(before.get("enrollment", {})) == TYPE_DICTIONARY else {}
+	var was_open: bool = str(enrollment_before.get("class_code", "")).is_empty() \
+		and int(enrollment_before.get("student_id", 0)) > 0
+	var display_name: String = str(before.get("display_name", ""))
+	var grade: String = str(before.get("grade", ""))
+	var section: String = str(before.get("section", ""))
 	SaveStore.flush()
 	forget_credential(profile_id)
 	var entry: Dictionary = _entry_mutable(profile_id)
 	if not entry.is_empty():
 		entry.erase("pending_revocation")
-		entry.erase("pending_registration")
 		entry.erase("sealed_pin")
+		if not was_open:
+			entry.erase("pending_registration")
 		_write_index()
+	if was_open and not display_name.strip_edges().is_empty():
+		# Fresh entry: attempts/backoff start clean so the next drain (or a
+		# reconnect probe) re-registers immediately instead of honouring a
+		# stale backoff earned against the dead credential.
+		var existing: Dictionary = pending_registration_for(profile_id)
+		if existing.is_empty():
+			set_pending_open_registration(profile_id, display_name, grade, section, "")
 	var terminated: bool = false
 	if logged_in_profile_id() == profile_id:
 		_index["logged_in_profile_id"] = ""

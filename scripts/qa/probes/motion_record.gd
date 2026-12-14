@@ -76,12 +76,18 @@ func _pos(body: Node) -> float:
 		return float(body.call("travelled_m"))
 	return LabUnits.u_to_m((body as Node2D).position.x)
 
+## Like sim_verify's finder: skip the shared footer plate (`_play_btn`).
+## It carries the same HOLD TO PUSH / RELEASE words while IDLE and is popped
+## first by the stack below; it does not hold a push.
 func _find_button(root: Node, needle: String) -> Button:
+	var foot: Variant = root.get("_play_btn") if root.has_method("get") else null
 	var stack: Array[Node] = [root]
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
 		for c in n.get_children():
 			stack.append(c)
+		if n is Button and foot != null and n == foot:
+			continue
 		if n is Button and str((n as Button).text).to_upper().contains(needle.to_upper()):
 			return n as Button
 	return null

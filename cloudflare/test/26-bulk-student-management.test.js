@@ -158,16 +158,16 @@ test('permanent delete removes history, learning activities and devices atomical
   const teacher = await makeTeacher();
   const victim = await registerOpen(openProfile({ display_name: 'Delete With Everything' }));
   await recordAttempt(victim.credential, attemptFor(1, { wrong: 2 }));
-  // Learning-activity row inserted directly: the repo test schema predates
-  // the wide live LA schema the API writes (known divergence), so the API
-  // path cannot run here - the delete batch is what is under test.
+  // Learning-activity row inserted directly in the canonical (activity_id)
+  // schema the API writes; the endpoint round-trip itself is covered by
+  // 34-learning-activity-record.test.js - the delete batch is under test here.
   const activeLA = await server();
   await sql(activeLA.database,
     'INSERT INTO learning_activity_attempts'
-      + ' (attempt_id, student_id, law_id, session_no, activity_name, activity_type,'
-      + '  not_scored, payload_hash, metadata)'
+      + ' (activity_id, student_id, law_id, session_no, activity_name, activity_type,'
+      + '  scoring, payload_hash, details)'
       + ` VALUES ('p1la-${victim.student_id}-1', ${victim.student_id}, 'first', 1, 'lab',`
-      + ` 'simulation', 1, '${'a'.repeat(64)}', '{}')`);
+      + ` 'simulation', 'completion_only', '${'a'.repeat(64)}', '{}')`);
   const bystander = await registerOpen(openProfile());
   await recordAttempt(bystander.credential, attemptFor(1, { wrong: 1 }));
 

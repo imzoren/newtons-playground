@@ -21,7 +21,7 @@ test('registration creates a teacher and returns no secret', async () => {
     password: PASSWORD,
   });
   assert.equal(response.status, 201);
-  assert.deepEqual(Object.keys(response.body.teacher).sort(), ['created_at', 'display_name', 'email', 'id']);
+  assert.deepEqual(Object.keys(response.body.teacher).sort(), ['created_at', 'display_name', 'email', 'id', 'username']);
   assert.equal(response.body.teacher.email, email.toLowerCase());
   assert.match(response.body.teacher.created_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
   assert.ok(!response.raw.includes(PASSWORD), 'the response echoed the password');

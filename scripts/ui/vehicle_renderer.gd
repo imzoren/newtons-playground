@@ -47,6 +47,25 @@ var physics_driven_wheels: bool = false:
 			return
 		physics_driven_wheels = value
 		queue_redraw()
+## Bake/divide helpers for labs that render the body once into a texture and
+## keep only the wheels dynamic (the First Law drawer on low-end devices,
+## where re-tessellating the whole vehicle every frame is the frame budget):
+## `omit_wheels` drops the wheel calls (body bake), `wheels_only` draws only
+## contact shadow + wheels (the live overlay). Default false/false = the
+## historical full-vehicle draw, used by every other caller unchanged.
+var omit_wheels: bool = false:
+	set(value):
+		if omit_wheels == value:
+			return
+		omit_wheels = value
+		queue_redraw()
+var wheels_only: bool = false:
+	set(value):
+		if wheels_only == value:
+			return
+		wheels_only = value
+		queue_redraw()
+
 ## -1..1 steering lean of the body.
 var steer: float = 0.0
 ## "bus" | "cart" | "car" | "rocket"
@@ -198,6 +217,19 @@ func _draw_bus(sz: Vector2) -> void:
 	var shade: Color = _c("orange_600")
 
 	_contact_shadow(sz.x * 0.5, y + h + 2.0, w * 0.96)
+	if wheels_only:
+		# Motion lines and lamps stay live (they are the only body elements
+		# that change with state); everything else is in the baked texture.
+		# The lines sit entirely behind the trailing edge, so drawing them
+		# over the baked body matches the full draw, where the skirt covers
+		# none of them.
+		if moving:
+			_motion_lines(x, y, w, h)
+		_lights(x, y + h * 0.66, w, h)
+		var wr0: float = h * 0.24
+		_wheel(Vector2(x + w * 0.24, y + h * 1.00), wr0, _wheel_angle)
+		_wheel(Vector2(x + w * 0.76, y + h * 1.00), wr0, _wheel_angle)
+		return
 	if moving:
 		_motion_lines(x, y, w, h)
 
@@ -271,9 +303,10 @@ func _draw_bus(sz: Vector2) -> void:
 	# Bumper
 	draw_rect(Rect2(x, y + h * 0.93, w, h * 0.07), _c("charcoal_600"))
 	# Wheels
-	var wr: float = h * 0.24
-	_wheel(Vector2(x + w * 0.24, y + h * 1.00), wr, _wheel_angle)
-	_wheel(Vector2(x + w * 0.76, y + h * 1.00), wr, _wheel_angle)
+	if not omit_wheels:
+		var wr: float = h * 0.24
+		_wheel(Vector2(x + w * 0.24, y + h * 1.00), wr, _wheel_angle)
+		_wheel(Vector2(x + w * 0.76, y + h * 1.00), wr, _wheel_angle)
 
 func _draw_car(sz: Vector2) -> void:
 	var w: float = sz.x * 0.80
@@ -303,9 +336,10 @@ func _draw_car(sz: Vector2) -> void:
 		Color(1, 1, 1, 0.34), maxf(2.0, h * 0.07), true)
 	_lights(x, y + h * 0.30, w, h)
 	draw_rect(Rect2(x, y + h * 0.90, w * 0.99, h * 0.10), _c("charcoal_700"))
-	var wr: float = h * 0.26
-	_wheel(Vector2(x + w * 0.26, y + h * 0.99), wr, _wheel_angle)
-	_wheel(Vector2(x + w * 0.76, y + h * 0.99), wr, _wheel_angle)
+	if not omit_wheels:
+		var wr: float = h * 0.26
+		_wheel(Vector2(x + w * 0.26, y + h * 0.99), wr, _wheel_angle)
+		_wheel(Vector2(x + w * 0.76, y + h * 0.99), wr, _wheel_angle)
 
 func _draw_cart(sz: Vector2) -> void:
 	var w: float = sz.x * 0.52
@@ -329,9 +363,10 @@ func _draw_cart(sz: Vector2) -> void:
 	draw_line(Vector2(x + w, y + h * 0.10), Vector2(x + w * 1.16, y - h * 0.10),
 		_c("blue_400"), maxf(2.5, h * 0.10), true)
 	_lights(x, y + h * 0.52, w, h)
-	var wr: float = h * 0.30
-	_wheel(Vector2(x + w * 0.24, y + h * 0.98), wr, _wheel_angle)
-	_wheel(Vector2(x + w * 0.78, y + h * 0.98), wr, _wheel_angle)
+	if not omit_wheels:
+		var wr: float = h * 0.30
+		_wheel(Vector2(x + w * 0.24, y + h * 0.98), wr, _wheel_angle)
+		_wheel(Vector2(x + w * 0.78, y + h * 0.98), wr, _wheel_angle)
 
 func _draw_rocket(sz: Vector2) -> void:
 	var cx: float = sz.x * 0.5

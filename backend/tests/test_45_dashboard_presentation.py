@@ -105,7 +105,7 @@ class BrandingCase(unittest.TestCase):
 
     def test_the_login_page_and_the_header_use_the_same_artwork(self) -> None:
         """One brand, used the same way in both places."""
-        self.assertIn('/static/brandmark.png', INDEX, "the login lockup")
+        self.assertIn('/static/mascot_cutout.png', INDEX, "the login lockup")
         self.assertIn('/static/logo.png', INDEX, "the header icon")
         self.assertIn('class="topbar__logo"', INDEX)
         self.assertIn('class="auth__lockup"', INDEX)
@@ -382,7 +382,7 @@ class ServedBrandCase(HttpCase):
         self.assertIn('/static/favicon.svg', html)
         self.assertIn('/static/favicon.ico', html)
         self.assertIn('/static/logo.png', html)
-        self.assertIn('/static/brandmark.png', html)
+        self.assertIn('/static/mascot_cutout.png', html)
 
 
 if __name__ == "__main__":  # pragma: no cover - manual entry point

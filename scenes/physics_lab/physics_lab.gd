@@ -247,16 +247,16 @@ func _build_lab_card(lab: Dictionary, k: float) -> Control:
 		lock_icon.texture = load("res://assets/icons/lucide/lock.svg")
 		lock_icon.custom_minimum_size = Vector2(int(48 * k), int(48 * k))
 		lock_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		lock_icon.modulate = ThemeFactory.COLORS["peach_600"]
+		lock_icon.modulate = ThemeFactory.COLORS["text_muted"]
 		lock_wrap.add_child(lock_icon)
 
 		var lock_label := UIKit.label(Localization.t("lab_locked"), maxi(12, int(15 * k)),
-			ThemeFactory.COLORS["peach_600"], &"bold")
+			ThemeFactory.COLORS["text_dark"], &"bold")
 		lock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(lock_label)
 
 		var lock_desc := UIKit.label(Localization.tf("lab_locked_desc", [total_sessions]),
-			maxi(10, int(12 * k)), ThemeFactory.COLORS["peach_600"], &"regular")
+			maxi(10, int(12 * k)), ThemeFactory.COLORS["text_muted"], &"regular")
 		lock_desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lock_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 		vb.add_child(lock_desc)

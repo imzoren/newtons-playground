@@ -90,6 +90,49 @@ class TestTeacherAuth(Phase3BCase):
             make_teacher(self.conn, email=TEACHER_EMAIL.upper())
         self.assertEqual(ctx.exception.code, errors.TEACHER_TAKEN)
 
+    def test_username_login_case_insensitive_and_email_still_works(self) -> None:
+        made = make_teacher(self.conn, email="name.admin@example.invalid",
+                            username="Admin")
+        self.assertEqual(made["teacher"]["username"], "admin")
+        by_username = login(self.conn, username="ADMIN")
+        self.assertEqual(by_username["teacher"]["username"], "admin")
+        by_email = login(self.conn, email="name.admin@example.invalid")
+        self.assertEqual(by_email["teacher"]["id"], made["teacher"]["id"])
+
+    def test_duplicate_username_is_refused_without_confirming_it(self) -> None:
+        make_teacher(self.conn, email="first.admin@example.invalid",
+                     username="admin")
+        with self.assertRaises(errors.ApiError) as ctx:
+            make_teacher(self.conn, email="second.admin@example.invalid",
+                         username="ADMIN")
+        self.assertEqual(ctx.exception.code, errors.TEACHER_TAKEN)
+        self.assertNotIn("taken", ctx.exception.detail.lower())
+        self.assertNotIn("exists", ctx.exception.detail.lower())
+
+    def test_invalid_username_is_refused(self) -> None:
+        with self.assertRaises(errors.ApiError) as ctx:
+            make_teacher(self.conn, email="bad.user@example.invalid",
+                         username="bad name")
+        self.assertEqual(ctx.exception.code, errors.INVALID_USERNAME)
+
+    def test_unknown_username_and_wrong_password_are_indistinguishable(
+            self) -> None:
+        from app import directory as directory_mod
+        from conftest import Directory
+        directory = Directory(self.conn)
+        make_teacher(self.conn, email="root.user@example.invalid",
+                     username="rootuser")
+        seen = {}
+        for identifier, password in (("nosuchuser", TEACHER_PASSWORD),
+                                     ("rootuser", "wrong-wrong-wrong")):
+            try:
+                directory.authenticate_teacher(
+                    identifier, password, now_iso=directory_mod.now())
+            except errors.ApiError as exc:
+                seen[identifier] = (exc.code, exc.detail)
+        self.assertEqual(len(set(seen.values())), 1,
+                         "a caller must not be able to tell these apart")
+
     def test_a_known_bad_password_and_an_unknown_address_are_indistinguishable(
             self) -> None:
         seen = {}

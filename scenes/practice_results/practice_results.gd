@@ -62,16 +62,32 @@ func _ready() -> void:
 func _build() -> void:
 	var k: float = _k
 	var challenge: bool = not _difficulty.is_empty()
-	WorldScene.field(self, k)
+
+	# Adventure scaffold: the learning-hub world and floating HUD plates every
+	# modern screen uses (the results CARD below keeps its own teal-accented
+	# "this does not count" identity in its actions; only the shell migrated).
+	var world := LearningHubWorld.new()
+	world.k = k
+	world.set_anchors_preset(Control.PRESET_FULL_RECT)
+	world.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(world)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left",
+		int(float(ThemeFactory.SCREEN_MARGIN) * k))
+	margin.add_theme_constant_override("margin_right",
+		int(float(ThemeFactory.SCREEN_MARGIN) * k))
+	margin.add_theme_constant_override("margin_top", int(10 * k))
+	margin.add_theme_constant_override("margin_bottom", int(10 * k))
+	add_child(margin)
 
 	var vb := VBoxContainer.new()
-	vb.set_anchors_preset(Control.PRESET_FULL_RECT)
 	vb.add_theme_constant_override("separation", int(8 * k))
-	add_child(vb)
+	margin.add_child(vb)
 
 	var heading: String = Localization.t("challenge_complete") \
 		if challenge else Localization.t("practice_results_title")
-	vb.add_child(RefUI.game_header(heading, "back", k, false, false))
+	vb.add_child(_header(k, heading))
 
 	var centre := CenterContainer.new()
 	centre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -80,7 +96,7 @@ func _build() -> void:
 
 	var card := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = ThemeFactory.COLORS["paper"]
+	sb.bg_color = AdventureHud.PARCHMENT
 	sb.set_corner_radius_all(int(14 * k))
 	sb.content_margin_left = int(26 * k)
 	sb.content_margin_right = int(26 * k)
@@ -90,7 +106,7 @@ func _build() -> void:
 	sb.border_width_right = 3
 	sb.border_width_top = 3
 	sb.border_width_bottom = 3
-	sb.border_color = ThemeFactory.COLORS["teal_500"]
+	sb.border_color = AdventureHud.GOLD_DEEP
 	card.add_theme_stylebox_override("panel", sb)
 	centre.add_child(card)
 
@@ -187,6 +203,29 @@ func _build() -> void:
 		done.pressed.connect(_on_done)
 	row.add_child(done)
 
+## The floating HUD: BACK plate + parchment results banner (no XP, no gear:
+## practice awards neither, and the header must not imply otherwise).
+func _header(k: float, heading: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", int(maxf(6.0, 10.0 * k)))
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var back: Button = AdventureHud.back_plate(k)
+	back.set_meta("goto", "back")
+	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(func() -> void:
+		AudioManager.sfx("back")
+		Router.go_back("slide"))
+	row.add_child(back)
+
+	var banner: Control = AdventureHud.banner(
+		heading, Localization.t("app_name"), k)
+	banner.custom_minimum_size = Vector2(0, maxf(66.0, 82.0 * k))
+	banner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	banner.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(banner)
+	return row
+
 ## The four-way completion summary for a Challenge run: difficulty, accuracy,
 ## the points tally this attempt earned (the engine's per-question point value),
 ## and the honest XP figure - Challenge is practice, so XP is always zero.
@@ -203,7 +242,7 @@ func _challenge_stats(k: float) -> Control:
 	for pair in plates:
 		var plate := PanelContainer.new()
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = ThemeFactory.COLORS["paper"]
+		sb.bg_color = AdventureHud.PARCHMENT
 		sb.set_corner_radius_all(int(maxf(8.0, 10.0 * k)))
 		sb.content_margin_left = int(maxf(8.0, 12.0 * k))
 		sb.content_margin_right = int(maxf(8.0, 12.0 * k))
@@ -213,7 +252,7 @@ func _challenge_stats(k: float) -> Control:
 		sb.border_width_right = 2
 		sb.border_width_top = 2
 		sb.border_width_bottom = 2
-		sb.border_color = ThemeFactory.COLORS["teal_500"]
+		sb.border_color = AdventureHud.GOLD_DEEP
 		plate.add_theme_stylebox_override("panel", sb)
 		row.add_child(plate)
 		var col := VBoxContainer.new()
@@ -271,7 +310,7 @@ func _paint(b: Button, bg: Color, fg: Color) -> void:
 	sb.border_width_right = 2
 	sb.border_width_top = 2
 	sb.border_width_bottom = 2
-	sb.border_color = ThemeFactory.COLORS["charcoal_500"]
+	sb.border_color = AdventureHud.GOLD_DEEP
 	b.add_theme_stylebox_override("normal", sb)
 	var h := sb.duplicate()
 	h.bg_color = bg.lightened(0.06)

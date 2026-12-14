@@ -333,7 +333,7 @@ class Banner extends Control:
 				fs -= 1
 				measured = f.get_string_size(title_text,
 					HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-			_title.add_theme_font_size_override("font_size", fs)
+			TextScale.apply_fitted(_title, fs)
 			# The gear and the title are ONE centred group, the way the reference
 			# reads - so the pictogram is never stranded at the edge of the board.
 			var group_w: float = measured + gear + gap
@@ -435,6 +435,11 @@ class Banner extends Control:
 		var tw: float = art_font.get_string_size(subtitle_text,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var pad: float = maxf(8.0, 12.0 * k)
+		var max_tw: float = maxf(40.0, w - 12.0 - pad * 2.0)
+		while fs > 6 and tw > max_tw:
+			fs -= 1
+			tw = art_font.get_string_size(subtitle_text,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var cw: float = minf(w - 12.0, tw + pad * 2.0)
 		var rect := Rect2((w - cw) * 0.5, h - _chip_h * 1.05, cw, _chip_h)
 		var shadow := StyleBoxFlat.new()

@@ -88,12 +88,12 @@ static func cream_scaffold(min_width: float = 0.0, k: float = -1.0) -> Array:
 
 	var inner := PanelContainer.new()
 	var isb := StyleBoxFlat.new()
-	isb.bg_color = Color(1.0, 0.98, 0.90, 0.55)
+	isb.bg_color = Color(1.0, 0.99, 0.94, 0.72)
 	isb.set_corner_radius_all(int(round(15.0 * k)))
-	isb.content_margin_left = int(round(14.0 * k))
-	isb.content_margin_right = int(round(14.0 * k))
-	isb.content_margin_top = int(round(12.0 * k))
-	isb.content_margin_bottom = int(round(14.0 * k))
+	isb.content_margin_left = int(round(18.0 * k))
+	isb.content_margin_right = int(round(18.0 * k))
+	isb.content_margin_top = int(round(15.0 * k))
+	isb.content_margin_bottom = int(round(17.0 * k))
 	isb.border_width_left = maxi(1, int(round(2.0 * k)))
 	isb.border_width_right = maxi(1, int(round(2.0 * k)))
 	isb.border_width_top = maxi(1, int(round(2.0 * k)))
@@ -104,7 +104,7 @@ static func cream_scaffold(min_width: float = 0.0, k: float = -1.0) -> Array:
 
 	var vb := VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.add_theme_constant_override("separation", int(round(11.0 * k)))
+	vb.add_theme_constant_override("separation", int(round(14.0 * k)))
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	inner.add_child(vb)
 	return [outer, inner, vb]
@@ -119,25 +119,25 @@ static func content_card(k: float = -1.0, tone: String = "") -> PanelContainer:
 	match tone:
 		"green":
 			sb.bg_color = Color("EAF7E8")
-			sb.border_color = Color(ThemeFactory.COLORS["green_500"], 0.75)
+			sb.border_color = Color(ThemeFactory.COLORS["green_500"], 0.85)
 		"coral":
 			sb.bg_color = Color("FDEEEC")
-			sb.border_color = Color(ThemeFactory.COLORS["coral_500"], 0.70)
+			sb.border_color = Color(ThemeFactory.COLORS["coral_500"], 0.82)
 		"blue":
 			sb.bg_color = Color("EAF3FD")
-			sb.border_color = Color(ThemeFactory.COLORS["blue_400"], 0.70)
+			sb.border_color = Color(ThemeFactory.COLORS["blue_400"], 0.85)
 		_:
 			sb.bg_color = Color("FFF9E9")
-			sb.border_color = Color(AdventureHud.GOLD, 0.62)
+			sb.border_color = Color(AdventureHud.GOLD, 0.75)
 	sb.set_corner_radius_all(int(round(12.0 * k)))
-	sb.content_margin_left = int(round(14.0 * k))
-	sb.content_margin_right = int(round(14.0 * k))
-	sb.content_margin_top = int(round(10.0 * k))
-	sb.content_margin_bottom = int(round(10.0 * k))
-	sb.border_width_left = maxi(1, int(round(2.0 * k)))
-	sb.border_width_right = maxi(1, int(round(2.0 * k)))
-	sb.border_width_top = maxi(1, int(round(2.0 * k)))
-	sb.border_width_bottom = maxi(1, int(round(2.0 * k)))
+	sb.content_margin_left = int(round(16.0 * k))
+	sb.content_margin_right = int(round(16.0 * k))
+	sb.content_margin_top = int(round(12.0 * k))
+	sb.content_margin_bottom = int(round(12.0 * k))
+	sb.border_width_left = maxi(2, int(round(3.0 * k)))
+	sb.border_width_right = maxi(2, int(round(3.0 * k)))
+	sb.border_width_top = maxi(2, int(round(3.0 * k)))
+	sb.border_width_bottom = maxi(2, int(round(3.0 * k)))
 	sb.shadow_color = Color(0.20, 0.13, 0.04, 0.10)
 	sb.shadow_size = int(round(4.0 * k))
 	sb.shadow_offset = Vector2(0, int(round(2.0 * k)))
@@ -185,7 +185,7 @@ static func banner(text: String, tone: String, k: float = -1.0,
 	sb.shadow_size = int(round(8.0 * k))
 	sb.shadow_offset = Vector2(0, int(round(4.0 * k)))
 	p.add_theme_stylebox_override("panel", sb)
-	p.custom_minimum_size = Vector2(0, maxf(36.0, 50.0 * k))
+	p.custom_minimum_size = Vector2(0, maxf(44.0, 58.0 * k))
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	var row := HBoxContainer.new()
@@ -239,10 +239,10 @@ static func icon_disc(kind: String, tint: Color, px: float = 54.0,
 	sb.border_width_right = maxi(2, int(round(3.0 * k)))
 	sb.border_width_top = maxi(2, int(round(3.0 * k)))
 	sb.border_width_bottom = maxi(3, int(round(4.0 * k)))
-	sb.border_color = Color(AdventureHud.GOLD_LIGHT, 0.95)
-	sb.shadow_color = Color(0.05, 0.12, 0.22, 0.26)
-	sb.shadow_size = int(round(6.0 * k))
-	sb.shadow_offset = Vector2(0, int(round(3.0 * k)))
+	sb.border_color = Color(AdventureHud.GOLD_LIGHT, 1.0)
+	sb.shadow_color = Color(0.05, 0.12, 0.22, 0.34)
+	sb.shadow_size = int(round(10.0 * k))
+	sb.shadow_offset = Vector2(0, int(round(5.0 * k)))
 	p.add_theme_stylebox_override("panel", sb)
 	p.custom_minimum_size = Vector2(px, px)
 	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -722,8 +722,8 @@ static func welcome_popup(is_returning: bool, name: String) -> CanvasLayer:
 
 	# Newton greets them - the mark is the brand moment, not a generic glyph.
 	var mark := NewtonMark.new()
-	mark.custom_minimum_size = Vector2(104, 104)
-	mark.pivot_offset = Vector2(52, 52)
+	mark.custom_minimum_size = Vector2(124, 124)
+	mark.pivot_offset = Vector2(62, 62)
 	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(mark)
 
@@ -752,7 +752,7 @@ static func welcome_popup(is_returning: bool, name: String) -> CanvasLayer:
 	# exactly the generic-navigation wording the final direction removes. A
 	# dismissal is a real action and CLOSE is on the list of controls that stay.
 	var btn := GameButtons.primary(Localization.t("close"), k)
-	btn.custom_minimum_size = Vector2(230, maxf(48, 56 * k))
+	btn.custom_minimum_size = Vector2(230, maxf(52, 60 * k))
 	btn.pressed.connect(func() -> void: dismiss(layer, panel))
 	vb.add_child(btn)
 
@@ -775,40 +775,60 @@ static func welcome_popup(is_returning: bool, name: String) -> CanvasLayer:
 static func simulation_complete_popup(experiment_title: String, summary: String,
 		result_text: String, concept: String, takeaway: String, xp_earned: int,
 		on_review: Callable, on_retry: Callable, on_continue: Callable) -> CanvasLayer:
-	var k := _k()
-	# Wider than the smallest generic dialog: this board carries three short
-	# paragraphs, and at 800x480 an icon-only-width card forced every line to
-	# wrap twice. The cap keeps it inside a 480-px-high frame.
-	var s := scaffold(Color.WHITE, maxf(360.0, 500.0 * k))
+	# THE BOARD IS SIZED AGAINST THE FRAME, NOT AGAINST A FIXED 720.
+	#
+	# The old board reserved `viewport_h - 290` for its scroll pane and then added
+	# a gold ribbon, a title, a summary, an XP pill and three action plates on
+	# top of that allowance. On a 720-px frame that came to 785 px, so CONTINUE
+	# was cut off at the bottom edge - the one thing a completion board must
+	# never do. The chrome is measured below, and the scroll pane gets exactly
+	# what is left.
+	var frame := _frame_size()
+	var k := clampf(frame.y / 720.0, 0.62, 1.0)
+	var compact: bool = frame.y < 660.0
+	# This board carries three short paragraphs. A 500-px plate made every one
+	# of them wrap twice and made the board tall; it now takes a share of the
+	# frame's width, within limits, so a wide screen is a SHORT board.
+	var want_w: float = clampf(frame.x * 0.45, 340.0, 620.0)
+	want_w = minf(want_w, maxf(300.0, frame.x - 48.0))
+	var s := scaffold(Color.WHITE, want_w)
 	var layer: CanvasLayer = s[0]
 	var panel: Control = s[1]
 	var vb: VBoxContainer = s[2]
-	vb.add_theme_constant_override("separation", int(round(8.0 * k)))
+	panel.custom_minimum_size.x = want_w
+	vb.add_theme_constant_override("separation", int(round((6.0 if compact else 8.0) * k)))
 
-	# The heading sits on the same gold ribbon every reward uses. The board is a
-	# completed activity, not a celebration sequence: one banner, no confetti.
+	# HEADER. One gold ribbon with the achievement glyph: the state reads before
+	# a word is read, exactly like the PAUSED and UNLOCKED ribbons.
 	vb.add_child(banner(Localization.t("experiment_completed"), "gold", k, "star"))
 
-	var title := UIKit.label(experiment_title, maxi(17, ThemeFactory.fs("screen_title", k)),
+	# TITLE. The experiment's own name, on the board's own surface.
+	var title := UIKit.label(experiment_title, maxi(16, int(round(21.0 * k))),
 		INK, &"black")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_child(title)
 
 	if not summary.strip_edges().is_empty():
-		var sub := UIKit.label(summary, maxi(12, ThemeFactory.fs("body", k)),
+		var sub := UIKit.label(summary, maxi(11, ThemeFactory.fs("body", k)),
 			ThemeFactory.COLORS["text_body"], &"regular")
 		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		vb.add_child(sub)
 
-	# Everything below is one scroll pane, so a short frame or Extra Large text
-	# scrolls the card instead of pushing the action buttons off screen.
+	# BODY. Only this part scrolls. The header above and the reward and the
+	# actions below are pinned, so a long observation can never push a button
+	# out of reach.
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", int(round(7.0 * k)))
+	body.add_theme_constant_override("separation", int(round(5.0 * k)))
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.follow_focus = true
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(scroll)
@@ -824,31 +844,23 @@ static func simulation_complete_popup(experiment_title: String, summary: String,
 		body.add_child(_completion_block(
 			Localization.t("your_takeaway"), takeaway, "amber", k))
 
-	# XP only when this completion actually paid it. A replay is practice, not a
-	# second reward, so a zero award is not dressed up as one. It sits OUTSIDE
-	# the scroll pane so the reward stays visible even on a short frame.
+	# REWARD. A gold plate with its star, outside the scroll pane: the prize
+	# stays on screen on every frame and at every text size.
 	if xp_earned > 0:
-		vb.add_child(pill("+%d XP" % xp_earned,
-			ThemeFactory.COLORS["amber_500"], INK, k))
+		vb.add_child(_xp_plate(xp_earned, k))
 
 	# --- actions -----------------------------------------------------------
 	var actions := VBoxContainer.new()
-	actions.add_theme_constant_override("separation", int(round(5.0 * k)))
+	actions.add_theme_constant_override("separation", int(round(6.0 * k)))
 	actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_child(actions)
 
-	var viewport_h: int = DisplayServer.window_get_size().y
-	if viewport_h <= 0:
-		viewport_h = 720
-	# On a short landscape frame (800x480) three full-width action plates ate
-	# the space the observation text needed. REVIEW and TRY AGAIN share one
-	# row there; CONTINUE keeps its own primary plate underneath.
-	var short_frame: bool = viewport_h < 600
-
-	# The brief's order: review first, then retry, then leave. REVIEW stays on
-	# the finished stage with the bodies frozen where the experiment ended.
+	# The brief's order: review first, retry second, leave last. REVIEW and TRY
+	# AGAIN share one row at every size now - stacking them cost the body 60 px
+	# on the frames that had the least to spare. CONTINUE keeps its own primary
+	# plate underneath, because it is the action that moves the lesson on.
 	var review := GameButtons.cream(Localization.t("review_experiment"), k)
-	review.custom_minimum_size = Vector2(maxf(190.0, 230.0 * k), maxf(44.0, 52.0 * k))
+	review.name = "Review"
 	review.focus_mode = Control.FOCUS_ALL
 	review.pressed.connect(func() -> void:
 		AudioManager.sfx("click")
@@ -857,33 +869,29 @@ static func simulation_complete_popup(experiment_title: String, summary: String,
 			on_review.call_deferred())
 
 	var retry := GameButtons.cream(Localization.t("try_again"), k)
-	retry.custom_minimum_size = Vector2(maxf(190.0, 230.0 * k), maxf(44.0, 52.0 * k))
+	retry.name = "Retry"
 	retry.focus_mode = Control.FOCUS_ALL
 	retry.pressed.connect(func() -> void:
 		AudioManager.sfx("select")
 		dismiss(layer, panel)
 		if on_retry.is_valid():
 			on_retry.call_deferred())
-	if short_frame:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", int(round(5.0 * k)))
-		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		for b in [review, retry]:
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(b)
-		actions.add_child(row)
-	else:
-		actions.add_child(review)
-		actions.add_child(retry)
+
+	var row := HBoxContainer.new()
+	row.name = "SecondaryRow"
+	row.add_theme_constant_override("separation", int(round(6.0 * k)))
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for b in [review, retry]:
+		b.custom_minimum_size = Vector2(0, maxf(44.0, 48.0 * k))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(b)
+	actions.add_child(row)
 
 	var cont := GameButtons.primary(Localization.t("continue_after_experiment"), k)
-	cont.custom_minimum_size = Vector2(maxf(210.0, 250.0 * k), maxf(46.0, 54.0 * k))
+	cont.name = "Continue"
+	cont.custom_minimum_size = Vector2(0, maxf(46.0, 54.0 * k))
 	cont.focus_mode = Control.FOCUS_ALL
 	with_icon(cont, "next", k)
-	# A completion board is read at arm's length on a phone; floor the action
-	# label size so 800x480 does not shrink CONTINUE into a caption.
-	for b in [review, retry, cont]:
-		b.add_theme_font_size_override("font_size", maxi(14, int(round(16.0 * k))))
 	cont.pressed.connect(func() -> void:
 		AudioManager.sfx("click")
 		dismiss(layer, panel)
@@ -891,20 +899,47 @@ static func simulation_complete_popup(experiment_title: String, summary: String,
 			on_continue.call_deferred())
 	actions.add_child(cont)
 
-	# Size the scroll pane to the viewport first, then shrink it to the content
-	# after layout. On the usual 720-px landscape frame the whole card shows
-	# without scrolling; on a 480-px frame the header and actions stay pinned
-	# and only the middle scrolls.
-	scroll.custom_minimum_size = Vector2(0,
-		clampf(float(viewport_h) - 290.0, 150.0, 430.0))
+	# A completion board is read at arm's length on a phone; floor the action
+	# label size so a short frame does not shrink CONTINUE into a caption.
+	for b in [review, retry, cont]:
+		TextScale.apply_to(b, "button", maxi(13, int(round(15.0 * k))))
 
+	# Fit the board inside the frame. The scroll pane is the only flexible
+	# part, so it takes what the chrome leaves and nothing more.
 	var fit := func() -> void:
 		await body.get_tree().process_frame
-		if not (is_instance_valid(body) and is_instance_valid(scroll)):
+		if not (is_instance_valid(body) and is_instance_valid(scroll) \
+				and is_instance_valid(panel)):
 			return
-		var h: float = body.get_combined_minimum_size().y
-		scroll.custom_minimum_size.y = clampf(h + 4.0, 120.0,
-			maxf(120.0, float(viewport_h) - 280.0))
+		var inner: Control = panel.get_child(0) if panel.get_child_count() > 0 else null
+		var vp: Vector2 = body.get_viewport().get_visible_rect().size
+		if vp.y <= 0.0:
+			vp = _frame_size()
+		# The board's own padding, read from the material itself rather than
+		# estimated, so a change to the scaffold's margins cannot make this
+		# arithmetic wrong.
+		var outer_pad: float = 0.0
+		var inner_pad: float = 0.0
+		if inner != null:
+			outer_pad = panel.get_combined_minimum_size().y \
+				- inner.get_combined_minimum_size().y
+			inner_pad = inner.get_combined_minimum_size().y \
+				- vb.get_combined_minimum_size().y
+		var fixed: float = -scroll.get_combined_minimum_size().y
+		for ch in vb.get_children():
+			if ch is Control:
+				fixed += (ch as Control).get_combined_minimum_size().y
+		fixed += float(vb.get_theme_constant("separation")) \
+			* float(maxi(0, vb.get_child_count() - 1))
+		# The board keeps a small stand-off from the edge of the frame. The app
+		# does not read the display's safe area anywhere, so this margin is the
+		# only guard a rounded corner or a cutout gets; it is deliberately
+		# bigger than the 8 px the old fixed allowance happened to leave.
+		var margin: float = maxf(10.0, 16.0 * k)
+		var allow: float = vp.y - 2.0 * margin - outer_pad - inner_pad - fixed
+		allow = maxf(48.0, allow)
+		var want_h: float = body.get_combined_minimum_size().y + 2.0
+		scroll.custom_minimum_size.y = clampf(want_h, 48.0, allow)
 		panel.reset_size()
 		if is_instance_valid(cont):
 			cont.grab_focus()
@@ -916,11 +951,72 @@ static func simulation_complete_popup(experiment_title: String, summary: String,
 	Motion.popup_open(panel)
 	return layer
 
+## The virtual frame the UI is laid out in.
+##
+## The project stretches with `canvas_items` + `expand`, so the control space can
+## be WIDER OR SHORTER than the window: at 800x480 the layout still runs in a
+## 1280-wide frame and the whole thing is scaled. Sizing a board against the
+## window size would reserve the wrong amount of room on every phone that is not
+## exactly 16:9.
+static func _frame_size() -> Vector2:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree != null and tree.root != null:
+		var r: Vector2 = tree.root.get_visible_rect().size
+		if r.x > 0.0 and r.y > 0.0:
+			return r
+	var s := DisplayServer.window_get_size()
+	return Vector2(maxf(640.0, float(s.x)), maxf(360.0, float(s.y)))
+
+## The reward plate: a gold pill with its star, so "+15 XP" reads as a prize
+## rather than as another line of text.
+static func _xp_plate(xp: int, k: float) -> Control:
+	var plate := PanelContainer.new()
+	plate.name = "Reward"
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = ThemeFactory.COLORS["amber_500"]
+	sb.set_corner_radius_all(ThemeFactory.radius("pill"))
+	sb.content_margin_left = int(round(14.0 * k))
+	sb.content_margin_right = int(round(16.0 * k))
+	sb.content_margin_top = int(round(4.0 * k))
+	sb.content_margin_bottom = int(round(4.0 * k))
+	sb.border_width_left = 2
+	sb.border_width_right = 2
+	sb.border_width_top = 2
+	sb.border_width_bottom = 3
+	sb.border_color = AdventureHud.GOLD_DEEP
+	sb.shadow_color = Color(0.20, 0.13, 0.04, 0.26)
+	sb.shadow_size = int(round(6.0 * k))
+	sb.shadow_offset = Vector2(0, int(round(3.0 * k)))
+	plate.add_theme_stylebox_override("panel", sb)
+	plate.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", int(round(8.0 * k)))
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_child(row)
+	var glyph := _banner_glyph("star", k)
+	glyph.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	glyph.custom_minimum_size = Vector2(maxf(15.0, 19.0 * k), maxf(15.0, 19.0 * k))
+	row.add_child(glyph)
+	var l := UIKit.label("+%d XP" % xp, maxi(13, int(round(17.0 * k))), INK, &"black")
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(l)
+	return plate
+
 ## One labelled block inside the completion board: a small caps caption and a
 ## readable paragraph. Uses the same parchment wells as every other dialog.
 static func _completion_block(caption: String, copy: String, tone: String,
 		k: float) -> Control:
 	var card := content_card(k, tone)
+	# Tighter than the generic card: three of these stack on one board, and the
+	# board has to leave room for a pinned reward and three action plates. The
+	# horizontal margins stay, because the copy needs its breathing room there.
+	var base := card.get_theme_stylebox("panel") as StyleBoxFlat
+	if base != null:
+		var tight := base.duplicate() as StyleBoxFlat
+		tight.content_margin_top = int(round(9.0 * k))
+		tight.content_margin_bottom = int(round(9.0 * k))
+		card.add_theme_stylebox_override("panel", tight)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", int(round(2.0 * k)))
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -946,7 +1042,7 @@ static func reward_popup(title: String, message: String, xp: int) -> CanvasLayer
 	# A gold banner carries the reward's name; the star beneath is the emblem.
 	vb.add_child(banner(title, "gold", k, "star"))
 
-	var icon := avatar("star", AdventureHud.GOLD_DEEP, maxf(62.0, 78.0 * k))
+	var icon := avatar("star", AdventureHud.GOLD_DEEP, maxf(74.0, 92.0 * k))
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vb.add_child(icon)
 
@@ -981,7 +1077,7 @@ static func badge_popup(badge: Dictionary) -> CanvasLayer:
 	vb.add_child(banner(Localization.t("badge_unlocked"), "gold", k, "trophy"))
 
 	var icon := avatar(str(badge.icon), AdventureHud.GOLD_DEEP,
-		maxf(80.0, 100.0 * k))
+		maxf(92.0, 116.0 * k))
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vb.add_child(icon)
 
@@ -1010,6 +1106,158 @@ static func badge_popup(badge: Dictionary) -> CanvasLayer:
 	AudioManager.sfx("badge")
 	return layer
 
+# ------------------------------------------------------ badge detail
+
+## The SEE BADGE board: what a badge is, whether it has been earned, and - for
+## a locked one - what the learner has to do to earn it.
+##
+## Every line comes from the live save and from ContentDB: the title and the
+## requirement are the badge's own localised strings, the reward is the badge's
+## own `xp`, and the status is `GameState.unlocked_badges` as it stands when the
+## board opens. Opening the board changes nothing - it awards no badge, adds no
+## XP and writes no save.
+##
+## The save does not record a date earned or a progress count for a badge, so
+## this board shows neither. A made-up date or a "2 of 3" would be a claim the
+## app cannot support.
+##
+## The artwork gets a plate of its own at 118 px, large enough to recognise;
+## the requirement and the reward sit in the same parchment well every other
+## dialog uses, and the whole middle scrolls on a short frame or at Extra
+## Large text.
+static func badge_detail(badge: Dictionary, unlocked: bool) -> CanvasLayer:
+	var k := _k()
+	var s := scaffold(Color.WHITE, maxf(340.0, 430.0 * k))
+	var layer: CanvasLayer = s[0]
+	var panel: Control = s[1]
+	var vb: VBoxContainer = s[2]
+	vb.add_theme_constant_override("separation", int(round(9.0 * k)))
+
+	vb.add_child(banner(
+		Localization.t("badge_detail_earned") if unlocked
+			else Localization.t("badge_detail_locked"),
+		"gold" if unlocked else "blue", k))
+
+	# --- the artwork ---------------------------------------------------
+	var plate := PanelContainer.new()
+	var psb := StyleBoxFlat.new()
+	psb.bg_color = Color("FFF9E9")
+	psb.set_corner_radius_all(int(round(18.0 * k)))
+	psb.content_margin_left = int(round(14.0 * k))
+	psb.content_margin_right = int(round(14.0 * k))
+	psb.content_margin_top = int(round(12.0 * k))
+	psb.content_margin_bottom = int(round(12.0 * k))
+	psb.border_width_left = maxi(2, int(round(3.0 * k)))
+	psb.border_width_right = maxi(2, int(round(3.0 * k)))
+	psb.border_width_top = maxi(2, int(round(3.0 * k)))
+	psb.border_width_bottom = maxi(3, int(round(4.0 * k)))
+	psb.border_color = AdventureHud.GOLD_DEEP if unlocked else Color("9FB0C2")
+	ThemeFactory.apply_shadow(psb, "raised", 0.14)
+	plate.add_theme_stylebox_override("panel", psb)
+	plate.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var d: float = maxf(84.0, 118.0 * k)
+	var disc := Control.new()
+	disc.custom_minimum_size = Vector2(d, d)
+	disc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	disc.set_script(preload("res://scripts/ui/badge_disc.gd"))
+	disc.set("kind", str(badge.get("icon", "star")))
+	disc.set("unlocked", unlocked)
+	plate.add_child(disc)
+	vb.add_child(plate)
+
+	# --- name and status -----------------------------------------------
+	var title := UIKit.label(ContentDB.badge_title(badge),
+		maxi(17, ThemeFactory.fs("screen_title", k)), INK, &"black")
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vb.add_child(title)
+
+	vb.add_child(pill(
+		Localization.t("badge_status_earned") if unlocked
+			else Localization.t("locked"),
+		Color("2E9B4F") if unlocked else Color("6B7C8F"),
+		ThemeFactory.COLORS["white"], k))
+
+	# --- requirement, reward, and the locked hint ----------------------
+	# One scroll pane, so a short frame or the largest text setting scrolls the
+	# middle of the board instead of pushing CLOSE off the screen.
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", int(round(8.0 * k)))
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var viewport_h: int = DisplayServer.window_get_size().y
+	if viewport_h <= 0:
+		viewport_h = 720
+	# A starting height, then the real content height once it is known. A fixed
+	# 320 px left a tall empty band between the reward and CLOSE on a desktop
+	# frame, which read as missing content.
+	scroll.custom_minimum_size = Vector2(0,
+		clampf(float(viewport_h) - 300.0, 90.0, 320.0))
+	vb.add_child(scroll)
+	scroll.add_child(body)
+
+	# The requirement IS the badge's description: "Completed the First Law
+	# quiz" is both what the badge describes and what earns it. No second
+	# sentence is invented for it.
+	body.add_child(_completion_block(
+		Localization.t("badge_earned_caption") if unlocked
+			else Localization.t("badge_requirement_caption"),
+		ContentDB.badge_desc(badge), "green" if unlocked else "blue", k))
+
+	if unlocked:
+		var xp: int = int(badge.get("xp", 0))
+		if xp > 0:
+			var row := HBoxContainer.new()
+			row.alignment = BoxContainer.ALIGNMENT_CENTER
+			row.add_theme_constant_override("separation", int(round(8.0 * k)))
+			var cap := UIKit.label(
+				Localization.t("badge_reward_caption"),
+				maxi(10, int(round(11.0 * k))),
+				ThemeFactory.COLORS["text_muted"], &"bold")
+			row.add_child(cap)
+			row.add_child(pill("+%d XP" % xp,
+				ThemeFactory.COLORS["amber_500"], INK, k))
+			body.add_child(row)
+	else:
+		var hint := UIKit.label(Localization.t("badge_locked_hint"),
+			maxi(11, ThemeFactory.fs("body", k)),
+			ThemeFactory.COLORS["text_body"], &"regular")
+		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		body.add_child(hint)
+
+	# --- the one action -------------------------------------------------
+	var close_btn := GameButtons.primary(Localization.t("close"), k)
+	close_btn.custom_minimum_size = Vector2(maxf(180.0, 220.0 * k),
+		maxf(44.0, 52.0 * k))
+	close_btn.pressed.connect(func() -> void: dismiss(layer, panel))
+	vb.add_child(close_btn)
+
+	# Shrink the pane to its content, never past the frame. On a short frame or
+	# at Extra Large text the cap wins and the middle scrolls instead.
+	var fit := func() -> void:
+		await body.get_tree().process_frame
+		if not (is_instance_valid(body) and is_instance_valid(scroll)):
+			return
+		var h: float = body.get_combined_minimum_size().y
+		scroll.custom_minimum_size.y = clampf(h + 4.0, 90.0,
+			maxf(120.0, float(viewport_h) - 300.0))
+		panel.reset_size()
+	if body.is_inside_tree():
+		fit.call()
+	else:
+		body.tree_entered.connect(fit, CONNECT_ONE_SHOT)
+
+	Motion.popup_open(panel)
+	return layer
+
 # ---------------------------------------------------------------- confirm
 
 ## A destructive/confirmation card.
@@ -1031,7 +1279,7 @@ static func confirm_dialog(title: String, desc: String, confirm_text: String = "
 		var pair := _tone_colors(tone)
 		vb.add_child(icon_disc(icon, pair[0], maxf(48.0, 56.0 * k), k))
 
-	var t := UIKit.label(title.to_upper(), maxi(17, int(24 * k)), INK, &"black")
+	var t := UIKit.label(title.to_upper(), maxi(18, int(26 * k)), INK, &"black")
 	t.horizontal_alignment = 1
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(t)
@@ -1053,13 +1301,13 @@ static func confirm_dialog(title: String, desc: String, confirm_text: String = "
 	# CANCEL is the blue, safe action in the reference - not the destructive one.
 	var cancel_btn := GameButtons.primary(
 		cancel_text if cancel_text != "" else Localization.t("cancel"), k)
-	cancel_btn.custom_minimum_size = Vector2(maxf(110, 150 * k), maxf(42, 50 * k))
+	cancel_btn.custom_minimum_size = Vector2(maxf(120, 160 * k), maxf(48, 56 * k))
 	cancel_btn.pressed.connect(func() -> void: dismiss(layer, panel))
 	row.add_child(cancel_btn)
 
 	var confirm_btn := GameButtons.danger(
 		confirm_text if confirm_text != "" else Localization.t("confirm"), k)
-	confirm_btn.custom_minimum_size = Vector2(maxf(110, 150 * k), maxf(42, 50 * k))
+	confirm_btn.custom_minimum_size = Vector2(maxf(120, 160 * k), maxf(48, 56 * k))
 	confirm_btn.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	confirm_btn.pressed.connect(func() -> void:
 		dismiss(layer, panel)
@@ -1089,7 +1337,7 @@ static func info_dialog(title: String, message: String, cta_text: String = "",
 		var pair := _tone_colors(tone)
 		vb.add_child(icon_disc(icon, pair[0], maxf(46.0, 54.0 * k), k))
 
-	var t := UIKit.label(title.to_upper(), maxi(17, int(23 * k)), INK, &"black")
+	var t := UIKit.label(title.to_upper(), maxi(18, int(25 * k)), INK, &"black")
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(t)
@@ -1104,7 +1352,7 @@ static func info_dialog(title: String, message: String, cta_text: String = "",
 
 	var btn := GameButtons.primary(
 		cta_text if not cta_text.is_empty() else Localization.t("close"), k)
-	btn.custom_minimum_size = Vector2(maxf(150.0, 200.0 * k), maxf(44.0, 52.0 * k))
+	btn.custom_minimum_size = Vector2(maxf(170.0, 220.0 * k), maxf(50.0, 58.0 * k))
 	with_icon(btn, "check", k)
 	btn.pressed.connect(func() -> void: dismiss(layer, panel))
 	vb.add_child(btn)
@@ -1139,7 +1387,7 @@ static func session_complete_popup(session_no: int, session_title: String,
 
 	# --- the medal: a physics reward, not a generic icon ------------------
 	var art := SessionCompleteArt.new()
-	art.custom_minimum_size = Vector2(maxf(96.0, 116.0 * k), maxf(96.0, 116.0 * k))
+	art.custom_minimum_size = Vector2(maxf(112.0, 132.0 * k), maxf(112.0, 132.0 * k))
 	art.pivot_offset = art.custom_minimum_size * 0.5
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(art)

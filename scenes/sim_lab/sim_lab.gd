@@ -451,7 +451,8 @@ func _build_controls_body(host: Control) -> void:
 	# The design's other playgrounds for this law. The mockups in the approved
 	# DOCX show them as variants of the same laboratory frame, so this opens the
 	# playground for the learner's current law and session.
-	var more := RefUI.sim_button(Localization.t("more_labs"), "go", _k)
+	var more := GameButtons.quiet(Localization.t("more_labs"), _k)
+	more.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
 	more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	more.pressed.connect(func() -> void:
 		Router.goto("res://scenes/sim_playground/sim_playground.tscn?law=%s&session=%d"
@@ -470,9 +471,10 @@ func _build_client_layout_controls(host: Control) -> void:
 	host.add_child(_selector)
 	_on_scenario_selected(_scenario_index)
 	_selector.call("select_index", _scenario_index)
-	add_caption(host, "Pick a place, then use the force slider above the scene.")
+	add_caption(host, Localization.t("lab7_hint"))
 	add_transport(host)
-	var more := RefUI.sim_button(Localization.t("more_labs"), "go", _k)
+	var more := GameButtons.quiet(Localization.t("more_labs"), _k)
+	more.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
 	more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	more.pressed.connect(func() -> void:
 		Router.goto("res://scenes/sim_playground/sim_playground.tscn?law=%s&session=%d"

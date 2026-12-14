@@ -327,7 +327,8 @@ SECOND_TEACHER_EMAIL = "other@example.invalid"
 
 def make_teacher(conn, *, email: str = TEACHER_EMAIL,
                  display_name: str = "Test Teacher",
-                 password: str = TEACHER_PASSWORD) -> dict:
+                 password: str = TEACHER_PASSWORD,
+                 username: str | None = None) -> dict:
     """Register a teacher and return their live session.
 
     Registration and login are deliberately two calls here. Folding them into one
@@ -336,19 +337,21 @@ def make_teacher(conn, *, email: str = TEACHER_EMAIL,
     lockout test passed without ever exercising a lockout.
     """
     directory = Directory(conn)
-    teacher = directory.create_teacher(email, display_name, password)
-    session = directory.authenticate_teacher(email, password,
+    teacher = directory.create_teacher(email, display_name, password,
+                                       username=username)
+    session = directory.authenticate_teacher(username or email, password,
                                              now_iso=directory_mod.now())
     session["teacher"] = teacher
     return session
 
 
 def login(conn, *, email: str = TEACHER_EMAIL,
-          password: str = TEACHER_PASSWORD) -> dict:
+          password: str = TEACHER_PASSWORD,
+          username: str | None = None) -> dict:
     """Authenticate and return a fresh session, without registering anything."""
     directory = Directory(conn)
     session = directory.authenticate_teacher(
-        email, password, now_iso=directory_mod.now())
+        username or email, password, now_iso=directory_mod.now())
     session["teacher"] = directory.teacher_public(session["teacher_id"])
     return session
 

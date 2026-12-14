@@ -1,5 +1,7 @@
 extends "res://scripts/simulation/simulation_base.gd"
 
+const ScenarioSelectorScript := preload("res://scripts/ui/scenario_selector.gd")
+
 ## SESSION 8 - INTERACTIVE FREE BODY DIAGRAM SYSTEM
 ##
 ## =========================================================================
@@ -77,7 +79,6 @@ var _instruction_label: Label
 var _status_label: Label
 var _hud_chips: Array[Label] = []
 var _card_buttons: Array[Button] = []
-var _panel_pause_btn: Button
 
 ## The two bangka diagrams' arrows, kept apart by design.
 var _bangka_arrows: Array = [[], []]
@@ -183,20 +184,22 @@ func _setup() -> void:
 	_update_hud()
 
 func _build_controls_panel(host: Control) -> void:
+	# The activity list is a card list, the same control the scenario panes use,
+	# so the open activity is filled with the law colour and ticked rather than
+	# only printed in a different colour.
 	add_caption(host, "ACTIVITY")
 	var names := ["School-Supply Cart", "Book on a Desk", "Stepping Off a Bangka",
 		"Independent Challenge"]
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", int(4 * _k))
-	host.add_child(col)
-	for i in 4:
-		var b: Button = GameButtons.secondary(names[i], _k * 0.86)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
-		b.pressed.connect(func() -> void: _request_task(i))
-		if i == _task:
-			b.add_theme_color_override("font_color", ThemeFactory.COLORS["blue_700"])
-		col.add_child(b)
+	var entries: Array = []
+	for n in names:
+		entries.append({"name": n})
+	var picker := ScenarioSelectorScript.new()
+	picker.name = "ActivitySelector"
+	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	picker.call("set_presets", entries)
+	picker.call("select_index", _task)
+	picker.connect("scenario_selected", func(i: int) -> void: _request_task(i))
+	host.add_child(picker)
 
 	if _task == Task.BANGKA:
 		add_caption(host, "WHICH OBJECT'S DIAGRAM?")
@@ -282,31 +285,6 @@ func _build_controls_panel(host: Control) -> void:
 	host.add_child(del)
 
 	add_transport(host)
-	_add_pause_button()
-
-func _add_pause_button() -> void:
-	if not is_instance_valid(_play_btn):
-		return
-	var row: Node = _play_btn.get_parent()
-	if row == null:
-		return
-	_panel_pause_btn = GameButtons.secondary("Pause", _k)
-	_panel_pause_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_panel_pause_btn.custom_minimum_size = Vector2(0,
-		maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
-	_panel_pause_btn.disabled = state != LabState.RUNNING
-	_panel_pause_btn.pressed.connect(func() -> void:
-		if state == LabState.RUNNING:
-			pause_lab())
-	row.add_child(_panel_pause_btn)
-	if not lab_state_changed.is_connected(_on_lab_state_changed):
-		lab_state_changed.connect(_on_lab_state_changed)
-
-func _on_lab_state_changed(_s: LabState) -> void:
-	if not is_instance_valid(_panel_pause_btn):
-		return
-	_panel_pause_btn.disabled = state != LabState.RUNNING
-	_panel_pause_btn.text = "Paused" if state == LabState.PAUSED else "Pause"
 
 # ------------------------------------------------------------------ right panel
 

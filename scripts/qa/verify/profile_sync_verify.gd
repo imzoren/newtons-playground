@@ -121,6 +121,8 @@ func _run() -> void:
 	await _test_legacy_protection()
 	await _test_student_accounts()
 	await _test_dead_credential_revocation()
+	await _test_reconnect_probe_and_recovery()
+	await _test_connectivity_event_sync()
 
 	# Put the developer's files back, whatever the run did.
 	if not guard.disarm():
@@ -412,6 +414,7 @@ func _fake_transport(url: String, headers: Dictionary, body: String) -> Dictiona
 		"url": url, "headers": headers, "attempt_id": attempt_id,
 		"on_disk_when_sent": not disk_record.is_empty(),
 		"profile_local_id": str(disk_record.get("profile_local_id", "")),
+		"tick_msec": Time.get_ticks_msec(),
 	})
 	var answer: Dictionary = {"status": 200, "ok": true,
 		"data": {"results": [{"attempt_id": attempt_id, "status": "stored"}]}}
@@ -945,6 +948,351 @@ func _test_dead_credential_revocation() -> void:
 			and not _request_attempts().has(att_dead2))
 	check("student B's session survives the drain",
 		Profiles.logged_in_profile_id() == pid_b)
+	Profiles.logout()
+
+
+## Waits for any running drain to finish (the tail of `_drain`, without
+## starting a new one) - for steps that trigger the queue indirectly.
+func _wait_idle() -> void:
+	var idle_frames: int = 0
+	var waited: int = 0
+	while idle_frames < 3 and waited < 1800:
+		await get_tree().process_frame
+		waited += 1
+		if SyncQueue._running:
+			idle_frames = 0
+		else:
+			idle_frames += 1
+
+
+## The reconnect behaviour the owner-facing bug needed, end to end:
+##   1. a drain that hears nothing marks the queue unreachable, and the
+##      next periodic tick PROBES the health route and, on an answer,
+##      forces a drain that bypasses cooldown - connectivity returning is
+##      the trigger, with nothing pressed;
+##   2. an open-registered student's dead credential queues a fresh
+##      registration, and once a credential is held again the quarantined
+##      (credential_dead) records upload - while a genuinely refused
+##      (permanent) record stays failed.
+func _test_reconnect_probe_and_recovery() -> void:
+	print("[9] reconnect probe + dead-credential recovery")
+	SaveStore.set_setting("server_base_url", "http://127.0.0.1:8787")
+	SaveStore.save_settings()
+	# The queue's real 60s timer is stopped for this scenario: over a
+	# multi-minute run it would fire mid-scenario and race the very tick
+	# behaviour under test (it already did once - see git history).
+	if SyncQueue._periodic_timer != null:
+		SyncQueue._periodic_timer.stop()
+	await _wait_idle()
+
+	# --- (1) probe-forced drain ---
+	var created_p: Dictionary = Profiles.create_profile("Probe Tester", "Grade 9", "ProbeSec")
+	var pid_p: String = str(created_p.get("id", ""))
+	check("probe student created", not pid_p.is_empty())
+	Profiles.store_credential(pid_p, "credential-PROBE")
+	_install_responder(func(_id, _h): return {"status": 0, "ok": false,
+		"reason": "the server could not be reached"})
+	var att_probe: String = _make_attempt(pid_p, 1, 1700000300000)
+	await _drain()
+	check("silent drain leaves the record pending",
+		_attempt_state(att_probe) == AttemptStore.SYNC_PENDING)
+	check("queue marks itself unreachable after a silent drain",
+		bool(SyncQueue._unreachable))
+	# The record is inside its retry cooldown, so an ordinary drain would
+	# skip it - the probe-forced drain below is what bypasses that. (Asked
+	# of the store directly: a full ordinary drain here would also offer
+	# other students' records and legitimately clear the unreachable flag.)
+	check("the failed offer started the record's cooldown",
+		not AttemptStore.is_due_for_retry(att_probe, SyncQueue.RETRY_COOLDOWN_MS))
+	_install_responder(func(_id, _h): return {"status": 200, "ok": true,
+		"data": {"results": [{"status": "stored"}]}})
+	# The periodic tick probes, the fake server answers, and the forced
+	# drain uploads despite the cooldown. The throttle clock is reset
+	# first: this run takes minutes, and the queue's real 60s timer may
+	# already have spent an escalation earlier in the run.
+	SyncQueue._last_probe_force_ms = 0
+	await SyncQueue._on_periodic_retry()
+	# sync_finished, not just idle frames: the forced drain is kicked
+	# deferred, and idle polling can exit in the gap before it starts.
+	await SyncQueue.sync_finished
+	await _wait_idle()
+	var probed: bool = false
+	for r in _requests:
+		if str((r as Dictionary).get("url", "")).ends_with("/v1/healthz"):
+			probed = true
+	check("the periodic tick probed the health route", probed)
+	check("reconnect forced the upload with nothing pressed",
+		_attempt_state(att_probe) == AttemptStore.SYNC_SYNCED)
+
+	# --- (2) dead-credential recovery for an open-registered student ---
+	var created_c: Dictionary = Profiles.create_profile("Recover Tester", "Grade 9", "RecSec")
+	var pid_c: String = str(created_c.get("id", ""))
+	check("recovery student created", not pid_c.is_empty())
+	Profiles.store_credential(pid_c, "credential-DEADC")
+	var entry_c: Dictionary = Profiles._entry_mutable(pid_c)
+	var enr_c: Dictionary = entry_c.get("enrollment", {}) as Dictionary
+	enr_c["student_id"] = 424242
+	enr_c["class_code"] = ""
+	enr_c["roster_ref"] = pid_c
+	entry_c["enrollment"] = enr_c
+	Profiles._write_index()
+	Profiles.switch_to(pid_c)
+
+	# A genuine per-record refusal first: permanent, must never resurrect.
+	_install_responder(func(_id, _h): return {"status": 422, "ok": false,
+		"data": {"results": [{"status": "rejected", "code": "VALIDATION_FAILED",
+			"detail": "bad record"}]}})
+	var att_perm: String = _make_attempt(pid_c, 1, 1700000400000)
+	await _drain()
+	check("validation refusal is failed-permanent",
+		_attempt_state(att_perm) == AttemptStore.SYNC_FAILED
+		and str(AttemptStore.record_by_id(att_perm).get("sync_failure_kind", "")) == "permanent")
+
+	# The credential dies: records quarantine as credential_dead, the dead
+	# value is forgotten, and a fresh open re-registration is queued.
+	_install_responder(_dead_c_responder)
+	var att_dead: String = _make_attempt(pid_c, 1, 1700000410000)
+	var att_dead2: String = _make_attempt(pid_c, 1, 1700000420000)
+	await _drain()
+	check("dead-credential record failed as credential_dead",
+		_attempt_state(att_dead) == AttemptStore.SYNC_FAILED
+		and str(AttemptStore.record_by_id(att_dead).get("sync_failure_kind", "")) == "credential_dead")
+	check("second record quarantined as credential_dead",
+		_attempt_state(att_dead2) == AttemptStore.SYNC_FAILED
+		and str(AttemptStore.record_by_id(att_dead2).get("sync_failure_kind", "")) == "credential_dead")
+	check("dead credential forgotten", Profiles.credential_for(pid_c).is_empty())
+	check("open re-registration queued for recovery",
+		not Profiles.pending_registration_for(pid_c).is_empty()
+		and str(Profiles.pending_registration_for(pid_c).get("type", "")) == "open")
+
+	# Re-registration outcome simulated by storing the fresh credential the
+	# server would have issued; the next drain promotes and uploads.
+	Profiles.store_credential(pid_c, "credential-NEWC")
+	_install_responder(func(_id, _h): return {"status": 200, "ok": true,
+		"data": {"results": [{"status": "stored"}]}})
+	await _drain()
+	check("quarantined record uploads after recovery",
+		_attempt_state(att_dead) == AttemptStore.SYNC_SYNCED)
+	check("second quarantined record uploads after recovery",
+		_attempt_state(att_dead2) == AttemptStore.SYNC_SYNCED)
+	check("failure kind cleared on sync",
+		str(AttemptStore.record_by_id(att_dead).get("sync_failure_kind", "")).is_empty())
+	check("permanent refusal stays failed after recovery",
+		_attempt_state(att_perm) == AttemptStore.SYNC_FAILED)
+	Profiles.logout()
+
+
+## Dead-credential answer for the recovery scenario's student C; every
+## other credential stores normally. Named (not a lambda) because a
+## multi-line ternary return does not parse inside a Callable literal.
+func _dead_c_responder(_attempt_id: String, headers: Dictionary) -> Dictionary:
+	if str(headers.get("X-Device-Credential", "")) == "credential-DEADC":
+		return {"status": 401, "ok": false,
+			"data": {"error": {"code": "ENROLLMENT_REQUIRED", "detail": "required"}}}
+	return {"status": 200, "ok": true,
+		"data": {"results": [{"status": "stored"}]}}
+
+
+## Responder variants for the connectivity-event scenarios. The probe
+## arrives at the fake transport with an empty attempt_id; record uploads
+## carry the real one. Named functions, not lambdas (see _dead_c_responder).
+func _health_down_responder(attempt_id: String, _headers: Dictionary) -> Dictionary:
+	if attempt_id.is_empty():
+		return {"status": 0, "ok": false, "reason": "the server could not be reached"}
+	return {"status": 200, "ok": true,
+		"data": {"results": [{"status": "stored"}]}}
+
+
+func _health_500_responder(attempt_id: String, _headers: Dictionary) -> Dictionary:
+	if attempt_id.is_empty():
+		return {"status": 500, "ok": false,
+			"data": {"error": {"code": "INTERNAL", "detail": "boom"}}}
+	return {"status": 200, "ok": true,
+		"data": {"results": [{"status": "stored"}]}}
+
+
+func _stored_responder(_attempt_id: String, _headers: Dictionary) -> Dictionary:
+	return {"status": 200, "ok": true,
+		"data": {"results": [{"status": "stored"}]}}
+
+
+## The event-driven reconnect path (Android NetworkCallback in the real
+## build; called directly here): an available-edge must probe and force a
+## drain immediately, a failed probe must force nothing, rapid toggles
+## must not duplicate uploads, genuine server errors must keep their
+## backoff on the non-event path, and an unenrolled student's records must
+## never be offered before registration confirms.
+func _test_connectivity_event_sync() -> void:
+	print("[10] connectivity events trigger immediate sync")
+	SaveStore.set_setting("server_base_url", "http://127.0.0.1:8787")
+	SaveStore.save_settings()
+	if SyncQueue._periodic_timer != null:
+		SyncQueue._periodic_timer.stop()
+	await _wait_idle()
+	# Earlier sections left pending registrations behind; a forced drain
+	# would spend a real 20s HTTP timeout on each one (nothing listens on
+	# the loopback port), letting this scenario's cooldowns expire
+	# mid-test. They are not under test here - clear them.
+	for p in Profiles.all_profiles():
+		var pid_x: String = str((p as Dictionary).get("id", ""))
+		if not pid_x.is_empty() and not Profiles.is_enrolled(pid_x):
+			Profiles.clear_pending_registration(pid_x)
+		# Queued logout revocations get the same treatment: forced drains
+		# retry them over real HTTP first, 20s a pop against a dead port.
+		var entry_x: Dictionary = Profiles._entry_mutable(pid_x)
+		if entry_x.has("pending_revocation"):
+			entry_x.erase("pending_revocation")
+			Profiles._write_index()
+
+	var created_e: Dictionary = Profiles.create_profile("Event Tester", "Grade 9", "EventSec")
+	var pid_e: String = str(created_e.get("id", ""))
+	check("event student created", not pid_e.is_empty())
+	Profiles.store_credential(pid_e, "credential-EVENT")
+	var created_f: Dictionary = Profiles.create_profile("Event Peer", "Grade 9", "EventSec")
+	var pid_f: String = str(created_f.get("id", ""))
+	Profiles.store_credential(pid_f, "credential-EVENT2")
+
+	# Both records fail transport once: pending, inside cooldown, queue
+	# marked unreachable - the classic "just got back online" backlog.
+	_install_responder(func(_id, _h): return {"status": 0, "ok": false,
+		"reason": "the server could not be reached"})
+	var att_e: String = _make_attempt(pid_e, 1, 1700000500000)
+	var att_f: String = _make_attempt(pid_f, 1, 1700000501000)
+	await _drain()
+	check("both records pending after the silent drain",
+		_attempt_state(att_e) == AttemptStore.SYNC_PENDING
+		and _attempt_state(att_f) == AttemptStore.SYNC_PENDING)
+
+	# (A) The connectivity edge: probe immediately, upload without waiting
+	# for any timer (the periodic timer is stopped for this whole run).
+	_install_responder(_stored_responder)
+	SyncQueue._last_network_available = false
+	var t_event: int = Time.get_ticks_msec()
+	SyncQueue._on_connectivity_available()
+	await SyncQueue.sync_finished
+	await _wait_idle()
+	var t_end: int = Time.get_ticks_msec()
+	var probe_tick: int = -1
+	var upload_tick: int = -1
+	for r in _requests:
+		var rd: Dictionary = r as Dictionary
+		if str(rd.get("url", "")).ends_with("/v1/healthz"):
+			probe_tick = int(rd.get("tick_msec", -1))
+		if str(rd.get("attempt_id", "")) == att_e:
+			upload_tick = int(rd.get("tick_msec", -1))
+	print("MEASURE event_to_probe_ms=", (probe_tick - t_event) if probe_tick >= 0 else -1,
+		" event_to_upload_ms=", (upload_tick - t_event) if upload_tick >= 0 else -1,
+		" event_to_synced_ms=", t_end - t_event,
+		" (simulated transport, headless frames)")
+	check("connectivity event probed the health route immediately",
+		probe_tick >= t_event and probe_tick - t_event < 3000)
+	check("event forced both uploads despite cooldowns",
+		_attempt_state(att_e) == AttemptStore.SYNC_SYNCED
+		and _attempt_state(att_f) == AttemptStore.SYNC_SYNCED)
+	check("each record uploaded under its own credential",
+		_count_requests_with("credential-EVENT") == 1
+		and _count_requests_with("credential-EVENT2") == 1)
+
+	# (B) Wi-Fi associated but no internet: the probe fails, nothing is
+	# offered, the record keeps its cooldown and its backoff.
+	_install_responder(func(_id, _h): return {"status": 0, "ok": false,
+		"reason": "the server could not be reached"})
+	var att_e2: String = _make_attempt(pid_e, 1, 1700000510000)
+	await _drain()
+	var attempts_before: int = int(AttemptStore.record_by_id(att_e2).get("sync_attempts", 0))
+	_install_responder(_health_down_responder)
+	SyncQueue._last_network_available = false
+	SyncQueue._on_connectivity_available()
+	await SyncQueue.sync_finished
+	await _wait_idle()
+	check("failed probe offered no upload",
+		_attempt_state(att_e2) == AttemptStore.SYNC_PENDING
+		and not _request_attempts().has(att_e2)
+		and int(AttemptStore.record_by_id(att_e2).get("sync_attempts", 0)) == attempts_before)
+
+	# (C) Internet fine, backend answering 500s: still no forced upload,
+	# and the NEXT connectivity edge (backend recovered) syncs it.
+	_install_responder(_health_500_responder)
+	SyncQueue._last_network_available = false
+	SyncQueue._on_connectivity_available()
+	await SyncQueue.sync_finished
+	await _wait_idle()
+	check("backend-down probe offered no upload",
+		_attempt_state(att_e2) == AttemptStore.SYNC_PENDING
+		and not _request_attempts().has(att_e2))
+	_install_responder(_stored_responder)
+	SyncQueue._last_network_available = false
+	SyncQueue._on_connectivity_available()
+	await SyncQueue.sync_finished
+	await _wait_idle()
+	check("the next connectivity edge syncs after backend recovery",
+		_attempt_state(att_e2) == AttemptStore.SYNC_SYNCED)
+
+	# (D) Rapid toggles: three edges in a row, exactly one upload.
+	_install_responder(_stored_responder)
+	var att_e3: String = _make_attempt(pid_e, 1, 1700000520000)
+	SyncQueue._last_network_available = false
+	SyncQueue._on_connectivity_available()
+	SyncQueue._last_network_available = false
+	SyncQueue._on_connectivity_available()
+	SyncQueue._last_network_available = false
+	SyncQueue._on_connectivity_available()
+	# One signal wait only: the rerun drain emits a second sync_finished,
+	# which a second await here could miss entirely and hang the run.
+	# _wait_idle polls _running, which covers the rerun drain.
+	await SyncQueue.sync_finished
+	await _wait_idle()
+	check("rapid reconnect events uploaded the record exactly once",
+		_request_attempts().count(att_e3) == 1
+		and _attempt_state(att_e3) == AttemptStore.SYNC_SYNCED)
+	check("no overlapping requests during the toggle storm", _max_inflight == 1)
+
+	# (E) Foreground return with the queue unreachable: probe and sync.
+	_install_responder(func(_id, _h): return {"status": 0, "ok": false,
+		"reason": "the server could not be reached"})
+	var att_e4: String = _make_attempt(pid_e, 1, 1700000530000)
+	await _drain()
+	_install_responder(_stored_responder)
+	SyncQueue._unreachable = true
+	SyncQueue._last_probe_force_ms = 0
+	SyncQueue._notification(NOTIFICATION_APPLICATION_RESUMED)
+	await SyncQueue.sync_finished
+	await _wait_idle()
+	check("foreground return recovered and synced",
+		_attempt_state(att_e4) == AttemptStore.SYNC_SYNCED)
+
+	# (F) Genuine server errors keep their backoff on the ordinary path:
+	# one forced offer from the edge, then cooldown applies again.
+	_install_responder(func(_id, _h): return {"status": 500, "ok": false,
+		"data": {"error": {"code": "INTERNAL", "detail": "boom"}}})
+	var att_e5: String = _make_attempt(pid_e, 1, 1700000540000)
+	SyncQueue._last_network_available = false
+	SyncQueue._on_connectivity_available()
+	await SyncQueue.sync_finished
+	await _wait_idle()
+	var attempts_after_edge: int = int(AttemptStore.record_by_id(att_e5).get("sync_attempts", 0))
+	check("server error left the record pending after one offer",
+		_attempt_state(att_e5) == AttemptStore.SYNC_PENDING and attempts_after_edge == 1)
+	SyncQueue.sync_now(false)
+	await SyncQueue.sync_finished
+	await _wait_idle()
+	check("ordinary path still honours the server-error cooldown",
+		int(AttemptStore.record_by_id(att_e5).get("sync_attempts", 0)) == attempts_after_edge)
+
+	# (G) Registration gates records: an unenrolled student's local-only
+	# record is never offered by a connectivity event, however eager.
+	var created_g: Dictionary = Profiles.create_profile("Offline Tester", "Grade 9", "OffSec")
+	var pid_g: String = str(created_g.get("id", ""))
+	Profiles.set_pending_open_registration(pid_g, "Offline Tester", "Grade 9", "OffSec", "135790")
+	var att_g: String = _make_attempt(pid_g, 1, 1700000550000, AttemptStore.SYNC_LOCAL_ONLY)
+	_install_responder(_stored_responder)
+	SyncQueue._last_network_available = false
+	SyncQueue._on_connectivity_available()
+	await SyncQueue.sync_finished
+	await _wait_idle()
+	check("unenrolled student's record was not offered on reconnect",
+		_attempt_state(att_g) == AttemptStore.SYNC_LOCAL_ONLY
+		and not _request_attempts().has(att_g))
 	Profiles.logout()
 
 

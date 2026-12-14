@@ -96,7 +96,7 @@ Compare against them before blaming a cleanup or a fix:
 
 | Gate | Baseline result | Nature |
 |---|---|---|
-| `--input-diag` | 165 checks, 2 failures | The START press reaches `concept_day` where the harness expects `student_info` - the harness encodes the older login flow |
+| `--input-diag` | 165 checks, 0 failures (2026-12-14) | Previously 2 failures: the harness encoded the older login flow (START reaches `concept_day` where it expected `student_info`). Updated since; a failure here is now a new regression |
 | `content_source_audit` | exit 2, `DOCX not found` | The combined source DOCX is not in this checkout; when present it must be at the repo root (or `documents/client_specs/` on older layouts) |
 | `localization_arity_test` | 1 failure | `scenes/sim_second/sim_second.gd` supplies 4 values to `fma_run_row` / `trials_correct`, which have 1 placeholder |
 | `apk_audit_test` | 2 failures, 6 skipped | Asserts against an existing APK candidate that predates current content (`questions=150` not found) |

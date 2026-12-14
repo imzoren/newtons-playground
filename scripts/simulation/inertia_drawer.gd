@@ -116,12 +116,54 @@ var _passenger: Control
 
 ## Last cabin geometry handed to `_cabin`, so an unmoved bus does not repaint it.
 var _cabin_sig: PackedFloat64Array = PackedFloat64Array()
+## Last drawer-redraw signature (see `request_redraw`).
+var _draw_sig: PackedFloat64Array = PackedFloat64Array()
 ## Last bus pose pushed to the artwork. Repainting is skipped while it is
 ## unchanged - a parked bus was re-tessellating its whole drawing every tick.
 var _bus_sig: PackedFloat64Array = PackedFloat64Array()
 
 ## Deterministic scenery seed, so the skyline does not reshuffle on resize.
 const SCENERY_SEED := 20240930
+
+## Baked static scenery (see `_bake_scenery`): the sky, both skyline layers,
+## trees, road base and vignette are painted ONCE into offscreen textures
+## per layout and blitted per frame, instead of re-tessellating ~450
+## CanvasItem primitives every frame. Null until the first bake lands;
+## `_draw` falls back to the direct painters meanwhile. Clouds, dashes,
+## distance ticks, landmarks and the actors stay dynamic - they scroll or
+## move by design. Pixel-identical by construction: the baker calls the
+## same LabScenery painters with travel = 0, and the blit offsets reuse
+## the painters' own travel formulas.
+const SceneryBakePainterScript := preload("res://scripts/ui/scenery_bake_painter.gd")
+var _tex_sky: Texture2D = null
+var _tex_skyline_far: Texture2D = null
+var _tex_skyline_near: Texture2D = null
+var _tex_trees: Texture2D = null
+var _tex_road: Texture2D = null
+var _tex_vignette: Texture2D = null
+## Baked metre-tick strip (world-anchored; see mode 6 in the bake painter)
+## and one baked cloud sprite (mode 7). The tick labels were shaped every
+## frame by `draw_string`; clouds were 12 circles -- both are texture blits
+## now, with the live painters as fallback.
+var _tex_ticks: Texture2D = null
+var _tex_cloud: Texture2D = null
+var _bake_key: String = ""
+var _baking: bool = false
+
+## Baked bus body (see `_bake_bus_body`): the vehicle body + cabin glass are
+## static within the bus control except for wheel rotation and the
+## moving/braking lamps, so on low-end devices the body is painted ONCE into
+## a texture and blitted, while the live `_bus` control drops to
+## wheels-only. Null until a bake validates; the live full vehicle is the
+## fallback. Re-baked only on layout keys and moving/braking edges.
+var _tex_bus_body: Texture2D = null
+var _bus_body_texrect: TextureRect = null
+var _bus_bake_key: String = ""
+var _bus_baking: bool = false
+var _bus_vp: SubViewport = null
+## Bake viewports currently hosted on the tree root (see `_bake_scenery`),
+## so they can be freed if this drawer exits mid-bake.
+var _bake_vps: Array = []
 
 ## The shared renderer lays a bus out inside its own control as:
 ##   body width   = size.x * 0.86
@@ -143,6 +185,16 @@ const ART_WHEEL_BOTTOM_FRAC := 1.0044
 ## about 24% too tall, which put the rider's shoes down at the wheel line.
 const ART_DRAWN_H_FRAC := 0.62
 
+func _exit_tree() -> void:
+	for vp in _bake_vps:
+		if is_instance_valid(vp):
+			vp.queue_free()
+	_bake_vps.clear()
+	if is_instance_valid(_bus_vp):
+		_bus_vp.queue_free()
+	_bus_vp = null
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# Draw order is the whole trick, and it is the same order the Discussion page
@@ -153,6 +205,16 @@ func _ready() -> void:
 	# head and shoulders showing above the body line. That was a workaround for
 	# having no interior to stand in; with the shared cabin there is a floor, so
 	# they can be drawn properly inside it instead of poking out of a solid bus.
+	# Baked body layer, BELOW the live bus (which becomes wheels-only once
+	# the bake lands) and below the cabin, so layering matches the live
+	# vehicle: body, then wheels over the skirt, then cabin, then rider.
+	_bus_body_texrect = TextureRect.new()
+	_bus_body_texrect.name = "BusBodyTex"
+	_bus_body_texrect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bus_body_texrect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bus_body_texrect.stretch_mode = TextureRect.STRETCH_SCALE
+	_bus_body_texrect.visible = false
+	add_child(_bus_body_texrect)
 	_bus = preload("res://scripts/ui/vehicle_renderer.gd").new()
 	_bus.set("kind", "bus")
 	_bus.name = "BusArt"
@@ -175,22 +237,77 @@ func _ready() -> void:
 	# Placement is a layout step, not a painting step - see `refresh_layout`.
 	resized.connect(refresh_layout)
 
+## Queue a repaint only when something this node paints actually changed.
+##
+## `_push_to_drawer` runs every physics tick, including a bus stopped at the
+## barrier during which the camera, the road, the ticks and the baked
+## scenery are all pixel-identical frame to frame. Repainting anyway
+## re-tessellates the dynamic remainder (clouds, dashes, tick labels,
+## landmark tags) sixty times a second for nothing - measured at ~73% of a
+## core on the render thread with the bus parked. The signature covers
+## everything `_draw` reads: layout, camera, zoom, and the chevron's
+## speed/position. The bus, cabin and rider are child Controls with their
+## own signatures, so their motion does not need to be repeated here.
+func request_redraw() -> void:
+	var sig := PackedFloat64Array([
+		size.x, size.y, road_y_px,
+		roundf(cam_x_m * 200.0), roundf(zoom * 1000.0),
+		roundf(bus_speed_m_s * 100.0), roundf(bus_x_m * 100.0),
+		roundf(px_per_m * 10.0)])
+	if sig != _draw_sig:
+		_draw_sig = sig
+		queue_redraw()
+
+
 func _draw() -> void:
 	var sz: Vector2 = size
 	if sz.x <= 0.0 or sz.y <= 0.0 or road_y_px <= 0.0:
 		# The lab has not laid the road out yet. Painting nothing beats painting
 		# a road in the wrong place.
 		return
-	_draw_sky(sz)
-	_draw_skyline(sz)
-	_draw_trees(sz)
-	_draw_verge(sz)
-	_draw_road(sz)
+	# Static layers blit from their baked textures when ready (see
+	# `_bake_scenery`); every fallback below is the original painter call,
+	# so a not-yet-baked frame looks exactly as it always did. Clouds,
+	# dashes, ticks, landmarks and the chevron stay dynamic in all cases.
+	if _tex_sky != null:
+		draw_texture(_tex_sky, Vector2.ZERO)
+		_cloud(sz, 0.18, 0.86, 0.10)
+		_cloud(sz, 0.52, 1.15, 0.16)
+		_cloud(sz, 0.78, 0.95, 0.12)
+	else:
+		_draw_sky(sz)
+	if _tex_skyline_far != null and _tex_skyline_near != null:
+		var travel: float = _cam_px()
+		var off_far: float = fposmod(travel * 0.055, 45.5)
+		var off_near: float = fposmod(travel * 0.115, 59.5)
+		draw_texture_rect_region(_tex_skyline_far,
+			Rect2(off_far, 0.0, sz.x, sz.y), Rect2(0.0, 0.0, sz.x, sz.y))
+		draw_texture_rect_region(_tex_skyline_near,
+			Rect2(off_near, 0.0, sz.x, sz.y), Rect2(0.0, 0.0, sz.x, sz.y))
+	else:
+		_draw_skyline(sz)
+	if _tex_trees != null:
+		var off_trees: float = fposmod(_cam_px() * 0.42, 238.0)
+		draw_texture_rect_region(_tex_trees,
+			Rect2(off_trees, 0.0, sz.x, sz.y), Rect2(0.0, 0.0, sz.x, sz.y))
+	else:
+		_draw_trees(sz)
+	if _tex_road != null:
+		draw_texture(_tex_road, Vector2.ZERO)
+		LabScenery.dash_line(self, sz, road_y_px, _cam_px(), _view_ppm(),
+			LabScenery.DASH_CENTRE, 5.0, 1.5, 1.0, Color(0.96, 0.96, 0.92, 0.72))
+		_draw_ticks(sz)
+	else:
+		_draw_verge(sz)
+		_draw_road(sz)
 	_draw_landmarks(sz)
 	_draw_direction_chevron(sz)
 	# A soft edge falloff separates the apparatus from the backdrop. The bus and
 	# rider are child Controls, so they still paint above this.
-	LabScenery.draw_stage_vignette(self, sz)
+	if _tex_vignette != null:
+		draw_texture(_tex_vignette, Vector2.ZERO)
+	else:
+		LabScenery.draw_stage_vignette(self, sz)
 
 ## Sizes and seats the bus and the rider.
 ##
@@ -215,6 +332,303 @@ func refresh_layout() -> void:
 		return
 	_place_bus(sz)
 	place_passenger(sz)
+	# Re-bake only when the stage geometry actually changed; this runs
+	# every physics tick via _push_to_drawer, so the check must be cheap.
+	var key: String = "%dx%d@%d" % [int(sz.x), int(sz.y), int(road_y_px)]
+	if key != _bake_key and not _baking:
+		_bake_key = key
+		call_deferred("_bake_scenery")
+	# Bus body bake key: control size ONLY. Motion lines and lamps are drawn
+	# live by the wheels-only pass, so the baked picture never depends on
+	# moving/braking state - re-baking on those edges cost ~200 ms of spike
+	# frames at every run start/stop on the low-end device (measured).
+	if _bus != null and is_instance_valid(_bus) and _bus.size.x > 10.0:
+		var bkey: String = "%dx%d" % [int(_bus.size.x), int(_bus.size.y)]
+		if bkey != _bus_bake_key and not _bus_baking:
+			_bus_bake_key = bkey
+			call_deferred("_bake_bus_body", bkey)
+
+
+## Renders each static layer once into a texture (see the vars above).
+## Runs offscreen in UPDATE_ONCE SubViewports, captures the result as a
+## plain ImageTexture, then frees the viewports - the textures are the
+## only per-layout cost, paid on resize/settle, never per frame.
+## Whether a captured layer is still just clear colour (the render had
+## not landed yet) or a partial first frame. Validation is deliberately
+## stricter than "any colour spread": on the PowerVR device the first
+## captures routinely contained only part of the layer (mountains
+## rasterised, gradient strips not yet), which reads as a broken sky.
+## A layer that never validates simply stays null and _draw falls back
+## to the direct painters for it - correct visuals, just unoptimised.
+func _bake_is_blank(img: Image, layer_name: String) -> bool:
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	if w < 16 or h < 16:
+		return true
+	if layer_name == "sky":
+		# Sky strips are blue overhead: B must clearly dominate R at two
+		# heights. One sample is not enough - a partial first capture can
+		# have its top strips rasterised while the rest is still clear
+		# colour, and that texture must never reach the screen.
+		for fy in [0.05, 0.25]:
+			var c: Color = img.get_pixel(int(w * 0.05), int(h * fy))
+			if not (c.b > c.r + 0.08 and c.a > 0.9):
+				return true
+		return false
+	if layer_name == "vignette":
+		# The vignette is edge bands over transparency: tinted corners,
+		# clear centre. Opaque clear colour fails the centre test,
+		# a fully transparent capture fails the corner test.
+		var corner: Color = img.get_pixel(maxi(1, int(w * 0.02)), maxi(1, int(h * 0.02)))
+		var mid: Color = img.get_pixel(int(w * 0.5), int(h * 0.5))
+		return not (corner.a > 0.05 and mid.a < 0.02)
+	if layer_name in ["skyline_far", "skyline_near", "trees"]:
+		# Horizon band must contain real content, not just clear pixels.
+		# Alpha alone is NOT sufficient evidence: an unrendered capture
+		# can come back as opaque clear colour (alpha 1 everywhere,
+		# zero colour spread) on the Compatibility renderer, which
+		# passed an alpha-only test and blitted a solid gray rectangle
+		# over the sky. Real content has both alpha hits AND spread
+		# (building/tree colour against transparent background).
+		var hits: int = 0
+		var lo: float = 1.0
+		var hi: float = 0.0
+		# Buildings sit just ABOVE the horizon (road_y - 5.5% of height,
+		# i.e. fy ~0.59-0.64 on the lab stage) and tree canopies span
+		# fy ~0.45-0.68, so the sample band must straddle that zone -
+		# sampling at fy 0.65-0.75 looks below both and finds nothing.
+		for fy in [0.5, 0.57, 0.64, 0.68]:
+			for fx in [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95]:
+				var c2: Color = img.get_pixel(int(w * fx), int(h * fy))
+				if c2.a > 0.02:
+					hits += 1
+				lo = minf(lo, minf(c2.r, minf(c2.g, c2.b)))
+				hi = maxf(hi, maxf(c2.r, maxf(c2.g, c2.b)))
+		return hits < 3 or hi - lo < 0.05
+	var lo: float = 1.0
+	var hi: float = 0.0
+	for fy in [0.05, 0.3, 0.55, 0.8]:
+		for fx in [0.05, 0.3, 0.55, 0.8]:
+			var c: Color = img.get_pixel(int(w * fx), int(h * fy))
+			lo = minf(lo, minf(c.r, minf(c.g, c.b)))
+			hi = maxf(hi, maxf(c.r, maxf(c.g, c.b)))
+	return hi - lo < 0.03
+
+
+func _bake_scenery() -> void:
+	if _baking:
+		return
+	# The headless dummy RenderingServer has no pixels to capture
+	# (get_image() returns null there) - the direct painters are the
+	# bake path's fallback everywhere, so headless simply never bakes.
+	if DisplayServer.get_name() == "headless":
+		return
+	var sz: Vector2 = size
+	if sz.x <= 10.0 or sz.y <= 10.0 or road_y_px <= 0.0:
+		return
+	_baking = true
+	var key: String = "%dx%d@%d" % [int(sz.x), int(sz.y), int(road_y_px)]
+	var layers: Array = [
+		["sky", 0, Vector2i(sz), false],
+		["skyline_far", 1, Vector2i(int(sz.x) + 160, int(sz.y)), true],
+		["skyline_near", 2, Vector2i(int(sz.x) + 160, int(sz.y)), true],
+		["trees", 3, Vector2i(int(sz.x) + 320, int(sz.y)), true],
+		# The road layer MUST be transparent above the road line: its
+		# canvas is the full stage, but the painter only paints verge +
+		# asphalt (below the line). Opaque here meant clear-colour gray
+		# blitted OVER the already-drawn sky - a solid gray sky on device.
+		["road", 4, Vector2i(sz), true],
+		["vignette", 5, Vector2i(sz), true],
+		["ticks", 6, Vector2i(int(61.0 * px_per_m) + 80, int(LabScenery.RULER_H)), true],
+		["cloud", 7, Vector2i(96, 64), true],
+	]
+	var built: Array = []
+	for entry in layers:
+		var vp := SubViewport.new()
+		vp.size = entry[2]
+		vp.transparent_bg = bool(entry[3])
+		vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+		vp.disable_3d = true
+		var painter: Control = SceneryBakePainterScript.new()
+		painter.set("mode", int(entry[1]))
+		painter.set("road_y_px", road_y_px)
+		painter.set("strip_ppm", px_per_m)
+		painter.size = Vector2(entry[2])
+		vp.add_child(painter)
+		# Hosted on the tree root, NOT under this drawer: the stage is a
+		# nested, clipped container, and a SubViewport hosted inside it
+		# does not render its canvas on the Compatibility/Android path
+		# (captures came back as opaque clear colour - see
+		# `_bake_is_blank`). The root window is the standard host; the
+		# viewports are freed as soon as the bake finishes, and
+		# `_exit_tree` frees any stragglers if the learner leaves first.
+		get_tree().root.add_child(vp)
+		_bake_vps.append(vp)
+		# UPDATE_ALWAYS while capturing: on the Vulkan-backed device the
+		# first UPDATE_ONCE render can lag several presented frames
+		# (shader compilation on the render thread), and capturing on
+		# frame_post_draw alone raced it and read back clear colour for
+		# the heavier layers. Continuous updates during the brief bake
+		# window make the capture deterministic; viewports are freed
+		# immediately afterwards, so nothing renders continuously.
+		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		built.append([str(entry[0]), vp])
+	# frame_post_draw, not process_frame: the signal fires after the
+	# frame (including these UPDATE_ONCE viewports) has actually rendered.
+	# Capturing on process_frame raced the first render and produced
+	# clear-colour textures for the heavier layers on device. The first
+	# render on a cold device also pays shader compilation, so settle
+	# longer before the first capture; the per-layer validation below
+	# retries with redraws if a capture still comes back partial.
+	for settle in 4:
+		await RenderingServer.frame_post_draw
+	var still_current: bool = key == "%dx%d@%d" % [int(size.x), int(size.y), int(road_y_px)]
+	for pair in built:
+		var vp2: SubViewport = pair[1]
+		if still_current:
+			# Self-validating capture: on a cold device the first
+			# UPDATE_ONCE render can lag the frame_post_draw awaits
+			# (shader compilation on the render thread), yielding the
+			# clear colour. Re-dirty the painter and recapture up to
+			# two more times; a still-blank layer simply stays null
+			# and _draw falls back to the direct painters for it.
+			var img: Image = null
+			for attempt in 4:
+				img = vp2.get_texture().get_image()
+				if img != null and not _bake_is_blank(img, str(pair[0])):
+					break
+				var painter2: Control = vp2.get_child(0) as Control
+				if painter2 != null:
+					painter2.queue_redraw()
+				await RenderingServer.frame_post_draw
+				await RenderingServer.frame_post_draw
+				await RenderingServer.frame_post_draw
+			if img == null or _bake_is_blank(img, str(pair[0])):
+				vp2.queue_free()
+				continue
+			var tex: Texture2D = ImageTexture.create_from_image(img)
+			match str(pair[0]):
+				"sky":
+					_tex_sky = tex
+				"skyline_far":
+					_tex_skyline_far = tex
+				"skyline_near":
+					_tex_skyline_near = tex
+				"trees":
+					_tex_trees = tex
+				"road":
+					_tex_road = tex
+				"vignette":
+					_tex_vignette = tex
+				"ticks":
+					_tex_ticks = tex
+				"cloud":
+					_tex_cloud = tex
+		vp2.queue_free()
+		_bake_vps.erase(vp2)
+	_baking = false
+	if still_current:
+		queue_redraw()
+
+## Paints the bus body (no wheels) once into a texture at the bus control's
+## size, for the moving/braking state in `key`. Root-hosted viewport and
+## validated capture, same rules as `_bake_scenery`; on any failure the live
+## full vehicle keeps drawing (`wheels_only` stays off). The wheels remain
+## live on `_bus` (wheels-only), so rotation stays smooth; the cabin and
+## passenger above are untouched.
+func _bake_bus_body(key: String) -> void:
+	if _bus_baking:
+		return
+	if DisplayServer.get_name() == "headless":
+		return
+	if _bus == null or not is_instance_valid(_bus) or _bus.size.x <= 10.0:
+		return
+	_bus_baking = true
+	var vp := SubViewport.new()
+	vp.size = Vector2i(int(_bus.size.x), int(_bus.size.y))
+	vp.transparent_bg = true
+	vp.disable_3d = true
+	var painter: Control = preload("res://scripts/ui/vehicle_renderer.gd").new()
+	painter.set("kind", "bus")
+	painter.set("omit_wheels", true)
+	# moving/braking stay false in the bake: those elements are drawn live
+	# by the wheels-only pass over the texture.
+	painter.set("physics_driven_wheels", true)
+	painter.set("_wheel_angle", 0.0)
+	painter.size = _bus.size
+	vp.add_child(painter)
+	# The cabin rides in the same bake (bus-local geometry: bus_x/bus_y are
+	# zero here, heights stay relative to the bus control's top edge - the
+	# contract in bus_cabin.gd), so the live cabin control can be hidden
+	# whenever the composite is on screen.
+	var body_w_b: float = _bus.size.x * ART_BODY_W_FRAC
+	var body_h_b: float = _bus.size.y * ART_DRAWN_H_FRAC
+	var bx_b: float = (_bus.size.x - body_w_b) * 0.5
+	var by_rel_b: float = (_bus.size.y - body_h_b) * 0.62
+	var hs_b: Dictionary = preload("res://scripts/ui/bus_cabin.gd").heights(body_h_b, by_rel_b)
+	var cabin_painter: Control = preload("res://scripts/ui/bus_cabin.gd").new()
+	cabin_painter.set("geom", {
+		"bus_x": 0.0, "bus_y": 0.0, "bx": bx_b, "body_w": body_w_b,
+		"glass_y": hs_b["glass_y"], "floor_y": hs_b["floor_y"],
+		"rail_y": hs_b["rail_y"]})
+	cabin_painter.size = _bus.size
+	vp.add_child(cabin_painter)
+	get_tree().root.add_child(vp)
+	_bus_vp = vp
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	for settle in 4:
+		await RenderingServer.frame_post_draw
+	if is_instance_valid(self) and is_instance_valid(_bus):
+		var still: bool = key == _bus_bake_key
+		var img: Image = null
+		for attempt in 3:
+			img = vp.get_texture().get_image()
+			if still and img != null and _bus_body_valid(img):
+				break
+			painter.queue_redraw()
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
+		if still and img != null and _bus_body_valid(img):
+			_tex_bus_body = ImageTexture.create_from_image(img)
+			if _bus_body_texrect != null:
+				_bus_body_texrect.texture = _tex_bus_body
+				_bus_body_texrect.visible = true
+			_bus.set("wheels_only", true)
+			if _cabin != null and is_instance_valid(_cabin):
+				_cabin.visible = false
+		else:
+			# Fall back to the fully live vehicle + cabin.
+			_tex_bus_body = null
+			if _bus_body_texrect != null:
+				_bus_body_texrect.visible = false
+			_bus.set("wheels_only", false)
+			if _cabin != null and is_instance_valid(_cabin):
+				_cabin.visible = true
+	if is_instance_valid(vp):
+		vp.queue_free()
+	_bus_vp = null
+	_bus_baking = false
+
+
+func _bus_body_valid(img: Image) -> bool:
+	if img == null:
+		return false
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	if w < 16 or h < 16:
+		return false
+	var hits: int = 0
+	var lo: float = 1.0
+	var hi: float = 0.0
+	for fy in [0.3, 0.45, 0.6, 0.75]:
+		for fx in [0.2, 0.35, 0.5, 0.65, 0.8]:
+			var c: Color = img.get_pixel(int(w * fx), int(h * fy))
+			if c.a > 0.5:
+				hits += 1
+			lo = minf(lo, minf(c.r, minf(c.g, c.b)))
+			hi = maxf(hi, maxf(c.r, maxf(c.g, c.b)))
+	return hits >= 4 and hi - lo > 0.1
+
 
 # ------------------------------------------------------------------ road
 
@@ -222,13 +636,38 @@ func refresh_layout() -> void:
 ##
 ## The markings are displaced by the shared follow camera, so they scroll
 ## because the camera moved - not because a timer advanced.
+## Metre ticks: blit from the baked strip when available (the strip is
+## world-anchored at zoom 1; the source window widens by 1/zoom so tick
+## positions stay exact at any camera zoom), else the live painter.
+func _draw_ticks(sz: Vector2) -> void:
+	if _tex_ticks != null:
+		var z: float = maxf(zoom, 0.05)
+		var src_x: float = cam_x_m * px_per_m
+		var src_w: float = sz.x / z
+		var dest_x: float = 0.0
+		if src_x < 0.0:
+			dest_x = -src_x * z
+			src_w += src_x
+			src_x = 0.0
+		var tw: float = float(_tex_ticks.get_width())
+		if src_x + src_w > tw:
+			src_w = tw - src_x
+		if src_w > 0.0:
+			draw_texture_rect_region(_tex_ticks,
+				Rect2(src_x, 0.0, src_w, float(_tex_ticks.get_height())),
+				Rect2(dest_x, road_y_px + 6.0, src_w * z,
+					float(_tex_ticks.get_height())))
+	else:
+		LabScenery.draw_distance_ticks(self, sz, road_y_px, _view_ppm(), 60.0, cam_x_m)
+
+
 func _draw_road(sz: Vector2) -> void:
 	LabScenery.draw_road(self, sz, road_y_px, _cam_px(), _view_ppm())
 	# The First Law stage is the only lab that never asked for the metre ruler.
 	# Without it the asphalt under the kerb had one dash line and then eighty
 	# pixels of nothing, and "START" floated in the void. The ruler is painted
 	# against the same camera the road uses, so its ticks are world positions.
-	LabScenery.draw_distance_ticks(self, sz, road_y_px, _view_ppm(), 60.0, cam_x_m)
+	_draw_ticks(sz)
 
 ## One line of dashes at `offset_m` below the surface, scrolled by the camera.
 func _dash(sz: Vector2, offset_m: float, width_px: float, dash_m: float,
@@ -252,6 +691,12 @@ func _cloud(sz: Vector2, at: float, scale_f: float, speed_f: float) -> void:
 	var base_y: float = road_y_px * 0.24
 	var x: float = fposmod(sz.x * at - _cam_px() * speed_f,
 		sz.x + 240.0) - 120.0
+	if _tex_cloud != null:
+		# Baked sprite (mode 7): anchor at canvas (32, 30), canvas 96x64.
+		draw_texture_rect(_tex_cloud,
+			Rect2(x - 32.0 * scale_f, base_y - 30.0 * scale_f,
+				96.0 * scale_f, 64.0 * scale_f), false)
+		return
 	var col := Color(1, 1, 1, 0.82)
 	draw_circle(Vector2(x, base_y), 17.0 * scale_f, col)
 	draw_circle(Vector2(x + 20.0 * scale_f, base_y - 7.0 * scale_f), 21.0 * scale_f, col)
@@ -366,9 +811,20 @@ func _place_bus(sz: Vector2) -> void:
 	_bus.set("physics_driven_wheels", true)
 	_bus.set("_wheel_angle", fposmod(bus_wheel_roll, TAU))
 	_bus.rotation = 0.0
-	var bus_sig := PackedFloat64Array([_bus.position.x, _bus.position.y,
-		_bus.size.x, _bus.size.y, fposmod(bus_wheel_roll, TAU),
-		float(absf(bus_speed_m_s) > 0.15), float(bus_braking), bus_suspension_m])
+	# Once the body bake has landed the live control only owes the wheels;
+	# the baked texture rides at exactly the bus control's transform.
+	_bus.set("wheels_only", _tex_bus_body != null)
+	if _bus_body_texrect != null:
+		_bus_body_texrect.size = _bus.size
+		_bus_body_texrect.position = _bus.position
+	# The signature deliberately EXCLUDES position and suspension: both are
+	# transforms on the bus control, applied by the renderer for free, and
+	# the body drawing is position-independent. Including them repainted the
+	# whole vehicle for every sub-pixel camera move. The wheel angle is
+	# quantized to ~0.05 rad steps - about a pixel at the tyre rim.
+	var bus_sig := PackedFloat64Array([_bus.size.x, _bus.size.y,
+		roundf(fposmod(bus_wheel_roll, TAU) / 0.05),
+		float(absf(bus_speed_m_s) > 0.15), float(bus_braking)])
 	if bus_sig != _bus_sig:
 		_bus_sig = bus_sig
 		_bus.queue_redraw()
@@ -426,11 +882,16 @@ func place_passenger(sz: Vector2) -> void:
 	# which on a 3.05 m bus is the ~0.95 m deck the collider also uses.
 	var floor_y: float = bus_y + float(hs["floor_y"])
 
-	if _cabin != null and is_instance_valid(_cabin):
+	if _cabin != null and is_instance_valid(_cabin) and _tex_bus_body == null:
 		# The cabin is six bars and a few dozen edges, and its geometry only
 		# changes when the bus actually moves. A signature keeps a stopped bus
-		# from repainting its interior sixty times a second.
-		var cabin_sig := PackedFloat64Array([bus_x, bus_y, bx, body_w,
+		# from repainting its interior sixty times a second. (Skipped while
+		# the baked composite carries the cabin.)
+		# Positions quantized to half-pixels: the cabin is drawn in the
+		# drawer's space, so sub-half-pixel camera drift between ticks
+		# must not repaint the interior every frame.
+		var cabin_sig := PackedFloat64Array([roundf(bus_x * 2.0) / 2.0,
+			roundf(bus_y * 2.0) / 2.0, bx, body_w,
 			float(hs["glass_y"]), float(hs["floor_y"]), float(hs["rail_y"])])
 		if cabin_sig != _cabin_sig:
 			_cabin_sig = cabin_sig
@@ -472,10 +933,18 @@ func place_passenger(sz: Vector2) -> void:
 	# as a constant faint twitch - which reads as the passenger never settling.
 	# The physics value is untouched; only its presentation is filtered.
 	_lean_accel = lerpf(_lean_accel, passenger_accel_m_s2, 0.12)
-	var a_eff: float = 0.0 if absf(_lean_accel) < 0.10 else _lean_accel
+	var a_eff: float = 0.0 if absf(_lean_accel) < 0.25 else _lean_accel
 	var lean: float = clampf(-a_eff * 0.075, -0.10, 0.45)
-	fig.set("lean", lean)
-	fig.set("brace", clampf(absf(a_eff) * 0.22, 0.0, 0.9))
+	# Presentation quanta: the figure re-tessellates ~90 primitives whenever
+	# a pose float changes by ANY amount, and the smoothed lean wiggles
+	# every tick from the raw accel measurement - on the low-end device
+	# that repaint was the single largest remaining frame cost during a
+	# run (measured: hiding the rider cut spike frames from ~130 ms to
+	# ~35-50 ms). Snapping to 0.01 rad / 0.05 brace steps is far below
+	# visibility at figure size and turns the repaint into an occasional
+	# event. Physics values are untouched; this is figure pose only.
+	fig.set("lean", snappedf(lean, 0.01))
+	fig.set("brace", snappedf(clampf(absf(a_eff) * 0.22, 0.0, 0.9), 0.05))
 	fig.set("recover", 0.0)
 	# A hand stays on the overhead rail. It spans the whole cabin, so it is
 	# reachable wherever the rider has slid to - the grip point is given in the

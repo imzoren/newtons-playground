@@ -48,6 +48,9 @@ const HARNESSES := {
 	"--verify-visuals": "res://scripts/qa/verify/visual_verify.gd",
 	"--camera-verify": "res://scripts/qa/verify/camera_verify.gd",
 	"--runtime-verify": "res://scripts/qa/verify/runtime_verify.gd",
+	# The SEE BADGE experience: every badge tile, the earned and locked boards,
+	# CLOSE, the Android Back path, and the proof that nothing is awarded.
+	"--badge-detail-verify": "res://scripts/qa/verify/badge_detail_verify.gd",
 	# The simulation sound design: real lab scenes, real dispatch logs, loop
 	# start/stop, impact classification, mute and persistence.
 	"--audio-verify": "res://scripts/qa/verify/audio_verify.gd",
@@ -55,10 +58,15 @@ const HARNESSES := {
 	"--profile-sync-live": "res://scripts/qa/verify/profile_sync_live.gd",
 	"--keystore-verify": "res://scripts/qa/verify/keystore_verify.gd",
 	"--capture-qa": "res://scripts/qa/capture/capture_qa.gd",
+	# The SEE BADGE interactive session: the real app, real navigation, real
+	# tile presses, and the required screenshots at 1280x720 and 800x480.
+	"--badge-session": "res://scripts/qa/capture/badge_session_capture.gd",
 	"--layout-check": "res://scripts/qa/verify/layout_check.gd",
 	# The question-visibility probe: the real question label and its size chain
 	# at each phone viewport (scripts/qa/probes/quiz_question_probe.gd).
 	"--quiz-question-probe": "res://scripts/qa/probes/quiz_question_probe.gd",
+		"--review-wrong-probe": "res://scripts/qa/probes/review_wrong_probe.gd",
+	"--review-wrong-probe2": "res://scripts/qa/probes/review_wrong_probe2.gd",
 	"--input-diag": "res://scripts/qa/verify/input_diag.gd",
 	# `--probe` used to point at `scripts/core/probe.gd`, which does not exist:
 	# the flag silently exited 2 with "could not load harness". It is now the
@@ -90,10 +98,19 @@ const HARNESSES := {
 	# viewport and the short stress frame.
 	"--game-ui-verify": "res://scripts/qa/verify/game_ui_verify.gd",
 	"--motion-record": "res://scripts/qa/probes/motion_record.gd",
+	"--vocab-voice-probe": "res://scripts/qa/probes/vocab_voice_probe.gd",
 	# Interaction abuse of every simulation screen: control sweep, transport
 	# cycles, rapid taps, Android Back, overlapping labs, reopen cycles, long
 	# runs, and an orphan/leak check (scripts/qa/stress/sim_stress.gd).
 	"--sim-stress": "res://scripts/qa/stress/sim_stress.gd",
+	# The simulation modals: the completion board, pause board and exit
+	# confirmation photographed and measured at five viewports, in both
+	# languages (scripts/qa/capture/sim_modal_capture.gd).
+	"--sim-modals": "res://scripts/qa/capture/sim_modal_capture.gd",
+	# The simulation CONTINUE navigation check: complete each Law, press the
+	# real CONTINUE button, prove the CHOICES hub (not SELECT A LAW) appears,
+	# and photograph before/after (scripts/qa/capture/sim_continue_capture.gd).
+	"--sim-continue-nav": "res://scripts/qa/capture/sim_continue_capture.gd",
 }
 
 ## The stability audit is matched by PREFIX rather than by exact flag, because

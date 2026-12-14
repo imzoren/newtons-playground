@@ -108,6 +108,33 @@ static func primary(text: String, k: float = 1.0, base: Color = Color(-1, -1, -1
 static func secondary(text: String, k: float = 1.0) -> Button:
 	return make("secondary", text, k)
 
+## A quiet, paper-faced action: white surface, hairline edge, dark text.
+##
+## Used where an action must stay reachable but must NOT compete with the
+## primary action beside it - a worked example that is not selected, RESET next
+## to START, a cargo counter that only adds or removes load. Solid navy for
+## every one of those made the control rail read as a wall of buttons with no
+## primary at all.
+static func quiet(text: String, k: float = 1.0) -> Button:
+	var b := make("primary", text, k)
+	var base: Color = ThemeFactory.COLORS["paper"]
+	var edge: Color = ThemeFactory.COLORS["paper_border"]
+	var ink: Color = ThemeFactory.COLORS["text_dark"]
+	for st in ["font_color", "font_color_hover", "font_color_pressed",
+			"font_focus_color"]:
+		b.add_theme_color_override(st, ink)
+	b.add_theme_stylebox_override("normal", _style(base, edge, SHADOW_IDLE))
+	b.add_theme_stylebox_override("hover",
+		_style(ThemeFactory.COLORS["blue_50"], ThemeFactory.COLORS["blue_200"], SHADOW_HOVER))
+	b.add_theme_stylebox_override("pressed",
+		_style(ThemeFactory.COLORS["peach_300"], edge, SHADOW_PRESSED))
+	b.add_theme_stylebox_override("focus",
+		_style(base, ThemeFactory.COLORS["cyan_500"], SHADOW_HOVER))
+	b.add_theme_stylebox_override("disabled",
+		_style(ThemeFactory.COLORS["peach_200"],
+			ThemeFactory.COLORS["peach_300"], "flat"))
+	return b
+
 static func danger(text: String, k: float = 1.0) -> Button:
 	return make("danger", text, k)
 

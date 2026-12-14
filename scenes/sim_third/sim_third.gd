@@ -170,6 +170,24 @@ var _hud_p: Label
 func sim_title() -> String:
 	return Localization.t("third_law_of_motion").to_upper()
 
+func guide_play_text() -> String:
+	return Localization.t("release")
+
+func transport_primary_text() -> String:
+	return Localization.t("release")
+
+func _on_play() -> void:
+	# PAUSED shows RESUME on this plate. Resume must continue the run; routing
+	# it to _on_release would return at once (release needs RUNNING) and the
+	# plate would look alive but do nothing.
+	if state == LabState.PAUSED:
+		super._on_play()
+		return
+	_on_release()
+
+func release_done() -> bool:
+	return _released
+
 func sim_objective() -> String:
 	return Localization.t("objective_third")
 
@@ -282,6 +300,8 @@ func _build_controls_panel(host: Control) -> void:
 func _build_controls_body(host: Control) -> void:
 	# The shared fixed plate already carries the EXPERIMENT CONTROLS title and
 	# pictogram, so the body begins with the first experiment control.
+	if not _compact_view:
+		control_group(host, Localization.t("experiment_setup"))
 
 	# Both masses are live-editable. A body that has not been created yet cannot
 	# be touched, so the sliders write the field and `_place_bodies` applies it;
@@ -311,6 +331,8 @@ func _build_controls_body(host: Control) -> void:
 	# First Law screen: a hold-to-push control is a trap on a touchscreen, and
 	# letting go mid-release would be the experiment being interrupted by the
 	# interface.
+	if not _compact_view:
+		control_group(host, Localization.t("experiment_actions"))
 	_release_btn = RefUI.sim_button(Localization.t("release"), "go", _k)
 	_release_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_release_btn.pressed.connect(_on_release)
@@ -364,6 +386,7 @@ func _place_bodies() -> void:
 		_cam.reset((LabUnits.u_to_m(_seat_a_u) + LabUnits.u_to_m(_seat_b_u)) * 0.5,
 			_stage.size.x, LabUnits.PX_PER_M, SPAN_M)
 	if is_instance_valid(_release_btn):
+		_release_btn.text = Localization.t("release")
 		_release_btn.disabled = false
 	settle_interpolation()
 	# Re-seating teleports the carts and zeroes their velocity. Changing the
@@ -411,6 +434,7 @@ func _on_release() -> void:
 	_sim_audio.spring_release(clampf(_spring_push / 10.0, 0.35, 1.0))
 	_released = true
 	if is_instance_valid(_release_btn):
+		_release_btn.text = Localization.t("done")
 		_release_btn.disabled = true
 
 # ------------------------------------------------------------------ physics

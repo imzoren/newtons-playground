@@ -67,6 +67,29 @@ static func filipino_id(text: String) -> String:
 	return ctx.finish().hex_encode().substr(0, 16)
 
 
+## The clip file for `text` recorded IN `lang` itself, or "" when there is
+## none. Unlike `clip_for`, an English request never falls back to a Filipino
+## clip here: the caller decides the language before any fallback, so the
+## right-language voice wins whenever both exist (e.g. the term
+## "Free-Body Diagram (FBD)": the EN clip is keyed by its speakable form
+## "Free-Body Diagram (F B D)", the TL clip by the raw form - an English
+## narration must use the EN clip, not the TL one).
+static func clip_for_language(text: String, lang: String) -> String:
+	_load()
+	var body := text.strip_edges()
+	if body.is_empty():
+		return ""
+	if VoiceText.is_filipino(lang):
+		var name := FILIPINO_PREFIX + filipino_id(body) + ".ogg"
+		if ResourceLoader.exists(CLIP_DIR + name):
+			return name
+		# Older entries may only be present in the manifest index.
+		return str(_index.get("tl|%s" % body, ""))
+	if lang.is_empty():
+		return ""
+	return str(_index.get("%s|%s" % [lang, body], ""))
+
+
 ## The clip file for `text` in `lang`, or "" when there is none.
 static func clip_for(text: String, lang: String) -> String:
 	_load()
@@ -77,11 +100,7 @@ static func clip_for(text: String, lang: String) -> String:
 	# exists. A fixed Tagalog target must never reach system TTS because a
 	# manifest string did not match, and it must never use an English clip.
 	if VoiceText.is_filipino(lang):
-		var name := FILIPINO_PREFIX + filipino_id(body) + ".ogg"
-		if ResourceLoader.exists(CLIP_DIR + name):
-			return name
-		# Older entries may only be present in the manifest index.
-		return str(_index.get("tl|%s" % body, ""))
+		return clip_for_language(body, lang)
 	var name := str(_index.get("%s|%s" % [lang, body], ""))
 	if not name.is_empty():
 		return name

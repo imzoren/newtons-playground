@@ -177,7 +177,7 @@ func _build() -> void:
 	_empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_empty_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_empty_label.add_theme_font_size_override("font_size", maxi(13, int(round(16.0 * k))))
+	TextScale.apply_to(_empty_label, "body", maxi(13, int(round(16.0 * k))))
 	_empty_label.add_theme_color_override("font_color", INK_DIM)
 	_empty_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_empty_label.visible = false
@@ -309,8 +309,7 @@ func _build_chrome() -> Control:
 	_pos_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_pos_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_pos_label.add_theme_font_override("font", ThemeFactory.font(&"bold"))
-	_pos_label.add_theme_font_size_override("font_size",
-		maxi(13, int(round(16.0 * k))))
+	TextScale.apply_to(_pos_label, "body", maxi(13, int(round(16.0 * k))))
 	_pos_label.add_theme_color_override("font_color", INK)
 	_pos_label.add_theme_constant_override("outline_size", 4)
 	_pos_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
@@ -386,7 +385,7 @@ func _labeled_nav_button(label: String, icon_path: String = "") -> Button:
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.text = label
 	b.add_theme_font_override("font", ThemeFactory.font(&"black"))
-	b.add_theme_font_size_override("font_size", maxi(12, int(round(15.0 * k))))
+	TextScale.apply_to(b, "button", maxi(12, int(round(15.0 * k))))
 	b.add_theme_constant_override("h_separation", int(maxf(6.0, 8.0 * k)))
 	if not icon_path.is_empty():
 		var tex: Texture2D = load(icon_path)

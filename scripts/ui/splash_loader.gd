@@ -108,8 +108,8 @@ func _layout() -> void:
 	# every display, but still goes through TextScale so the learner's text-size
 	# preference is honoured.
 	var base_px: int = int(clampf(size.y * 0.42, 13.0, 21.0))
+	TextScale.apply_to(_label, "body", base_px)
 	var fs: int = TextScale.px("body", base_px)
-	_label.add_theme_font_size_override("font_size", fs)
 	var font: Font = _label.get_theme_font("font")
 	_text_w = font.get_string_size(base_text + "...",
 		HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x

@@ -45,6 +45,7 @@ extends "res://scripts/simulation/simulation_base.gd"
 ## the real centripetal acceleration v^2 / r.
 
 const MotionStageScript := preload("res://scenes/sim_motion/motion_stage.gd")
+const ScenarioSelectorScript := preload("res://scripts/ui/scenario_selector.gd")
 const GRAVITY := 9.8
 
 ## The four activities, in the order the client document presents them.
@@ -84,8 +85,6 @@ const CART_FINISH_M := 15.0
 var _mode: int = Mode.CAR
 var _session_no: int = 4
 var _stage_draw: Control
-var _mode_buttons: Array[Button] = []
-var _panel_pause_btn: Button
 var _log_label: Label
 var _log: Array[String] = []
 ## The Car Motion load read-out. Rebuilt with the controls, updated in place
@@ -279,26 +278,24 @@ func _setup() -> void:
 	_push_stage()
 
 func _build_controls_panel(host: Control) -> void:
-	# Mode selector: four tabs, two per row, at touch size. The client's
-	# screenshots show the activity as a titled panel; this strip is the way to
-	# reach the other three designs the same document supplies.
+	# Activity selector: the same selectable cards the scenario panes use.
+	# Four half-width buttons could not hold titles like "Circular Motion" in a
+	# 152 px panel, and their only selected state was a faintly different label
+	# colour, so "which activity is on the stage" was a guess. A card list says
+	# it the same way on every laboratory screen: the open activity is filled
+	# with the law colour and carries a tick.
 	add_caption(host, "ACTIVITY")
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", int(6 * _k))
-	grid.add_theme_constant_override("v_separation", int(6 * _k))
-	host.add_child(grid)
-	_mode_buttons.clear()
 	var names := ["Car Motion", "Circular Motion", "Balanced Forces", "F = ma Cart"]
-	for i in 4:
-		var b: Button = GameButtons.secondary(names[i], _k * 0.9)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
-		b.pressed.connect(func() -> void: _request_mode(i))
-		if i == _mode:
-			b.add_theme_color_override("font_color", ThemeFactory.COLORS["blue_700"])
-		grid.add_child(b)
-		_mode_buttons.append(b)
+	var entries: Array = []
+	for n in names:
+		entries.append({"name": n})
+	var picker := ScenarioSelectorScript.new()
+	picker.name = "ActivitySelector"
+	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	picker.call("set_presets", entries)
+	picker.call("select_index", _mode)
+	picker.connect("scenario_selected", func(i: int) -> void: _request_mode(i))
+	host.add_child(picker)
 
 	add_section_line(host, names[_mode])
 	match _mode:
@@ -312,32 +309,6 @@ func _build_controls_panel(host: Control) -> void:
 			_build_car_controls(host)
 
 	add_transport(host)
-	_add_pause_button()
-
-## A PAUSE control in the panel, as the client mockups show Start / Pause /
-## Reset together. It drives the SAME pause state as the HUD's pause control;
-## there is still one `state`, so the two can never disagree.
-func _add_pause_button() -> void:
-	if not is_instance_valid(_play_btn):
-		return
-	var row: Node = _play_btn.get_parent()
-	if row == null:
-		return
-	_panel_pause_btn = GameButtons.secondary("Pause", _k)
-	_panel_pause_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_panel_pause_btn.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
-	_panel_pause_btn.disabled = state != LabState.RUNNING
-	_panel_pause_btn.pressed.connect(func() -> void:
-		if state == LabState.RUNNING:
-			pause_lab())
-	row.add_child(_panel_pause_btn)
-	if not lab_state_changed.is_connected(_on_lab_state_changed):
-		lab_state_changed.connect(_on_lab_state_changed)
-
-func _on_lab_state_changed(_s: LabState) -> void:
-	if is_instance_valid(_panel_pause_btn):
-		_panel_pause_btn.disabled = state != LabState.RUNNING
-		_panel_pause_btn.text = "Paused" if state == LabState.PAUSED else "Pause"
 
 func _build_car_controls(host: Control) -> void:
 	add_slider(host, "Applied Force", 0.0, 100.0, _car_force, 5.0, " N",

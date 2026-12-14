@@ -69,8 +69,15 @@ func _run() -> void:
 		["exact failing TL example", FAIL_TEXT, "tl", FAIL_ID],
 		["Tagalog vocabulary word", term, "tl", ""],
 		["Tagalog definition", definition, "tl", ""],
+		# A REAL screen text: the Inertia definition as the glossary shows it
+		# (terms.json s1_inertia). The sentence this case used before,
+		# "The tendency of an object to resist changes in its state of motion
+		# or rest.", is the second half of a bilingual LESSON line; no screen
+		# ever speaks it alone, so no clip exists for it by design - and the
+		# lesson line itself is covered by the corpus as a whole line.
 		["English definition",
-			"The tendency of an object to resist changes in its state of motion or rest.",
+			"The natural tendency of an object to resist any change in its "
+			+ "state of rest or uniform motion.",
 			"en", ""],
 	])
 

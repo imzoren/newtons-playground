@@ -15,12 +15,15 @@ hands-on physics laboratories, quizzes, lectures, progress tracking and badges.
 ## Table of contents
 
 - [Screenshots](#screenshots)
+- [Educational objectives](#educational-objectives)
 - [Key features](#key-features)
 - [Technologies](#technologies)
+- [Architecture](#architecture)
 - [Project structure](#project-structure)
 - [Installation and setup](#installation-and-setup)
 - [Development](#development)
 - [Testing](#testing)
+- [Pilot APK](#pilot-apk)
 - [License and attribution](#license-and-attribution)
 - [Project status](#project-status)
 
@@ -37,12 +40,29 @@ hands-on physics laboratories, quizzes, lectures, progress tracking and badges.
 | ![Free body diagram editor](docs/images/sim_fbd_cart_draw_forces.png) Free-body diagram editor | ![Independent FBD challenge](docs/images/sim_fbd_independent_challenge.png) Independent challenge |
 | ![Interaction check](docs/images/session_7_interaction_check.png) Session 7 Interaction Check | ![Filipino quiz](docs/images/26_quiz_tagalog.png) Filipino localization |
 
+## Educational objectives
+
+Newton's Playground teaches the Grade 9 Newton's Laws curriculum (eight sessions) by
+letting students see and cause the physics instead of only reading about it. Each session
+combines a short illustrated lecture, a vocabulary set with spoken English and Filipino
+pronunciation, a hands-on simulation lab, and a Progress Check quiz. The design goals are:
+
+- **Understand, don't memorise** - change a force, mass or friction value in a lab and
+  watch the motion (and the formula read-out) respond immediately.
+- **Bilingual from the start** - every lesson, term and quiz exists in English and Filipino,
+  with a consistent bundled teacher voice per language and fully offline narration.
+- **Work without a network** - a whole class can run the app airplane-mode; progress is
+  stored on the device and only ever uploads later, when a server is configured.
+- **Visible progress** - XP, session levels, badges and best scores make completion and
+  locks obvious to students and teachers without inventing new data.
+
 ## Key features
 
 - **Newton's Laws curriculum** - eight sessions for Grade 9, covering inertia, `F = ma`,
   action-reaction pairs, friction, balanced forces, circular motion and free-body diagrams.
 - **Nine physics simulation screens** - built on a shared lab contract
-  (`simulation_base.gd`): fixed-tick simulation, pause/resume, completion tracking.
+  (`simulation_base.gd`): fixed-tick simulation, pause/resume, completion tracking with a
+  completion modal whose CONTINUE action advances to the next session for all three laws.
   The labs include a playground of interactive experiments, the Third Law scenarios,
   and an interactive free-body-diagram editor with an independent challenge mode.
 - **Interactive controls** - forces, masses, friction and scenario selectors you can change
@@ -52,8 +72,9 @@ hands-on physics laboratories, quizzes, lectures, progress tracking and badges.
   word of the day.
 - **Student accounts** - multiple student profiles per device, a locally verified
   six-digit PIN, and credentials kept in a protected store.
-- **Progress and scores** - XP, unlocks, badges, per-session completion and assessment
-  history, persisted locally.
+- **Progress and scores** - XP, unlocks, badges (with an interactive badge-detail view),
+  per-session completion and assessment history, persisted locally. Students can edit their
+  profile (name, grade, section, avatar) from Settings.
 - **Offline-first** - every learning activity works with no connection. Finished attempts
   queue locally and upload later when a server is configured; nothing in the learning
   path waits for the network.
@@ -80,6 +101,71 @@ hands-on physics laboratories, quizzes, lectures, progress tracking and badges.
 
 The student app itself has **no runtime dependency on Node or Python** - it is a Godot
 application.
+
+## Architecture
+
+### Frontend (the student app)
+
+A single Godot 4.7.2 project. `scenes/` holds one folder per screen;
+`scripts/core/` holds the autoloads every screen shares (Router navigation,
+GameState/profiles, SaveStore persistence, sync queue, localisation).
+Simulations sit on a shared contract in `scripts/simulation/`
+(`simulation_base.gd`: fixed-tick physics, pause/resume, completion rules),
+with per-lab scenes on top. UI is composed from shared kits
+(`scripts/ui/`: RefKit/RefUI for the reference screens, AdventureHud plates
+for the learning-hub world, Popups for modals). The boot flow is
+splash -> opening -> student login/create -> Concept of the Day ->
+Select Laws -> Session Select -> Choices (Vocabulary / Lecture / Simulation /
+Progress Check / Challenge) -> activity. Back navigation is Router-owned;
+screen history and "where Back goes" rules live in `router.gd`, not in
+individual screens.
+
+### Backend
+
+Two implementations of the same API shape live in this repository:
+
+- **`cloudflare/` (canonical)** - a Cloudflare Worker with a D1 (SQLite)
+  database: student enrolment, teacher accounts, attempt upload/sync, and the
+  teacher Admin Dashboard. Migrations under `cloudflare/migrations/`,
+  Node test suite under `cloudflare/test/`.
+- **`backend/` (local prototype)** - a dependency-light Python implementation
+  of the same API with its own dashboard copy and an extensive pytest suite.
+  It exists so the API contract can be developed and tested locally without
+  Cloudflare; it is not the deployment target.
+
+### Database
+
+- **On device:** per-student JSON state in Godot's `user://` directory
+  (profiles index, per-profile progress, settings, attempt store), written
+  atomically with backup recovery. No database engine runs on the phone.
+- **Server:** Cloudflare D1 (SQLite) behind the Worker - students, teachers,
+  classes and learning-activity attempts. Schema evolves through numbered
+  migrations in `cloudflare/migrations/` (the Python prototype mirrors them
+  under `backend/schema/`).
+
+### Offline-first behaviour and synchronization
+
+Offline-first is a hard rule, not a fallback: every learning activity,
+simulation, quiz and the full bilingual voice corpus work with no network.
+Narration uses bundled OGG clips (English Kokoro `am_michael`; Filipino
+QnVoice VoxCPM2 bank) - no cloud TTS, no runtime model download. When a
+finished attempt is recorded it is saved locally first; if a server address
+is configured (`config/np_api_base_url` or the teacher device setting), the
+sync queue uploads it when connectivity allows and the results screen states
+the outcome honestly (synced / waiting / failed / local-only). With no server
+configured the app makes no network calls at all. Synchronization is
+implemented and covered by automated tests; validating it against a school's
+live deployment is part of pilot setup, not claimed here as already proven in
+the field.
+
+### Admin Dashboard
+
+The teacher dashboard (in `cloudflare/`, mirrored in the Python prototype)
+lets teachers provision student accounts, reset PINs, manage classes and
+students in bulk, and view learning-activity attempts. Teacher accounts are
+provisioned separately by the school/deployer - no credentials are stored in
+this repository, and the dashboard is never reachable from the student app's
+learning path.
 
 ## Project structure
 
@@ -119,7 +205,7 @@ No other engine build is used by this project.
 ### 2. Clone
 
 ```bash
-git clone <this-repository-url> newtons-playground
+git clone https://github.com/imzoren/newtons-playground.git
 cd newtons-playground
 ```
 
@@ -208,19 +294,36 @@ python scripts/pipeline/checks/localization_arity_test.py
 cd cloudflare; npm test
 ```
 
-**Known limitations and baseline failures** (documented in
-[`docs/COMMON_ERRORS_AND_FIXES.md`](docs/COMMON_ERRORS_AND_FIXES.md)): the `--input-diag`
-harness still encodes the older login flow (2 failures), the content-parity gate needs the
-combined source DOCX which is not part of this repository, `localization_arity_test`
-reports two placeholder mismatches in `sim_second.gd`, the APK audit and seed audit have
-expectations from older content, and two backend dashboard presentation tests fail. These
-are pre-existing and recorded - a new failure is the one to investigate.
+**Current results on this tree** (Godot 4.7.2 headless, re-verified 2026-12-14):
+flow 2,714 passed / 0 failed, runtime 932 / 0, simulation 354 / 0, layout
+5,359 checks / 0 failures, input 165 / 0, audio 106 / 0, font 45 / 0,
+vocabulary coverage 852/852 rows bundled, Filipino audio 962/962 clips.
+
+**Known limitations** (documented in
+[`docs/COMMON_ERRORS_AND_FIXES.md`](docs/COMMON_ERRORS_AND_FIXES.md) and
+[`docs/PILOT_READINESS.md`](docs/PILOT_READINESS.md)): some optional pipeline
+gates need files that are deliberately not in this repository (the combined
+source DOCX for content parity; an existing APK candidate for the APK audit),
+and a small number of older pipeline/backend presentation expectations are
+recorded there as pre-existing. A new failure in the core harnesses above is
+the one to investigate.
 
 No Android device or emulator is required for any of the automated tests, and passing
 them does **not** by itself constitute physical Android acceptance. Separately, the
 project owner has confirmed that a DEV APK was installed and accepted on an Android
 device (see [`docs/PILOT_READINESS.md`](docs/PILOT_READINESS.md)); the specific tested
 APK build is not recorded in the repository.
+
+## Pilot APK
+
+Pilot APKs are built from this source with the Android export preset (see
+[`docs/BUILD_AND_EXPORT_GUIDE.md`](docs/BUILD_AND_EXPORT_GUIDE.md)) and distributed
+**separately from this repository** - no APK, keystore or signing credential is
+committed here (`.gitignore` blocks them, and the preset's keystore fields ship
+empty). The DEV package id is `com.nemrutagbina.newtonsplayground.dev`.
+Before a pilot, confirm the approved build (file name + SHA-256), participating
+devices, account provisioning and connectivity with the checklist in
+[`docs/PILOT_READINESS.md`](docs/PILOT_READINESS.md).
 
 ## License and attribution
 

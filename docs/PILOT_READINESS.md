@@ -66,28 +66,27 @@ not individually documented - see the caveat above):
 
 ## D. Validation evidence
 
-The established regression baselines (Godot 4.7.2, desktop/headless harnesses, recorded
-2026-12-09/10 and unchanged by the repository cleanups):
+The established regression baselines (Godot 4.7.2, desktop/headless harnesses).
+Core rows were re-verified on the current tree on 2026-12-14; the remaining
+rows are the 2026-12-09/10 recordings:
 
 | Harness | Result |
 |---|---|
-| Flow (`--test-flow`) | **2713 passed, 0 failed** |
-| Simulation physics (`--verify-sim`) | **354 passed, 0 failed** |
-| Layout (`--layout-check`) | **5459 checks, 0 failures** |
-| Runtime (`--runtime-verify`) | **927 passed, 0 failed** |
-| Audio (`--audio-verify`) | **106 passed, 0 failures** |
-| Client update (`--client-verify`) | **53 passed, 0 failed** |
-| Profile synchronization (`--profile-sync-verify`) | **127 passed, 0 failed** |
-| Camera (`--camera-verify`) | **42 passed, 0 failed** |
-| Credential protection (`--keystore-verify`) | **59 passed, 0 failed** |
-| Simulation stress (`--sim-stress`) | **15 passed, 0 failures** |
+| Flow (`--test-flow`) | **2714 passed, 0 failed** (2026-12-14) |
+| Simulation physics (`--verify-sim`) | **354 passed, 0 failed** (2026-12-14) |
+| Layout (`--layout-check`) | **5359 checks, 0 failures** (2026-12-14) |
+| Runtime (`--runtime-verify`) | **932 passed, 0 failed** (2026-12-14) |
+| Input diagnostics (`--input-diag`) | **165 checks, 0 failures** (2026-12-14; previously 2 failures against the older login flow) |
+| Audio (`--audio-verify`) | **106 passed, 0 failures** (2026-12-14) |
+| Vocabulary coverage (`--vocab-voice-probe`, `--filipino-audio-verify`) | **852/852 rows bundled; 962/962 Filipino clips** (2026-12-14) |
+| Client update (`--client-verify`) | **53 passed, 0 failed** (2026-12-09/10 recording) |
+| Profile synchronization (`--profile-sync-verify`) | **127 passed, 0 failed** (2026-12-09/10 recording) |
+| Camera (`--camera-verify`) | **42 passed, 0 failed** (2026-12-09/10 recording) |
+| Credential protection (`--keystore-verify`) | **59 passed, 0 failed** (2026-12-09/10 recording) |
+| Simulation stress (`--sim-stress`) | **15 passed, 0 failures** (2026-12-09/10 recording) |
 
 **Known pre-existing failures** (documented in `docs/COMMON_ERRORS_AND_FIXES.md`; they
 predate and are unrelated to the 2026-12 cleanups):
-
-- Input diagnostics (`--input-diag`): 165 checks, **2 failures** - the harness still
-  encodes the older login flow (START reaches `concept_day` where it expects
-  `student_info`).
 - Content parity (`content_source_audit`): exit 2 - the combined source DOCX is not part
   of this repository, so the gate cannot run.
 - Localization arity: **1 failure** - two placeholder mismatches in `sim_second.gd`.

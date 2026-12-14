@@ -1238,9 +1238,19 @@
       "text": "The rate at which velocity changes over time."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A jeepney speeding up from rest to 10 m/s in 4 seconds has an acceleration of 2.5 m/s²."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "A push or pull that can change an object's motion."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "You apply a force when you push a cart to make it move."
     },
     {
       "kind": "term",
@@ -1253,6 +1263,11 @@
       "text": "The factor deliberately changed by the investigator."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "In a friction experiment, the investigator deliberately changes the ramp's height, which is the independent variable."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Dependent Variable"
@@ -1261,6 +1276,11 @@
       "kind": "definition",
       "lang": "en",
       "text": "The outcome measured in an investigation."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "The distance the cart travels on the floor is measured as the dependent variable in the ramp experiment."
     },
     {
       "kind": "term",
@@ -1273,9 +1293,19 @@
       "text": "A factor kept the same during an investigation to ensure a fair test."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "The same cart and the same floor are used in every run, keeping them as controlled variables."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "The combined effect of all forces acting on an object."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A 20 N push to the right and a 5 N pull to the left produce a net force of 15 N to the right."
     },
     {
       "kind": "term",
@@ -1288,6 +1318,11 @@
       "text": "A relationship in which two quantities increase or decrease in the same proportion."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "Doubling the force on a cart doubles its acceleration, showing direct proportionality."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Data"
@@ -1296,6 +1331,11 @@
       "kind": "definition",
       "lang": "en",
       "text": "Information or measurements collected during an investigation."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "The class records the cart's travel times in a table; those recorded values are the data."
     },
     {
       "kind": "term",
@@ -1308,6 +1348,11 @@
       "text": "Finding the value of a quantity using a measuring tool or method."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "Measuring the ramp's length with a meter stick is a measurement of distance."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Trial"
@@ -1316,6 +1361,11 @@
       "kind": "definition",
       "lang": "en",
       "text": "One complete run or performance of an experiment."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "Each complete run of the cart down the ramp is called one trial."
     },
     {
       "kind": "term",
@@ -1328,9 +1378,19 @@
       "text": "A factor or quantity that can change in an investigation."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "The height of the ramp is a variable because it can be set to different values."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "The rate at which an object's velocity changes over time. (m/s²)"
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A ball dropped from a roof gains about 9.8 m/s of speed every second, so it is accelerating."
     },
     {
       "kind": "term",
@@ -1343,9 +1403,19 @@
       "text": "A push or pull exerted on an object by a person or another object."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "Your hand's push on a door is an applied force."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "Forces that are equal in magnitude and opposite in direction, resulting in zero net force."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A book resting on a table stays still because gravity and the table's support are balanced forces."
     },
     {
       "kind": "definition",
@@ -1353,14 +1423,29 @@
       "text": "A push or pull that can change an object's motion. (N)"
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A 50 N force pulls the sled forward across the ice."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "A force that opposes the motion or attempted motion of objects in contact."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "Friction between the brake pads and the wheel slows the bicycle down."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "The tendency of an object to resist changes in its state of motion."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A rolling ball keeps rolling on a smooth floor because of its inertia."
     },
     {
       "kind": "term",
@@ -1373,9 +1458,19 @@
       "text": "The amount of matter in an object. (kg)"
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A 2 kg mass has more matter than a 1 kg mass."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "The overall force acting on an object after all forces are combined."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "When two students push a cabinet from opposite sides, the net force decides which way it moves."
     },
     {
       "kind": "term",
@@ -1388,6 +1483,11 @@
       "text": "The SI unit used to measure force. 1 N = 1 kg·m/s²."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A force of 10 newtons is written as 10 N."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Newton's Second Law"
@@ -1396,6 +1496,11 @@
       "kind": "definition",
       "lang": "en",
       "text": "The law stating that an object's acceleration depends on its net force and mass."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "Pushing an empty cart and a loaded cart with the same force shows Newton's second law: the empty cart accelerates faster."
     },
     {
       "kind": "term",
@@ -1408,9 +1513,19 @@
       "text": "Standard units of measurement used in science."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "Meters, kilograms, and seconds are SI units used to report measurements in science."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "Forces that result in a nonzero net force and cause a change in motion."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "Because the pull to the right is stronger, the unbalanced forces make the boat move right."
     },
     {
       "kind": "term",
@@ -1421,6 +1536,11 @@
       "kind": "definition",
       "lang": "en",
       "text": "The speed of an object in a specific direction."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "The bus travels north at 15 m/s, and that speed with direction is its velocity."
     },
     {
       "kind": "term",
@@ -1448,6 +1568,11 @@
       "text": "A frictional force exerted by air against a moving object."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A falling feather slows down because air resistance pushes up against it."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "At Rest"
@@ -1456,6 +1581,11 @@
       "kind": "definition",
       "lang": "en",
       "text": "Not moving; staying in one place with zero speed."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A parked bicycle is at rest because it is not moving at all."
     },
     {
       "kind": "term",
@@ -1468,6 +1598,11 @@
       "text": "Moving at the exact same speed and in the exact same straight direction."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A car cruising steadily along a straight highway at 80 km/h has constant velocity."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "External Force"
@@ -1478,9 +1613,19 @@
       "text": "An outside push or pull acting on an object that can change its motion."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "The wind is an external force that pushes a sailboat forward."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "A force between two touching surfaces that resists sliding or rolling motion."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "Rubbing your hands together produces friction between your palms."
     },
     {
       "kind": "term",
@@ -1493,6 +1638,11 @@
       "text": "A surface or condition with zero friction resisting motion."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "An ice skater glides far on smooth ice, which is nearly frictionless."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Gravity"
@@ -1503,9 +1653,19 @@
       "text": "The downward pulling force of the Earth on all objects with mass."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "Gravity pulls a dropped pencil straight down to the floor."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "The amount of matter in an object (measured in kg); directly determines how much inertia it has."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A sack of rice has a mass of 5 kg, so it has more inertia than a 1 kg bag."
     },
     {
       "kind": "term",
@@ -1518,6 +1678,11 @@
       "text": "Motion in a straight line at a steady, unchanging speed."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "An escalator step moves upward in uniform motion at a steady speed."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Constant Speed"
@@ -1528,14 +1693,29 @@
       "text": "Moving the exact same distance every second without speeding up or slowing down."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A conveyor belt moves parcels at a constant speed, covering the same distance every second."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "The line or path along which an object moves or a force acts (e.g., left, right, angled)."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "The arrow in the diagram points north, showing the direction of the force."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "The numerical size or strength of a force (e.g., 120 N has greater magnitude than 80 N)."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A 120 N pull has a greater magnitude than an 80 N pull."
     },
     {
       "kind": "term",
@@ -1548,9 +1728,19 @@
       "text": "An arrow used in physics diagrams whose length shows the strength (magnitude) of a force and whose tip shows its direction."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "In the vector arrow diagram, a longer arrow means a stronger force, and its tip points where the force acts."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "Forces acting on an object that are equal and opposite, resulting in zero net force."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A hanging sign stays in place because the rope's upward pull balances its weight."
     },
     {
       "kind": "term",
@@ -1563,6 +1753,11 @@
       "text": "The movement of an object along a circular path."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A satellite in orbit around Earth is in circular motion."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Deceleration"
@@ -1573,9 +1768,19 @@
       "text": "A decrease in an object's speed."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A cyclist squeezes the brakes and decelerates before a corner."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "A force that opposes the motion of objects in contact."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "Rubber soles grip the road through friction so the shoes do not slide."
     },
     {
       "kind": "term",
@@ -1588,6 +1793,16 @@
       "text": "The constant speed reached by a falling object when air resistance balances its weight."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A skydiver reaches terminal velocity when air resistance equals her weight."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "The runner's velocity is 6 m/s eastward, not just 6 m/s."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Interaction"
@@ -1598,9 +1813,19 @@
       "text": "A mutual or reciprocal action or influence between two or more objects where each exerts a force on the other."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "When a foot pushes the ground, the ground pushes back on the foot — that mutual action is an interaction."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "Given, felt, or done in return; in physics, referring to forces that two interacting bodies exert equally and oppositely on each other."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "The ball exerts a force on the glove, and the glove exerts an equal reciprocal force back on the ball."
     },
     {
       "kind": "term",
@@ -1613,14 +1838,29 @@
       "text": "To apply or bring a force, influence, or physical pressure to bear upon an object."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "The horse exerts a pulling force on the carriage to move it."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "Occurring, operating, or done at the exact same instant in time without any delay between cause and effect. (Source: Merriam-Webster)"
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "The action and reaction forces in a collision happen simultaneously, at the same instant."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "A force that opposes motion or the tendency of surfaces to slide against each other."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "The chalk's friction with the blackboard lets it leave marks as it writes."
     },
     {
       "kind": "term",
@@ -1633,6 +1873,11 @@
       "text": "Quantities that have both a magnitude (size) and a specific direction, often represented visually by arrows."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "Velocity is a vector because it needs both a speed and a direction to describe it fully."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Free-Body Diagram (FBD)"
@@ -1641,6 +1886,11 @@
       "kind": "definition",
       "lang": "en",
       "text": "A simplified visual sketch of a single isolated object showing all external forces acting upon it as directional arrows."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "In a free-body diagram, the box is drawn alone with arrows for its weight and the floor's push."
     },
     {
       "kind": "term",
@@ -1653,6 +1903,11 @@
       "text": "Views or opinions that are incorrect because they are based on faulty thinking or misunderstanding of scientific principles."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "Believing that heavier objects fall faster is one common misconception in physics."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Normal Force"
@@ -1661,6 +1916,11 @@
       "kind": "definition",
       "lang": "en",
       "text": "The outward support force exerted upon an object that is in contact with another stable object, acting perpendicular to the contact surface."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "The table exerts a normal force upward that keeps the book resting on it."
     },
     {
       "kind": "term",
@@ -1673,6 +1933,11 @@
       "text": "The natural, invisible force of attraction exerted between any two objects that possess mass."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "Earth's gravitational pull keeps the Moon in orbit around it."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Force Diagram"
@@ -1681,6 +1946,11 @@
       "kind": "definition",
       "lang": "en",
       "text": "A drawing that shows the forces acting on one object."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A force diagram shows the weight arrow and the normal arrow acting on the crate."
     },
     {
       "kind": "term",
@@ -1693,6 +1963,11 @@
       "text": "Focus on one object and show only the forces acting on it."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "To isolate an object, draw only the crate and the forces acting on it, leaving everything else out."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "External Forces"
@@ -1701,6 +1976,11 @@
       "kind": "definition",
       "lang": "en",
       "text": "Forces from outside the object, such as gravity, support force, friction, or a push."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "Gravity and friction are external forces acting on the sliding box."
     },
     {
       "kind": "term",
@@ -1713,6 +1993,11 @@
       "text": "The length of a force arrow shows its relative strength."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "A longer arrow in the diagram means a stronger force than a shorter arrow."
+    },
+    {
       "kind": "term",
       "lang": "en",
       "text": "Force Label"
@@ -1723,9 +2008,89 @@
       "text": "A label identifies the type of force shown in a diagram."
     },
     {
+      "kind": "example",
+      "lang": "en",
+      "text": "The label 'Fg' beside the downward arrow tells readers that the force is gravity."
+    },
+    {
       "kind": "definition",
       "lang": "en",
       "text": "A change in an object's speed or direction over time."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "The motorcycle's acceleration increases its speed from 5 m/s to 15 m/s in four seconds."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "A state in which all opposing forces acting on an object are completely balanced, resulting in a net force of zero."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "The total force acting on an object after all the forces are combined."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "A push or pull that can change the motion of an object."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "A state of rest or balance due to the equal action of opposing forces."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "A state in which opposing forces or influences acting on a single body are balanced, resulting in zero net force and zero acceleration."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "The rate of change of velocity or direction of an object over time."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "An arrangement of parts or elements in a particular form, figure, or combination."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "A state in which opposing forces or influences are balanced."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "A tendency to do nothing or to remain unchanged; a property of matter by which it continues in its existing state of rest or uniform motion."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "The great size or extent of something; a numerical quantity assigned to a physical property."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "The separating of a force or vector into component parts."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "Representing something in a simplified or symbolic form; diagrammatic."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "An element, feature, or factor that is liable to vary or change."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "A quantity having direction as well as magnitude, especially as determining the position of one point in space relative to another."
     },
     {
       "kind": "question",
@@ -3325,7 +3690,7 @@
     {
       "kind": "feedback",
       "lang": "en",
-      "text": "UNDER REVIEW"
+      "text": "NOT COUNTED IN THIS SCORE"
     },
     {
       "kind": "feedback",
@@ -4925,262 +5290,287 @@
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The natural tendency of an object to resist any change in its state of rest or uniform motion"
+      "text": "The natural tendency of an object to resist any change in its state of rest or uniform motion. Example: A passenger keeps moving forward when a bus stops suddenly because of inertia."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The amount of matter in an object (measured in kilograms); greater mass means greater inertia"
+      "text": "The amount of matter in an object (measured in kilograms); greater mass means greater inertia. Example: A sack of rice has a mass of 5 kg, so it has more inertia than a 1 kg bag."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A state in which an object is completely still and its position does not change over time"
+      "text": "A state in which an object is completely still and its position does not change over time. Example: A parked bicycle is at rest because it is not moving at all."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Movement at a constant speed in a straight line without speeding up, slowing down, or turning"
+      "text": "Movement at a constant speed in a straight line without speeding up, slowing down, or turning. Example: An escalator step moves upward in uniform motion at a steady speed."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A push or pull coming from outside an object that can change its state of rest or motion"
+      "text": "A push or pull coming from outside an object that can change its state of rest or motion. Example: The wind is an external force that pushes a sailboat forward."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The opposition an object shows against any attempt to change its speed or direction"
+      "text": "The opposition an object shows against any attempt to change its speed or direction. Example: Air resistance opposes the motion of a falling leaf."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "An ideal surface or condition with zero rubbing force resisting an object's motion"
+      "text": "An ideal surface or condition with zero rubbing force resisting an object's motion. Example: An ice skater glides far on smooth ice, which is nearly frictionless."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A push or a pull acting upon an object resulting from its interaction with another object (measured in Newtons, N)"
+      "text": "A push or a pull acting upon an object resulting from its interaction with another object (measured in Newtons, N). Example: A force is a push or pull, such as a hand pushing a door."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "An object's current condition regarding whether it is at rest or moving with a specific speed and direction"
+      "text": "An object's current condition regarding whether it is at rest or moving with a specific speed and direction. Example: A car moving at a steady 50 km/h keeps the same state of motion."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Forces that are equal in size and opposite in direction, resulting in a net force of zero where motion does not change"
+      "text": "Forces that are equal in size and opposite in direction, resulting in a net force of zero where motion does not change. Example: The two teams pull with equal force, so the rope has balanced forces and does not move."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A state in which all opposing forces acting on an object are completely balanced (Net Force = 0 N)"
+      "text": "A state in which all opposing forces acting on an object are completely balanced (Net Force = 0 N). Example: A tug-of-war rope held still by equal pulls shows equilibrium: the net force is zero."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A tug-of-war rope held still by equal pulls shows equilibrium: the net force is zero."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The overall combined force acting on an object when all individual forces are added or subtracted together"
+      "text": "The overall combined force acting on an object when all individual forces are added or subtracted together. Example: A 10 N push to the right and a 4 N push to the left give a net force of 6 N to the right."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Forces that are unequal in size or not opposite in direction, resulting in a non-zero net force that changes an object's speed or direction"
+      "text": "Forces that are unequal in size or not opposite in direction, resulting in a non-zero net force that changes an object's speed or direction. Example: An unbalanced force changes the cart's motion."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "An arrow used in physics diagrams whose length shows the strength (magnitude) of a force and whose tip shows its direction"
+      "text": "An arrow used in physics diagrams whose length shows the strength (magnitude) of a force and whose tip shows its direction. Example: In the vector arrow diagram, a longer arrow means a stronger force, and its tip points where the force acts."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A change in an object's velocity"
+      "text": "A change in an object's velocity. Example: A car speeding up from 0 to 20 m/s in 5 s has an acceleration of 4 m/s2."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The speed of an object in a particular direction"
+      "text": "The speed of an object in a particular direction. Example: The runner's velocity is 6 m/s eastward, not just 6 m/s."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "How fast an object moves"
+      "text": "How fast an object moves. Example: The runner's speed is 8 m/s if she covers 40 m in 5 s."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The way an object moves"
+      "text": "The way an object moves. Example: The direction of the force determines whether the box moves left or right."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The overall force acting on an object"
+      "text": "The overall force acting on an object. Example: Two pushes of 8 N and 3 N in the same direction combine into a net force of 11 N."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "Two pushes of 8 N and 3 N in the same direction combine into a net force of 11 N."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A decrease in an object's speed"
+      "text": "A decrease in an object's speed. Example: A cyclist squeezes the brakes and decelerates before a corner."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Motion along a circular path"
+      "text": "Motion along a circular path. Example: A satellite in orbit around Earth is in circular motion."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The rate at which an object's velocity changes over time"
+      "text": "The rate at which an object's velocity changes over time. Example: A jeepney speeding up from rest to 10 m/s in 4 seconds has an acceleration of 2.5 m/s²."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A push or pull that can change an object's motion"
+      "text": "A push or pull that can change an object's motion. Example: You apply a force when you push a cart to make it move."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The factor intentionally changed during an investigation"
+      "text": "The factor intentionally changed during an investigation. Example: In a friction experiment, the investigator deliberately changes the ramp's height, which is the independent variable."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The factor measured or observed as a result of changing the independent variable"
+      "text": "The factor measured or observed as a result of changing the independent variable. Example: The distance the cart travels on the floor is measured as the dependent variable in the ramp experiment."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A factor kept constant to ensure a fair investigation"
+      "text": "A factor kept constant to ensure a fair investigation. Example: The same cart and the same floor are used in every run, keeping them as controlled variables."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The overall force acting on an object after all forces are combined"
+      "text": "The overall force acting on an object after all forces are combined. Example: A 20 N push to the right and a 5 N pull to the left produce a net force of 15 N to the right."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A relationship in which one quantity increases as the other increases at a constant rate, when other conditions remain unchanged"
+      "text": "A relationship in which one quantity increases as the other increases at a constant rate, when other conditions remain unchanged. Example: Doubling the force on a cart doubles its acceleration, showing direct proportionality."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Mass is the amount of matter contained in an object"
+      "text": "Mass is the amount of matter contained in an object. Example: A 2 kg mass has more matter than a 1 kg mass."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Force is a push or pull that can change an object's motion"
+      "text": "Force is a push or pull that can change an object's motion. Example: A 50 N force pulls the sled forward across the ice."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Acceleration is the rate at which an object's velocity changes over time"
+      "text": "Acceleration is the rate at which an object's velocity changes over time. Example: A ball dropped from a roof gains about 9.8 m/s of speed every second, so it is accelerating."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Net force is the overall force acting on an object after all forces are combined, considering their directions"
+      "text": "Net force is the overall force acting on an object after all forces are combined, considering their directions. Example: When two students push a cabinet from opposite sides, the net force decides which way it moves."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Inertia is the tendency of an object to resist changes in its state of motion. Objects with greater mass have greater inertia"
+      "text": "Inertia is the tendency of an object to resist changes in its state of motion. Objects with greater mass have greater inertia. Example: A rolling ball keeps rolling on a smooth floor because of its inertia."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Newton is the SI unit used to measure force"
+      "text": "Newton is the SI unit used to measure force. Example: A force of 10 newtons is written as 10 N."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Weight is the force of gravity acting on an object"
+      "text": "Weight is the force of gravity acting on an object. Example: A 5 kg bag has a weight of about 49 N on Earth."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A mutual or reciprocal action or influence between two or more objects where each exerts a force on the other"
+      "text": "A mutual or reciprocal action or influence between two or more objects where each exerts a force on the other. Example: When a foot pushes the ground, the ground pushes back on the foot — that mutual action is an interaction."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The numerical size, quantity, or amount of a physical property (such as a force), independent of its direction"
+      "text": "The numerical size, quantity, or amount of a physical property (such as a force), independent of its direction. Example: The magnitude of the push is 30 N, whether or not its direction is stated."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "The magnitude of the push is 30 N, whether or not its direction is stated."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Given, felt, or done in return; in physics, referring to forces that two interacting bodies exert equally and oppositely on each other"
+      "text": "Given, felt, or done in return; in physics, referring to forces that two interacting bodies exert equally and oppositely on each other. Example: The ball exerts a force on the glove, and the glove exerts an equal reciprocal force back on the ball."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "To apply or bring a force, influence, or physical pressure to bear upon an object"
+      "text": "To apply or bring a force, influence, or physical pressure to bear upon an object. Example: The horse exerts a pulling force on the carriage to move it."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A force that opposes motion or the tendency of surfaces to slide against each other"
+      "text": "Occurring, operating, or done at the exact same instant in time without any delay between cause and effect. (Source: Merriam-Webster). Example: The action and reaction forces in a collision happen simultaneously, at the same instant."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Quantities that have both a magnitude (size) and a specific direction, often represented visually by arrows"
+      "text": "A force that opposes motion or the tendency of surfaces to slide against each other. Example: The chalk's friction with the blackboard lets it leave marks as it writes."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A simplified visual sketch of a single isolated object showing all external forces acting upon it as directional arrows"
+      "text": "Quantities that have both a magnitude (size) and a specific direction, often represented visually by arrows. Example: Velocity is a vector because it needs both a speed and a direction to describe it fully."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Views or opinions that are incorrect because they are based on faulty thinking or misunderstanding of scientific principles"
+      "text": "A simplified visual sketch of a single isolated object showing all external forces acting upon it as directional arrows. Example: In a free-body diagram, the box is drawn alone with arrows for its weight and the floor's push."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A state in which opposing forces or influences acting on a single body are balanced, resulting in zero net force and zero acceleration"
+      "text": "Views or opinions that are incorrect because they are based on faulty thinking or misunderstanding of scientific principles. Example: Believing that heavier objects fall faster is one common misconception in physics."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The outward support force exerted upon an object that is in contact with another stable object, acting perpendicular to the contact surface"
+      "text": "A state in which opposing forces or influences acting on a single body are balanced, resulting in zero net force and zero acceleration. Example: A hanging lamp stays still in equilibrium because the cord's pull balances its weight."
+    },
+    {
+      "kind": "example",
+      "lang": "en",
+      "text": "A hanging lamp stays still in equilibrium because the cord's pull balances its weight."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The natural, invisible force of attraction exerted between any two objects that possess mass"
+      "text": "The outward support force exerted upon an object that is in contact with another stable object, acting perpendicular to the contact surface. Example: The table exerts a normal force upward that keeps the book resting on it."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A drawing that shows the forces acting on one object"
+      "text": "The natural, invisible force of attraction exerted between any two objects that possess mass. Example: Earth's gravitational pull keeps the Moon in orbit around it."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Focus on one object and show only the forces acting on it"
+      "text": "A drawing that shows the forces acting on one object. Example: A force diagram shows the weight arrow and the normal arrow acting on the crate."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "Forces from outside the object, such as gravity, support force, friction, or a push"
+      "text": "Focus on one object and show only the forces acting on it. Example: To isolate an object, draw only the crate and the forces acting on it, leaving everything else out."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "The length of a force arrow shows its relative strength"
+      "text": "Forces from outside the object, such as gravity, support force, friction, or a push. Example: Gravity and friction are external forces acting on the sliding box."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A label identifies the type of force shown in a diagram"
+      "text": "The length of a force arrow shows its relative strength. Example: A longer arrow in the diagram means a stronger force than a shorter arrow."
     },
     {
       "kind": "definition",
       "lang": "en",
-      "text": "A change in an object's speed or direction over time"
+      "text": "A label identifies the type of force shown in a diagram. Example: The label 'Fg' beside the downward arrow tells readers that the force is gravity."
+    },
+    {
+      "kind": "definition",
+      "lang": "en",
+      "text": "A change in an object's speed or direction over time. Example: The motorcycle's acceleration increases its speed from 5 m/s to 15 m/s in four seconds."
     },
     {
       "kind": "term",
@@ -6418,9 +6808,19 @@
       "text": "Ang bilis ng pagbabago ng velocity ng isang bagay sa paglipas ng panahon."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang jeepney na bumibilis mula sa pagtigil hanggang 10 m/s sa loob ng 4 na segundo ay may acceleration na 2.5 m/s²."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Pagtulak o paghila na maaaring magbago sa galaw ng isang bagay."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Naglalapat ka ng puwersa kapag itinutulak mo ang isang cart upang gumalaw ito."
     },
     {
       "kind": "term",
@@ -6433,6 +6833,11 @@
       "text": "Ang salik na sadyang binabago ng nagsasagawa ng eksperimento."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Sa eksperimento sa friction, sadyang binabago ng nagsisiyasat ang taas ng ramp, na siyang independent variable."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Dependent Variable"
@@ -6441,6 +6846,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Ang resultang sinusukat sa isang eksperimento."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang distansyang nilakbay ng cart sa sahig ang sinusukat bilang dependent variable sa eksperimento ng ramp."
     },
     {
       "kind": "term",
@@ -6453,9 +6863,19 @@
       "text": "Salik na pinananatiling pareho upang matiyak na patas ang eksperimento."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang parehong cart at parehong sahig ang ginagamit sa bawat pagsubok, kaya sila ang mga controlled variable."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Ang pinagsamang epekto ng lahat ng puwersang kumikilos sa isang bagay."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang 20 N na tulak pakanan at 5 N na hila pakaliwa ay nagbibigay ng net force na 15 N pakanan."
     },
     {
       "kind": "term",
@@ -6468,6 +6888,11 @@
       "text": "Ugnayan kung saan ang dalawang dami ay nagbabago ayon sa parehong proporsyon."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang pagdodoble ng puwersa sa isang cart ay nagdodoble ng acceleration nito, na nagpapakita ng direct proportionality."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Data"
@@ -6476,6 +6901,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Mga impormasyong o sukat na nakalap sa isang pagsisiyasat."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Itinatala ng klase ang mga oras ng paglalakbay ng cart sa isang talaan; ang mga itinalang halaga ang data."
     },
     {
       "kind": "term",
@@ -6488,6 +6918,11 @@
       "text": "Pagtukoy sa halaga ng isang pisikal na dami gamit ang panukat o paraan."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang pagsukat ng haba ng ramp gamit ang metro ay isang measurement ng distansya."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Trial"
@@ -6496,6 +6931,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Isang buong pagsasagawa ng eksperimento."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang bawat buong pagtakbo ng cart pababa sa ramp ay tinatawag na isang trial."
     },
     {
       "kind": "term",
@@ -6508,9 +6948,19 @@
       "text": "Salik o dami na maaaring magbago sa isang eksperimento."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang taas ng ramp ay isang variable dahil maaari itong itakda sa iba't ibang halaga."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Bilis ng pagbabago ng bilis at direksyon ng paggalaw ng isang bagay sa paglipas ng panahon."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang bola na ibinagsak mula sa bubong ay bumibilis nang humigit-kumulang 9.8 m/s bawat segundo, kaya ito ay nag-a-accelerate."
     },
     {
       "kind": "term",
@@ -6523,9 +6973,19 @@
       "text": "Puwersa o tulak na inilalapat sa isang bagay ng tao o ibang bagay."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang tulak ng iyong kamay sa pinto ay isang applied force."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Mga puwersang magkapantay ang lakas ngunit magkasalungat ang direksyon, kaya walang kabuuang puwersa."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Nananatiling nakapirmi ang isang aklat sa mesa dahil ang gravity at suporta ng mesa ay balanced forces."
     },
     {
       "kind": "definition",
@@ -6533,14 +6993,29 @@
       "text": "Tulak o hila na maaaring magbago sa paggalaw ng isang bagay."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang puwersang 50 N ay humihila sa sled pasulong sa yelo."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Puwersang sumasalungat sa paggalaw ng mga bagay na magkadikit."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang friction sa pagitan ng brake pads at gulong ang nagpapabagal sa bisikleta."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Katangian ng isang bagay na manatili sa kasalukuyang kalagayan ng paggalaw o pahinga nito."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Patuloy na gumugulong ang isang bola sa makinis na sahig dahil sa inertia nito."
     },
     {
       "kind": "term",
@@ -6553,9 +7028,19 @@
       "text": "Dami ng materyang bumubuo sa isang bagay."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang 2 kg na masa ay may mas maraming materya kaysa sa 1 kg na masa."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Kabuuang puwersang kumikilos sa isang bagay matapos pagsamahin ang lahat ng puwersa."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Kapag ang dalawang mag-aaral ay tumutulak sa kabinet mula sa magkabilang panig, ang net force ang nagpapasya kung aling direksyon ito gagalaw."
     },
     {
       "kind": "term",
@@ -6568,6 +7053,11 @@
       "text": "Pamantayang yunit na ginagamit sa pagsukat ng puwersa."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang puwersang 10 newtons ay isinusulat bilang 10 N."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Newton's Second Law"
@@ -6576,6 +7066,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Batas na nagsasaad na ang akselerasyon ng isang bagay ay nakadepende sa kabuuang puwersa at masa nito."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang pagtulak sa walang laman na cart at sa punong cart nang may parehong puwersa ay nagpapakita ng Newton's second law: mas mabilis na bumibilis ang walang laman na cart."
     },
     {
       "kind": "term",
@@ -6588,9 +7083,19 @@
       "text": "Mga pamantayang yunit ng pagsukat na ginagamit sa agham."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang metro, kilo, at segundo ay SI units na ginagamit sa pag-uulat ng mga sukat sa agham."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Mga puwersang hindi magkapantay at nagdudulot ng pagbabago sa paggalaw ng isang bagay."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Dahil mas malakas ang hila pakanan, ang unbalanced forces ang nagpapagalaw sa bangka pakanan."
     },
     {
       "kind": "term",
@@ -6601,6 +7106,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Bilis ng isang bagay na may tiyak na direksyon."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Naglalakbay ang bus patungong hilaga nang 15 m/s, at ang bilis na may direksyon na iyon ang velocity nito."
     },
     {
       "kind": "term",
@@ -6628,6 +7138,11 @@
       "text": "Puwersang mula sa hangin na sumasalungat sa gumagalaw na bagay."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Bumabagal ang isang nahuhulog na balahibo dahil tinutulak ito pataas ng air resistance."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "At Rest"
@@ -6636,6 +7151,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Hindi gumagalaw at nananatili sa iisang lugar."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang nakaparadang bisikleta ay at rest dahil hindi ito gumagalaw."
     },
     {
       "kind": "term",
@@ -6648,6 +7168,11 @@
       "text": "Paggalaw nang may parehong bilis at parehong tuwid na direksyon."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang kotse na tuloy-tuloy na naglalakbay sa tuwid na highway nang 80 km/h ay may constant velocity."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "External Force"
@@ -6658,9 +7183,19 @@
       "text": "Tulak o hatak mula sa labas na kumikilos sa isang bagay."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang hangin ay isang external force na nagtutulak pasulong sa isang bangkang de-layo."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Puwersa sa pagitan ng dalawang magkadikit na bagay na pumipigil sa galaw."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang paghagod ng iyong mga kamay ay lumilikha ng friction sa pagitan ng iyong mga palad."
     },
     {
       "kind": "term",
@@ -6673,6 +7208,11 @@
       "text": "Isang ibabaw o kondisyon na walang alitan na pumipigil sa paggalaw."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang skater sa yelo ay malayo ang nadudulas dahil halos walang friction ang yelo."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Gravity"
@@ -6683,9 +7223,19 @@
       "text": "Ang humihilang puwersa ng Daigdig pababa sa lahat ng bagay na may masa."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Hinihila ng gravity ang nahulog na lapis nang diretso pababa sa sahig."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Dami ng materya sa isang bagay (sinusukat sa kg); direktang tumutukoy kung gaano kalaki ang inertia nito."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang isang sako ng bigas ay may mass na 5 kg, kaya mas malaki ang inertia nito kaysa sa 1 kg na bag."
     },
     {
       "kind": "term",
@@ -6698,6 +7248,11 @@
       "text": "Paggalaw sa isang tuwid na linya nang may hindi nagbabagong bilis."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang baitang ng escalator ay umaakyat sa uniform motion nang may pantay na bilis."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Constant Speed"
@@ -6708,14 +7263,29 @@
       "text": "Paggalaw nang may parehong bilis bawat segundo nang hindi bumibilis o bumabagal."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang conveyor belt ay nagdadala ng mga parsela nang constant speed, na sumasaklaw ng parehong distansya bawat segundo."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Ang landas o patutunguhan ng galaw ng isang bagay o ng isang puwersa."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang palaso sa dayagram ay nakaturo sa hilaga, na nagpapakita ng direction ng puwersa."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Ang sukat o lakas ng isang puwersa (hal., mas malaki ang 120 N kaysa 80 N)."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang 120 N na hila ay may mas malaking magnitude kaysa sa 80 N na hila."
     },
     {
       "kind": "term",
@@ -6728,9 +7298,19 @@
       "text": "Isang palaso na ginagamit sa mga guhit ng pisika; ang haba nito ay nagpapakita ng lakas (magnitude) ng puwersa at ang dulo nito ay nagpapakita ng direksiyon."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Sa dayagram ng vector arrow, ang mas mahabang palaso ay nangangahulugang mas malakas na puwersa, at ang dulo nito ay nakaturo kung saan kumikilos ang puwersa."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Mga puwersang nagkakansela kaya nagiging zero ang kabuuang puwersa."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Nananatili sa lugar ang nakasabit na karatula dahil binabalanse ng hila pataas ng lubid ang bigat nito."
     },
     {
       "kind": "term",
@@ -6743,6 +7323,11 @@
       "text": "Paggalaw ng isang bagay sa paikot na landas."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang satellite na umiikot sa Earth ay nasa circular motion."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Deceleration"
@@ -6753,9 +7338,19 @@
       "text": "Pagbagal ng paggalaw ng isang bagay."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Pinipiga ng siklista ang preno at bumabagal siya bago ang kanto."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Puwersang sumasalungat sa paggalaw ng magkadikit na bagay."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Kumakapit ang goma ng sapatos sa kalsada sa pamamagitan ng friction kaya hindi ito dumudulas."
     },
     {
       "kind": "term",
@@ -6768,6 +7363,16 @@
       "text": "Pare-parehong bilis ng bumabagsak na bagay kapag nababalanse ng air resistance ang bigat nito."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Naabot ng skydiver ang terminal velocity kapag katumbas na ng bigat niya ang air resistance."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang velocity ng runner ay 6 m/s patungong silangan, hindi lamang 6 m/s."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Interaction"
@@ -6776,6 +7381,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Pagkilos o pag-impluwensiya ng dalawang bagay sa isa't isa."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Kapag itinulak ng paa ang lupa, tinutulak pabalik ng lupa ang paa — ang kapalitang pagkilos na iyon ay isang interaction."
     },
     {
       "kind": "term",
@@ -6788,6 +7398,11 @@
       "text": "Isang kilos o puwersang nagaganap nang magkatumbasan sa dalawang bagay na nag-uugnayan."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Naglalapat ang bola ng puwersa sa glove, at ang glove ay nagbabalik ng katumbas na reciprocal force sa bola."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Exert"
@@ -6796,6 +7411,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Ang paglalapat o pagdadala ng puwersa, impluwensiya, o presyon sa isang bagay."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Naglalapat ang kabayo ng puwersang humihila sa karwahe upang ito ay gumalaw."
     },
     {
       "kind": "term",
@@ -6808,6 +7428,16 @@
       "text": "Mga pangyayari o kilos na nagaganap sa parehong oras."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang action at reaction forces sa isang banggaan ay nangyayari nang sabay, sa parehong sandali."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang friction ng tsok sa pisara ang nag-iiwan ng mga marka habang ito ay nagsusulat."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Vectors"
@@ -6816,6 +7446,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Isang pisikal na dami na may sukat o lakas at direksiyon."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang velocity ay isang vector dahil kailangan nito ng bilis at direksyon upang ganap itong mailarawan."
     },
     {
       "kind": "term",
@@ -6828,6 +7463,11 @@
       "text": "Isang guhit na nagpapakita ng lahat ng puwersang kumikilos sa isang bagay."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Sa free-body diagram, ang kahon ay iginuhit nang mag-isa na may mga palaso para sa bigat nito at sa tulak ng sahig."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Misconceptions"
@@ -6836,6 +7476,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Isang ideya o pagkaunawa na hindi tama."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang paniniwalang mas mabilis mahulog ang mas mabibigat na bagay ay isang karaniwang misconception sa pisika."
     },
     {
       "kind": "term",
@@ -6848,6 +7493,11 @@
       "text": "Puwersang ibinibigay ng isang ibabaw upang suportahan ang bagay na nakapatong dito."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Naglalapat ang mesa ng normal force na pataas na pumipigil sa aklat na mahulog."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Gravitational Pull"
@@ -6856,6 +7506,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Puwersang nag-aakit sa mga bagay na may masa patungo sa isa't isa."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Pinananatili ng gravitational pull ng Earth ang Buwan sa orbit nito."
     },
     {
       "kind": "term",
@@ -6868,6 +7523,11 @@
       "text": "Isang guhit na nagpapakita ng mga puwersang kumikilos sa isang bagay."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ipinapakita ng force diagram ang arrow ng bigat at ang arrow ng normal force na kumikilos sa kahon."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Isolate an Object"
@@ -6876,6 +7536,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Tumutuon sa isang bagay at ipakita lamang ang mga puwersang kumikilos dito."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Upang i-isolate ang isang bagay, iguhit lamang ang kahon at ang mga puwersang kumikilos dito at iwanan ang lahat ng iba pa."
     },
     {
       "kind": "term",
@@ -6888,6 +7553,11 @@
       "text": "Mga puwersang nagmumula sa labas at kumikilos sa isang bagay o sistema."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang gravity at friction ay external forces na kumikilos sa dumudulas na kahon."
+    },
+    {
       "kind": "term",
       "lang": "tl",
       "text": "Arrow Length"
@@ -6896,6 +7566,11 @@
       "kind": "definition",
       "lang": "tl",
       "text": "Ang haba ng palaso ng puwersa ay nagpapakita ng relatibong lakas nito."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang mas mahabang arrow sa dayagram ay nangangahulugang mas malakas na puwersa kaysa sa mas maikling arrow."
     },
     {
       "kind": "term",
@@ -6908,9 +7583,109 @@
       "text": "Tinutukoy ng label ang uri ng puwersang ipinapakita sa guhit."
     },
     {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang label na 'Fg' sa tabi ng arrow na pababa ay nagsasabi sa mga mambabasa na ang puwersa ay gravity."
+    },
+    {
       "kind": "definition",
       "lang": "tl",
       "text": "Pagbabago ng bilis o direksiyon ng isang bagay sa paglipas ng panahon."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang acceleration ng motorsiklo ay nagpapataas ng bilis nito mula 5 m/s hanggang 15 m/s sa loob ng apat na segundo."
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Isang estado ng equilibrium kung saan ang lahat ng magkasalungat na puwersang kumikilos sa isang bagay ay ganap na balanse, na nagreresulta sa isang net force na zero."
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Ang kabuuang puwersang kumikilos sa isang bagay matapos pagsamahin ang lahat ng puwersa."
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Isang pagtulak o paghila na maaaring magbago sa galaw ng isang bagay."
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Equilibrium / Balanse – Ang estado ng pagiging panatag o balanse dahil sa pantay na labanan o pag-alalay ng mga magkakasalungat na pwersa."
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Balanseng estado kung saan ang Net Force = 0 N (nakatigil o pantay ang galaw sa tuwid na linya)."
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Ang rate ng pagbabago ng bilis o direksyon ng isang bagay sa paglipas ng panahon"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Iba sa karaniwan o sa inaasahang resulta"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Magkakatabi o nasa iisang tuwid na linya"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Ang partikular na pagkakaayos o porma ng mga bahagi"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Batay sa tunay na karanasan, eksperimento, o obserbasyon"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Estado kung saan ang magkabilang puwersa ay pantay at magkatimbang"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Likas na katangian ng katawan na labanan ang pagbabago sa estado ng galaw o tigil"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Ang sukat, lawak, o dami ng isang pisikal na kantidad"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Ang puwersang nagtutulak sa isang bagay patulong sa unahan"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Ang paghihiwalay ng isang puwersa sa mga patayo at pahalang na bahagi"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Isang pinasimple at malinaw na guhit o diagram"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Isang dami o salik na maaaring magbago sa isang eksperimento"
+    },
+    {
+      "kind": "definition",
+      "lang": "tl",
+      "text": "Isang dami o kantidad na may parehong laki at direksyon"
     },
     {
       "kind": "question",
@@ -8510,7 +9285,7 @@
     {
       "kind": "feedback",
       "lang": "tl",
-      "text": "SINUSURI PA"
+      "text": "HINDI KASAMA SA ISKOR NA ITO"
     },
     {
       "kind": "feedback",
@@ -10105,267 +10880,287 @@
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Likas na katangian ng katawan na labanan ang pagbabago sa estado ng galaw o tigil"
+      "text": "Likas na katangian ng katawan na labanan ang pagbabago sa estado ng galaw o tigil. Halimbawa: Ang isang passenger ay patuloy na umuusad kapag ang isang bus ay biglang huminto dahil sa inertia."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Dami ng materya sa isang bagay (sinusukat sa kg); direktang tumutukoy kung gaano kalaki ang inertia nito"
+      "text": "Dami ng materya sa isang bagay (sinusukat sa kg); direktang tumutukoy kung gaano kalaki ang inertia nito. Halimbawa: Ang isang sako ng bigas ay may mass na 5 kg, kaya mas malaki ang inertia nito kaysa sa 1 kg na bag."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Hindi gumagalaw at nananatili sa iisang lugar"
+      "text": "Hindi gumagalaw at nananatili sa iisang lugar. Halimbawa: Ang nakaparadang bisikleta ay at rest dahil hindi ito gumagalaw."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Paggalaw sa isang tuwid na linya nang may hindi nagbabagong bilis"
+      "text": "Paggalaw sa isang tuwid na linya nang may hindi nagbabagong bilis. Halimbawa: Ang baitang ng escalator ay umaakyat sa uniform motion nang may pantay na bilis."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Tulak o hatak mula sa labas na kumikilos sa isang bagay"
+      "text": "Tulak o hatak mula sa labas na kumikilos sa isang bagay. Halimbawa: Ang hangin ay isang external force na nagtutulak pasulong sa isang bangkang de-layo."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang paglaban ng isang bagay sa anumang puwersang nagtatangkang baguhin ang kilos nito"
+      "text": "Ang paglaban ng isang bagay sa anumang puwersang nagtatangkang baguhin ang kilos nito. Halimbawa: Sinasalungat ng Air resistance ang galaw ng nalalagas na dahon."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Isang ibabaw o kondisyon na walang alitan na pumipigil sa paggalaw"
+      "text": "Isang ibabaw o kondisyon na walang alitan na pumipigil sa paggalaw. Halimbawa: Ang skater sa yelo ay malayo ang nadudulas dahil halos walang friction ang yelo."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Isang tulak o hatak na kumikilos sa isang bagay bilang resulta ng interaksiyon nito sa isa pang bagay"
+      "text": "Isang tulak o hatak na kumikilos sa isang bagay bilang resulta ng interaksiyon nito sa isa pang bagay. Halimbawa: Ang force ay isang pagtulak o paghila, tulad ng isang kamay na tumutulak sa isang pinto."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang kasalukuyang kondisyon ng isang bagay tungkol sa posisyon at bilis nito, tulad ng pananatiling nakatigil (resting still) o paggalaw sa isang constant speed"
+      "text": "Ang kasalukuyang kondisyon ng isang bagay tungkol sa posisyon at bilis nito, tulad ng pananatiling nakatigil (resting still) o paggalaw sa isang constant speed. Halimbawa: Ang isang car na gumagalaw sa isang steady 50 km/h ay nagpapanatili ng parehong state of motion."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Mga puwersang magkatumbas ang laki at magkasalungat ang direksyon, na nagreresulta sa isang net force na zero kung saan hindi nagbabago ang galaw"
+      "text": "Mga puwersang magkatumbas ang laki at magkasalungat ang direksyon, na nagreresulta sa isang net force na zero kung saan hindi nagbabago ang galaw. Halimbawa: Ang dalawang koponan ay humihila nang may katumbas na force, kaya ang rope ay may balanced forces at hindi gumagalaw."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Isang estado ng equilibrium kung saan ang lahat ng magkasalungat na puwersang kumikilos sa isang bagay ay ganap na balanse, na nagreresulta sa isang net force na zero"
+      "text": "Isang estado ng equilibrium kung saan ang lahat ng magkasalungat na puwersang kumikilos sa isang bagay ay ganap na balanse, na nagreresulta sa isang net force na zero. Halimbawa: Ang lubid sa tug-of-war na hindi gumagalaw dahil sa pantay na hila ay nagpapakita ng equilibrium: zero ang net force."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang lubid sa tug-of-war na hindi gumagalaw dahil sa pantay na hila ay nagpapakita ng equilibrium: zero ang net force."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang kabuuang pinagsamang net force na kumikilos sa isang bagay kapag pinagsama-sama ang lahat ng indibidwal na puwersa"
+      "text": "Ang kabuuang pinagsamang net force na kumikilos sa isang bagay kapag pinagsama-sama ang lahat ng indibidwal na puwersa. Halimbawa: Isang 10 N itulak sa kanan at isang 4 N na itulak sa kaliwa ay nagbibigay ng net force ng 6 N sa kanan."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Mga puwersang hindi magkatumbas ang laki o direksyon, na nagreresulta sa isang net force na mas mataas sa zero na nagpapabago sa galaw ng isang bagay"
+      "text": "Mga puwersang hindi magkatumbas ang laki o direksyon, na nagreresulta sa isang net force na mas mataas sa zero na nagpapabago sa galaw ng isang bagay. Halimbawa: Binabago ng unbalanced force ang galaw ng cart."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Isang palaso na ginagamit sa mga guhit ng pisika; ang haba nito ay nagpapakita ng lakas (magnitude) ng puwersa at ang dulo nito ay nagpapakita ng direksiyon"
+      "text": "Isang palaso na ginagamit sa mga guhit ng pisika; ang haba nito ay nagpapakita ng lakas (magnitude) ng puwersa at ang dulo nito ay nagpapakita ng direksiyon. Halimbawa: Sa dayagram ng vector arrow, ang mas mahabang palaso ay nangangahulugang mas malakas na puwersa, at ang dulo nito ay nakaturo kung saan kumikilos ang puwersa."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang bilis ng pagbabago ng bilis o direksyon ng paggalaw ng isang bagay"
+      "text": "Ang bilis ng pagbabago ng bilis o direksyon ng paggalaw ng isang bagay. Halimbawa: Ang isang car na bumibilis mula sa 0 hanggang 20 m/s sa 5 s ay mayroong acceleration ng 4 m/s2."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Bilis ng isang bagay na may tiyak na direksyon"
+      "text": "Bilis ng isang bagay na may tiyak na direksyon. Halimbawa: Ang velocity ng runner ay 6 m/s patungong silangan, hindi lamang 6 m/s."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Kung gaano kabilis gumagalaw ang isang bagay mula sa isang lugar patungo sa iba"
+      "text": "Kung gaano kabilis gumagalaw ang isang bagay mula sa isang lugar patungo sa iba. Halimbawa: Ang speed ng runner ay 8 m/s kung saklaw niya ang 40 m sa 5 s."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang direksyon o landas kung saan gumagalaw ang isang bagay"
+      "text": "Ang direksyon o landas kung saan gumagalaw ang isang bagay. Halimbawa: Tinutukoy ng direction ng force kung lilipat pakaliwa o pakanan ang box."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang kabuuang puwersang kumikilos sa isang bagay matapos pagsamahin ang lahat ng puwersa"
+      "text": "Ang kabuuang puwersang kumikilos sa isang bagay matapos pagsamahin ang lahat ng puwersa. Halimbawa: Ang dalawang tulak na 8 N at 3 N sa parehong direksyon ay pinagsama sa net force na 11 N."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang dalawang tulak na 8 N at 3 N sa parehong direksyon ay pinagsama sa net force na 11 N."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Pagbagal ng paggalaw ng isang bagay"
+      "text": "Pagbagal ng paggalaw ng isang bagay. Halimbawa: Pinipiga ng siklista ang preno at bumabagal siya bago ang kanto."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Paggalaw ng isang bagay sa paikot na landas"
+      "text": "Paggalaw ng isang bagay sa paikot na landas. Halimbawa: Ang satellite na umiikot sa Earth ay nasa circular motion."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang bilis ng pagbabago ng velocity ng isang bagay sa paglipas ng panahon"
+      "text": "Ang bilis ng pagbabago ng velocity ng isang bagay sa paglipas ng panahon. Halimbawa: Ang jeepney na bumibilis mula sa pagtigil hanggang 10 m/s sa loob ng 4 na segundo ay may acceleration na 2.5 m/s²."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Pagtulak o paghila na maaaring magbago sa galaw ng isang bagay"
+      "text": "Pagtulak o paghila na maaaring magbago sa galaw ng isang bagay. Halimbawa: Naglalapat ka ng puwersa kapag itinutulak mo ang isang cart upang gumalaw ito."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang salik na sadyang binabago ng nagsasagawa ng eksperimento"
+      "text": "Ang salik na sadyang binabago ng nagsasagawa ng eksperimento. Halimbawa: Sa eksperimento sa friction, sadyang binabago ng nagsisiyasat ang taas ng ramp, na siyang independent variable."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang resultang sinusukat sa isang eksperimento"
+      "text": "Ang resultang sinusukat sa isang eksperimento. Halimbawa: Ang distansyang nilakbay ng cart sa sahig ang sinusukat bilang dependent variable sa eksperimento ng ramp."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Salik na pinananatiling pareho upang matiyak na patas ang eksperimento"
+      "text": "Salik na pinananatiling pareho upang matiyak na patas ang eksperimento. Halimbawa: Ang parehong cart at parehong sahig ang ginagamit sa bawat pagsubok, kaya sila ang mga controlled variable."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang pinagsamang epekto ng lahat ng puwersang kumikilos sa isang bagay"
+      "text": "Ang pinagsamang epekto ng lahat ng puwersang kumikilos sa isang bagay. Halimbawa: Ang 20 N na tulak pakanan at 5 N na hila pakaliwa ay nagbibigay ng net force na 15 N pakanan."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ugnayan kung saan ang dalawang dami ay nagbabago ayon sa parehong proporsyon"
+      "text": "Ugnayan kung saan ang dalawang dami ay nagbabago ayon sa parehong proporsyon. Halimbawa: Ang pagdodoble ng puwersa sa isang cart ay nagdodoble ng acceleration nito, na nagpapakita ng direct proportionality."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Dami ng materyang bumubuo sa isang bagay"
+      "text": "Dami ng materyang bumubuo sa isang bagay. Halimbawa: Ang 2 kg na masa ay may mas maraming materya kaysa sa 1 kg na masa."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Tulak o hila na maaaring magbago sa paggalaw ng isang bagay"
+      "text": "Tulak o hila na maaaring magbago sa paggalaw ng isang bagay. Halimbawa: Ang puwersang 50 N ay humihila sa sled pasulong sa yelo."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Bilis ng pagbabago ng bilis at direksyon ng paggalaw ng isang bagay sa paglipas ng panahon"
+      "text": "Bilis ng pagbabago ng bilis at direksyon ng paggalaw ng isang bagay sa paglipas ng panahon. Halimbawa: Ang bola na ibinagsak mula sa bubong ay bumibilis nang humigit-kumulang 9.8 m/s bawat segundo, kaya ito ay nag-a-accelerate."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Kabuuang puwersang kumikilos sa isang bagay matapos pagsamahin ang lahat ng puwersa"
+      "text": "Kabuuang puwersang kumikilos sa isang bagay matapos pagsamahin ang lahat ng puwersa. Halimbawa: Kapag ang dalawang mag-aaral ay tumutulak sa kabinet mula sa magkabilang panig, ang net force ang nagpapasya kung aling direksyon ito gagalaw."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Katangian ng isang bagay na manatili sa kasalukuyang kalagayan ng paggalaw o pahinga nito"
+      "text": "Katangian ng isang bagay na manatili sa kasalukuyang kalagayan ng paggalaw o pahinga nito. Halimbawa: Patuloy na gumugulong ang isang bola sa makinis na sahig dahil sa inertia nito."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Pamantayang yunit na ginagamit sa pagsukat ng puwersa"
+      "text": "Pamantayang yunit na ginagamit sa pagsukat ng puwersa. Halimbawa: Ang puwersang 10 newtons ay isinusulat bilang 10 N."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang puwersa ng gravity na kumikilos sa isang bagay"
+      "text": "Ang puwersa ng gravity na kumikilos sa isang bagay. Halimbawa: Ang isang 5 kg bag ay may weight na humigit-kumulang 49 N sa Earth."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Pagkilos o pag-impluwensiya ng dalawang bagay sa isa't isa"
+      "text": "Pagkilos o pag-impluwensiya ng dalawang bagay sa isa't isa. Halimbawa: Kapag itinulak ng paa ang lupa, tinutulak pabalik ng lupa ang paa — ang kapalitang pagkilos na iyon ay isang interaction."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang sukat, tindi, o numerical na halaga ng isang pwersa o dami"
+      "text": "Ang sukat, tindi, o numerical na halaga ng isang pwersa o dami. Halimbawa: Ang magnitude ng tulak ay 30 N, nagsasabi man ng direksyon nito o hindi."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Ang magnitude ng tulak ay 30 N, nagsasabi man ng direksyon nito o hindi."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Isang kilos o puwersang nagaganap nang magkatumbasan sa dalawang bagay na nag-uugnayan"
+      "text": "Isang kilos o puwersang nagaganap nang magkatumbasan sa dalawang bagay na nag-uugnayan. Halimbawa: Naglalapat ang bola ng puwersa sa glove, at ang glove ay nagbabalik ng katumbas na reciprocal force sa bola."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang paglalapat o pagdadala ng puwersa, impluwensiya, o presyon sa isang bagay"
+      "text": "Ang paglalapat o pagdadala ng puwersa, impluwensiya, o presyon sa isang bagay. Halimbawa: Naglalapat ang kabayo ng puwersang humihila sa karwahe upang ito ay gumalaw."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Mga pangyayari o kilos na nagaganap sa parehong oras"
+      "text": "Mga pangyayari o kilos na nagaganap sa parehong oras. Halimbawa: Ang action at reaction forces sa isang banggaan ay nangyayari nang sabay, sa parehong sandali."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Puwersang sumasalungat sa paggalaw ng magkadikit na bagay"
+      "text": "Puwersang sumasalungat sa paggalaw ng magkadikit na bagay. Halimbawa: Ang friction ng tsok sa pisara ang nag-iiwan ng mga marka habang ito ay nagsusulat."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Isang pisikal na dami na may sukat o lakas at direksiyon"
+      "text": "Isang pisikal na dami na may sukat o lakas at direksiyon. Halimbawa: Ang velocity ay isang vector dahil kailangan nito ng bilis at direksyon upang ganap itong mailarawan."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Isang guhit na nagpapakita ng lahat ng puwersang kumikilos sa isang bagay"
+      "text": "Isang guhit na nagpapakita ng lahat ng puwersang kumikilos sa isang bagay. Halimbawa: Sa free-body diagram, ang kahon ay iginuhit nang mag-isa na may mga palaso para sa bigat nito at sa tulak ng sahig."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Isang ideya o pagkaunawa na hindi tama"
+      "text": "Isang ideya o pagkaunawa na hindi tama. Halimbawa: Ang paniniwalang mas mabilis mahulog ang mas mabibigat na bagay ay isang karaniwang misconception sa pisika."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Balanseng estado kung saan ang Net Force = 0 N (nakatigil o pantay ang galaw sa tuwid na linya)"
+      "text": "Balanseng estado kung saan ang Net Force = 0 N (nakatigil o pantay ang galaw sa tuwid na linya). Halimbawa: Nananatili sa equilibrium ang nakasabit na lampara dahil binabalanse ng hila ng lubid ang bigat nito."
+    },
+    {
+      "kind": "example",
+      "lang": "tl",
+      "text": "Nananatili sa equilibrium ang nakasabit na lampara dahil binabalanse ng hila ng lubid ang bigat nito."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Puwersang ibinibigay ng isang ibabaw upang suportahan ang bagay na nakapatong dito"
+      "text": "Puwersang ibinibigay ng isang ibabaw upang suportahan ang bagay na nakapatong dito. Halimbawa: Naglalapat ang mesa ng normal force na pataas na pumipigil sa aklat na mahulog."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Puwersang nag-aakit sa mga bagay na may masa patungo sa isa't isa"
+      "text": "Puwersang nag-aakit sa mga bagay na may masa patungo sa isa't isa. Halimbawa: Pinananatili ng gravitational pull ng Earth ang Buwan sa orbit nito."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Isang guhit na nagpapakita ng mga puwersang kumikilos sa isang bagay"
+      "text": "Isang guhit na nagpapakita ng mga puwersang kumikilos sa isang bagay. Halimbawa: Ipinapakita ng force diagram ang arrow ng bigat at ang arrow ng normal force na kumikilos sa kahon."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Tumutuon sa isang bagay at ipakita lamang ang mga puwersang kumikilos dito"
+      "text": "Tumutuon sa isang bagay at ipakita lamang ang mga puwersang kumikilos dito. Halimbawa: Upang i-isolate ang isang bagay, iguhit lamang ang kahon at ang mga puwersang kumikilos dito at iwanan ang lahat ng iba pa."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Mga puwersang nagmumula sa labas at kumikilos sa isang bagay o sistema"
+      "text": "Mga puwersang nagmumula sa labas at kumikilos sa isang bagay o sistema. Halimbawa: Ang gravity at friction ay external forces na kumikilos sa dumudulas na kahon."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Ang haba ng palaso ng puwersa ay nagpapakita ng relatibong lakas nito"
+      "text": "Ang haba ng palaso ng puwersa ay nagpapakita ng relatibong lakas nito. Halimbawa: Ang mas mahabang arrow sa dayagram ay nangangahulugang mas malakas na puwersa kaysa sa mas maikling arrow."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Tinutukoy ng label ang uri ng puwersang ipinapakita sa guhit"
+      "text": "Tinutukoy ng label ang uri ng puwersang ipinapakita sa guhit. Halimbawa: Ang label na 'Fg' sa tabi ng arrow na pababa ay nagsasabi sa mga mambabasa na ang puwersa ay gravity."
     },
     {
       "kind": "definition",
       "lang": "tl",
-      "text": "Pagbabago ng bilis o direksiyon ng isang bagay sa paglipas ng panahon"
+      "text": "Pagbabago ng bilis o direksiyon ng isang bagay sa paglipas ng panahon. Halimbawa: Ang acceleration ng motorsiklo ay nagpapataas ng bilis nito mula 5 m/s hanggang 15 m/s sa loob ng apat na segundo."
     }
   ]
 }

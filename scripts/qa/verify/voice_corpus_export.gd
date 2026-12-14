@@ -148,6 +148,12 @@ func _add_lines(kind: String, text: String, lang: String) -> void:
 
 
 func _collect_terms(lang: String) -> void:
+	# The glossary screen shows the bare records (A-Z, favorites, search) AND
+	# the session-resolved meanings (Categories tab, via terms_for_session)
+	# AND the other-official-meanings variants. The export must cover every
+	# text a speaker button can be pointed at, or those buttons fall back to
+	# the device voice. Session meanings and variants are added below; the
+	# bare list stays first so existing unit order is unchanged.
 	for term in ContentDB.terms():
 		var fields := ContentDB.term_fields(term, lang)
 		_add("term", str(fields.get("term", "")), lang)
@@ -155,6 +161,23 @@ func _collect_terms(lang: String) -> void:
 		var id := str(term.get("id", ""))
 		if not id.is_empty():
 			_add("example", ContentDB.term_example(id, lang), lang)
+	# Session-resolved meanings: the exact dictionaries the Categories tab
+	# renders (variant definition overlaid on the shared record).
+	for session_no in range(1, 9):
+		for term in ContentDB.terms_for_session(session_no):
+			var fields := ContentDB.term_fields(term, lang)
+			_add("term", str(fields.get("term", "")), lang)
+			_add("definition", str(fields.get("definition", "")), lang)
+			var sid := str(term.get("meaning_id", term.get("id", "")))
+			if not sid.is_empty():
+				_add("example", ContentDB.term_example(sid, lang), lang)
+	# Other official meanings (variants), shown on the term page.
+	for key in ContentDB.term_variants().keys():
+		var variant: Dictionary = ContentDB.term_variant_by_id(str(key))
+		if variant.is_empty():
+			continue
+		_add("definition", str(variant.get("definition_" + lang,
+			variant.get("definition_en", ""))), lang)
 
 
 func _collect_questions(lang: String) -> void:

@@ -30,11 +30,27 @@ walk the roster by error message.
 
 from __future__ import annotations
 
+import re
 import sqlite3
 
 from . import errors, identity
 from .db import transaction as db_transaction
 from .records import error_envelope
+
+_USERNAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{2,29}$")
+
+
+def _normalise_username(value):
+    """Lower-case an optional teacher username, or None when unassigned."""
+    if value is None or str(value).strip() == "":
+        return None
+    username = _required(value, "username", 30).lower()
+    if not _USERNAME_RE.match(username):
+        raise errors.ApiError(
+            errors.INVALID_USERNAME,
+            "username must be 3-30 characters: letters, digits, dot, "
+            "underscore or hyphen, starting with a letter or digit")
+    return username
 
 
 class Directory:
@@ -46,18 +62,19 @@ class Directory:
     # ------------------------------------------------------------ teachers
 
     def create_teacher(self, email: str, display_name: str,
-                       password: str) -> dict:
+                       password: str, username: str | None = None) -> dict:
         email = _required(email, "email", 254)
         if "@" not in email:
             raise errors.ApiError(errors.INVALID_EMAIL, "not an email address")
         display_name = _required(display_name, "display_name", 120)
+        username = _normalise_username(username)
         _check_password(password)
         try:
             with self._tx():
                 cursor = self._conn.execute(
-                    "INSERT INTO teachers (email, display_name, password_hash)"
-                    " VALUES (lower(?),?,?)",
-                    (email, display_name, identity.hash_secret(password)),
+                    "INSERT INTO teachers (email, username, display_name, password_hash)"
+                    " VALUES (lower(?),?,?,?)",
+                    (email, username, display_name, identity.hash_secret(password)),
                 )
                 teacher_id = int(cursor.lastrowid)
         except sqlite3.IntegrityError:
@@ -69,13 +86,14 @@ class Directory:
 
     def teacher_public(self, teacher_id: int) -> dict:
         row = self._conn.execute(
-            "SELECT id, email, display_name, created_at FROM teachers WHERE id = ?",
+            "SELECT id, email, username, display_name, created_at FROM teachers WHERE id = ?",
             (teacher_id,),
         ).fetchone()
         return _rows([row])[0] if row else {}
 
-    def authenticate_teacher(self, email: str, password: str,
-                             *, now_iso: str) -> dict:
+    def authenticate_teacher(self, identifier: str | None = None,
+                             password: str | None = None,
+                             *, now_iso: str, email: str | None = None) -> dict:
         """Verify a teacher and issue a session.
 
         Lockout is checked BEFORE the password is examined, so a locked-out
@@ -86,14 +104,27 @@ class Directory:
         purpose: it is the comparison, not the lookup, that costs real time, and
         a caller that skips it does not learn anything about the password either.
         """
-        email = _required(email, "email", 254)
+        if identifier is None:
+            identifier = email
+        if identifier is None:
+            identifier = ""
+        field = "email" if "@" in str(identifier) else "username"
+        identifier = _required(identifier, field, 254)
         _check_password(password)
-        row = self._conn.execute(
-            "SELECT id, password_hash, is_disabled, failed_logins, last_failed_at"
-            " FROM teachers"
-            " WHERE lower(email) = lower(?)",
-            (email,),
-        ).fetchone()
+        if "@" in identifier:
+            row = self._conn.execute(
+                "SELECT id, password_hash, is_disabled, failed_logins, last_failed_at"
+                " FROM teachers"
+                " WHERE lower(email) = lower(?)",
+                (identifier,),
+            ).fetchone()
+        else:
+            row = self._conn.execute(
+                "SELECT id, password_hash, is_disabled, failed_logins, last_failed_at"
+                " FROM teachers"
+                " WHERE lower(username) = lower(?)",
+                (identifier,),
+            ).fetchone()
 
         # A uniform refusal first: no "no such teacher", no "account disabled".
         if row is None or identity.verify_secret(password, row["password_hash"]) \

@@ -52,8 +52,10 @@ func _layout_physics() -> void:
 		return
 	var stack := _book_stack(size.x, size.y)
 	var top: Rect2 = stack[stack.size() - 1]
+	# Illustration artwork: the word is sized to the book cover it is printed
+	# on, so it stays with the drawing rather than with the reading setting.
 	var fs: int = maxi(9, int(round(top.size.y * 0.50)))
-	_physics.add_theme_font_size_override("font_size", fs)
+	TextScale.apply_fitted(_physics, fs)
 	_physics.position = Vector2(top.position.x + top.size.x * 0.14,
 		top.position.y + top.size.y * 0.16)
 	_physics.size = Vector2(top.size.x * 0.64, top.size.y * 0.64)

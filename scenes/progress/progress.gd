@@ -713,7 +713,49 @@ func _badge_tile(badge: Dictionary, unlocked: bool, k: float) -> Control:
 			maxi(8, int(round(9.0 * k))), Color("5E6E80"), &"bold")
 		locked_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		lock_row.add_child(locked_label)
+
+	# A tile on this showcase opens the same SEE BADGE board the badge board
+	# does, so a badge is never a dead surface. The button is transparent at
+	# rest and adds nothing to the tile's minimum size: it sits inside the
+	# panel's own content rect.
+	var hit := Button.new()
+	hit.name = "SeeBadgeButton"
+	hit.text = ""
+	hit.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hit.focus_mode = Control.FOCUS_ALL
+	hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	hit.tooltip_text = "%s - %s" % [ContentDB.badge_title(badge),
+		Localization.t("see_badge")]
+	hit.add_theme_stylebox_override("normal",
+		_tile_touch(Color(0, 0, 0, 0), k))
+	hit.add_theme_stylebox_override("hover",
+		_tile_touch(Color(1, 1, 1, 0.30), k))
+	hit.add_theme_stylebox_override("pressed",
+		_tile_touch(Color(GOLD, 0.24), k))
+	hit.add_theme_stylebox_override("focus",
+		_tile_touch(Color(1, 1, 1, 0.16), k,
+			ThemeFactory.COLORS["blue_500"]))
+	hit.pressed.connect(func() -> void:
+		AudioManager.sfx("select")
+		Router.show_popup(Popups.badge_detail(badge, unlocked)))
+	holder.add_child(hit)
 	return holder
+
+
+## The transparent overlay a badge tile shows while it is hovered, pressed or
+## focused. Shared by every tile on the showcase.
+func _tile_touch(fill: Color, k: float,
+		edge: Color = Color(0, 0, 0, 0)) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = fill
+	sb.set_corner_radius_all(int(maxf(10.0, 13.0 * k)))
+	var w: int = 3 if edge.a > 0.0 else 0
+	sb.border_width_left = w
+	sb.border_width_right = w
+	sb.border_width_top = w
+	sb.border_width_bottom = w
+	sb.border_color = edge
+	return sb
 
 ## The decorative showcase: trophy, books, greenery and one motivational line.
 ## It is presentation only - it reads no game state and never covers a tile.

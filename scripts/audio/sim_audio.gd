@@ -50,9 +50,26 @@ var _streams: Dictionary = {}
 var _event_log: Array[Dictionary] = []
 var _event_seq: int = 0
 var enabled: bool = true
+## Pre-created loop players, checked out by `_make_voice` and returned by
+## `stop_all`. Players are NEVER created or freed during a run: creating an
+## AudioStreamPlayer (which registers a new playback with the audio server)
+## or freeing one on the physics tick races the OpenSL mixing callback on
+## Android and crashed the app with a deterministic SIGSEGV inside the
+## callback on the Galaxy A52 (five identical backtraces, 2026-12-11/12) -
+## the first engine-loop start at START/PUSH was the reliable trigger.
+## The pool is built once in `_ready`, while no loop is playing yet.
+var _pool: Array[AudioStreamPlayer] = []
 
 func _ready() -> void:
 	set_process(true)
+	for i in MAX_LOOPS:
+		var p := AudioStreamPlayer.new()
+		p.name = "SimLoopPool_%d" % i
+		p.bus = AudioManager.BUS_UI
+		p.volume_db = -60.0
+		add_child(p)
+		_pool.append(p)
+	# (_exit_tree below stops all voices before teardown frees the pool.)
 
 func _process(delta: float) -> void:
 	if not _audio_on():
@@ -164,11 +181,11 @@ func stop_all() -> void:
 		if is_instance_valid(p):
 			p.stop()
 			p.volume_db = -60.0
-			# The player is done with: free it instead of orphaning it under
-			# this node. Every pause/reset/complete calls stop_all, and the
-			# next run creates fresh players - without this the count grew
-			# without bound for the whole session.
-			p.queue_free()
+			# Return the player to the pool instead of freeing it: freeing
+			# (or creating) players mid-run races the audio callback (see
+			# the `_pool` comment). The pool is bounded by MAX_LOOPS, so a
+			# lab that stops/starts loops every transition cannot leak.
+			_pool.append(p)
 		_voices.erase(key)
 
 ## Number of loop players that are actually playing.
@@ -232,12 +249,15 @@ func _make_voice(key: String, stream_name: String) -> Variant:
 	var stream: AudioStream = _stream_for(stream_name)
 	if stream == null:
 		return null
-	var p := AudioStreamPlayer.new()
+	if _pool.is_empty():
+		return null
+	# Checked out from the pre-created pool: the player already exists in
+	# the tree and is stopped, so assigning its stream and (same tick)
+	# playing it never registers or destroys a playback mid-callback.
+	var p: AudioStreamPlayer = _pool.pop_back()
 	p.name = "SimLoop_" + key
-	p.bus = AudioManager.BUS_UI
-	p.volume_db = -60.0
 	p.stream = stream
-	add_child(p)
+	p.volume_db = -60.0
 	var voice := {
 		"player": p,
 		"target_db": -60.0,
@@ -258,12 +278,19 @@ func _stream_for(stream_name: String) -> AudioStream:
 	var stream: AudioStream = load(path) as AudioStream
 	if stream is AudioStreamWAV:
 		var wav: AudioStreamWAV = stream as AudioStreamWAV
-		# The import carries loop_mode=2, but setting it here as well means a
-		# re-import with default settings cannot silently turn a loop into a
-		# one-second sound that stops.
-		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		# Do NOT loop inside the mixer. On the Galaxy A52 the OpenSL mix
+		# callback faults deterministically (SIGSEGV, identical PCs in
+		# libgodot_android.so across six crashes) when a looping
+		# AudioStreamWAV reaches its loop end: the block-wise resampler
+		# reads past the PCM buffer before wrapping. The one-shot UI pool
+		# (same driver, non-looping streams) never crashes. Instead the
+		# stream ends naturally and `_drive`/`update_engine` restart it on
+		# the next tick because they already call `play()` whenever the
+		# voice is not playing - same sound, no in-mixer wrap. (The import
+		# file's loop settings are overridden here for the same reason.)
+		wav.loop_mode = AudioStreamWAV.LOOP_DISABLED
 		wav.loop_begin = 0
-		wav.loop_end = wav.data.size() / 2
+		wav.loop_end = 0
 	_streams[stream_name] = stream
 	return stream
 

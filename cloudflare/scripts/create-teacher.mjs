@@ -67,6 +67,7 @@ export function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const value = argv[i];
     if (value === '--email') args.email = argv[++i];
+    else if (value === '--username') args.username = argv[++i];
     else if (value === '--name') args.name = argv[++i];
     else if (value === '--password') args.password = argv[++i];
     else if (value === '--password-stdin') args.passwordStdin = true;
@@ -87,6 +88,8 @@ function usage() {
 create-teacher - bootstrap the first teacher account on a D1 database.
 
   --email ADDRESS      required
+  --username USERNAME  optional; unique login name (e.g. admin). Requires the
+                       teacher_usernames migration to be applied first.
   --name DISPLAY_NAME  required
   --password SECRET    optional; prompted for without echo when absent
   --password-stdin     optional; read the password from stdin, one line.
@@ -249,6 +252,12 @@ async function main() {
 
   const email = args.email.trim().toLowerCase().slice(0, 254);
   const name = args.name.trim().slice(0, 120);
+  const username = args.username ? args.username.trim().toLowerCase() : null;
+  if (args.username && !/^[a-z0-9][a-z0-9._-]{2,29}$/.test(username)) {
+    console.error('create-teacher - --username must be 3-30 characters: letters, '
+      + 'digits, dot, underscore or hyphen, starting with a letter or digit');
+    process.exit(2);
+  }
   const hash = await hashSecret(password, iterations);
   const now = new Date().toISOString();
 
@@ -256,12 +265,12 @@ async function main() {
   // command line, so the password hash never appears in the process list.
   const dir = mkdtempSync(join(tmpdir(), 'np-create-teacher-'));
   const file = join(dir, 'insert.sql');
-  writeFileSync(
-    file,
-    `INSERT INTO teachers (email, display_name, password_hash, created_at)\n`
-    + `VALUES (lower(${literal(email)}), ${literal(name)}, ${literal(hash)}, ${literal(now)});\n`,
-    { encoding: 'utf8', mode: 0o600 },
-  );
+  const insertSql = username
+    ? `INSERT INTO teachers (email, username, display_name, password_hash, created_at)\n`
+      + `VALUES (lower(${literal(email)}), ${literal(username)}, ${literal(name)}, ${literal(hash)}, ${literal(now)});\n`
+    : `INSERT INTO teachers (email, display_name, password_hash, created_at)\n`
+      + `VALUES (lower(${literal(email)}), ${literal(name)}, ${literal(hash)}, ${literal(now)});\n`;
+  writeFileSync(file, insertSql, { encoding: 'utf8', mode: 0o600 });
 
   try {
     // See scripts/seed-bank.mjs: on Windows, spawning the `npx.cmd` shim via
@@ -279,8 +288,9 @@ async function main() {
 
   console.log('');
   console.log(`create-teacher - ${email} created in ${describe(target)}`);
+  if (username) console.log(`create-teacher - username: ${username}`);
   console.log(`create-teacher - PBKDF2 iterations recorded in the hash: ${iterations}`);
-  console.log('create-teacher - sign in at / with that address and password');
+  console.log(`create-teacher - sign in at / with ${username || 'that address'} and password`);
   console.log('create-teacher - registration stays closed; this changed nothing else');
 }
 

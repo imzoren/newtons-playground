@@ -562,8 +562,15 @@ func _render_list() -> void:
 		return
 
 	var selected_row: Button = null
+	# Records that share one name (the per-session meanings of "Acceleration"
+	# and kin) need a distinguishing sublabel; count names once per render.
+	var name_counts := {}
 	for t in _visible:
-		var row := _term_row(t, _k())
+		var nm := str(ContentDB.term_fields(
+			t, Localization.current_language)["term"]).strip_edges().to_lower()
+		name_counts[nm] = int(name_counts.get(nm, 0)) + 1
+	for t in _visible:
+		var row := _term_row(t, _k(), name_counts)
 		_list_grid.add_child(row)
 		if str(t.get("id", "")) == _selected:
 			selected_row = row
@@ -579,7 +586,7 @@ func _empty_message() -> String:
 		return Localization.t("no_favorites")
 	return Localization.t("no_results")
 
-func _term_row(t: Dictionary, k: float) -> Button:
+func _term_row(t: Dictionary, k: float, name_counts: Dictionary = {}) -> Button:
 	var term_id := str(t.get("id", ""))
 	var primary: Dictionary = ContentDB.term_fields(t, Localization.current_language)
 	var other_lang: String = Localization.LANG_TL \
@@ -641,9 +648,38 @@ func _term_row(t: Dictionary, k: float) -> Button:
 	name_label.clip_text = true
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	col.add_child(name_label)
+	# Sublabel: the other language's name when it differs. When it does not
+	# (same word in both columns) but several records share this name, show
+	# the session this record belongs to, so the rows - four different
+	# "Acceleration" entries at the top of the list - can actually be told
+	# apart before they are opened.
+	var sub_text := ""
 	if not str(other["term"]).is_empty() \
 			and str(other["term"]).to_lower() != str(primary["term"]).to_lower():
-		var sub := UIKit.label(str(other["term"]),
+		sub_text = str(other["term"])
+	elif int(name_counts.get(str(primary["term"]).strip_edges().to_lower(), 0)) > 1:
+		# Prefer the session the record belongs to (the id prefix, s3_/s4_/…):
+		# short, always visible in the row width, and unambiguous - two
+		# records can share a definition's first thirty characters. The
+		# definition preview remains the fallback for ids without a prefix.
+		var sess_no := 0
+		if term_id.length() > 2 and term_id.begins_with("s"):
+			var digits := ""
+			for ch in term_id.substr(1):
+				if ch.is_valid_int():
+					digits += ch
+				else:
+					break
+			sess_no = int(digits) if not digits.is_empty() else 0
+		if sess_no > 0:
+			sub_text = Localization.tf("session_number_label", sess_no)
+		else:
+			var preview := str(primary["definition"]).strip_edges()
+			if preview.length() > 42:
+				preview = preview.substr(0, 42).strip_edges() + "…"
+			sub_text = preview
+	if not sub_text.is_empty():
+		var sub := UIKit.label(sub_text,
 			maxi(9, int(round(10.5 * k))),
 			Color("D6EAFB") if chosen else ThemeFactory.COLORS["text_muted"],
 			&"regular")

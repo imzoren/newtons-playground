@@ -85,6 +85,11 @@ LANG_EN: {
 "question": "QUESTION",
 "of": "of",
 "tap_to_start": "Press START to begin",
+	"guide_look": "1 · Look at the experiment",
+	"guide_change": "2 · Change one thing",
+	"guide_watch": "4 · Watch what happens",
+	"play_push_force": "Push force",
+	"play_cart_weight": "Cart weight",
 "preparing": "Preparing the Playground...",
 "replay": "REPLAY",
 "lecture_guided": "GUIDED LECTURE",
@@ -164,7 +169,7 @@ LANG_EN: {
 "concept_equilibrium_ex": "A book resting on a table ï¿½ gravity pulls it down while the table pushes it up with an equal force.",
 
 # ---- select laws -----------------------------------------------------
-"select_laws": "SELECT LAW'S",
+"select_laws": "SELECT A LAW",
 "law_word": "Law",
 	# Spoken form of each law, for the pronunciation control on the law card. The
 	# reference reads these as "First Law of Motion" etc., not the card's own
@@ -330,6 +335,7 @@ LANG_EN: {
 	"lab_replay": "REPLAY",
 	"lab_play": "PLAY",
 	"sessions_short": "SESSIONS",
+	"session_number_label": "Session %d",
 	# The fourth door. PROGRESS CHECK opens the quiz, which is what the reference
 	# board has always drawn; Progress & Badges is a header icon instead, not this
 	# card.
@@ -542,6 +548,9 @@ LANG_EN: {
 "sim_force_mass": "Change force and mass, watch acceleration",
 "sim_pairs": "Action and reaction force pairs",
 "start_sim": "START",
+"running": "RUNNING…",
+"brake_on": "BRAKE ON",
+"brake_off": "BRAKE OFF",
 "pause": "PAUSE",
 "resume": "RESUME",
 "paused": "PAUSED",
@@ -620,6 +629,10 @@ LANG_EN: {
 "law_controls": "LAW CONTROLS",
 "parameters": "PARAMETERS",
 "scenarios": "SCENARIOS",
+"hint_mass": "Heavier objects need more force to speed up.",
+"hint_force": "This force pushes the object along the track.",
+"hint_resist": "Resistance pushes back and slows the object down.",
+"lab7_hint": "Pick a place, then use the force slider above the scene.",
 "newton_laws": "NEWTON'S LAWS",
 "lab_controls": "LAB CONTROLS",
 "friction": "Friction",
@@ -790,6 +803,16 @@ LANG_EN: {
 "level_next_line": "Next: Level %d · %s at %d XP",
 "level_max": "Top level reached",
 "badge_motivation": "Keep exploring — your next badge awaits!",
+# ---- badge detail ("SEE BADGE") --------------------------------------
+"badges_tap_hint": "Tap a badge to see how to earn it.",
+"see_badge": "SEE BADGE",
+"badge_detail_earned": "BADGE EARNED",
+"badge_detail_locked": "BADGE LOCKED",
+"badge_status_earned": "EARNED",
+"badge_earned_caption": "WHAT YOU DID",
+"badge_requirement_caption": "HOW TO EARN IT",
+"badge_reward_caption": "REWARD",
+"badge_locked_hint": "Earn this badge to add it to your collection.",
 
 # ---- law names --------------------------------------------------------
 "law_first_title": "INERTIA",
@@ -830,6 +853,8 @@ LANG_EN: {
 "sync_progress_action": "Sync Progress",
 "section_student": "STUDENT",
 "section_display": "DISPLAY",
+"section_account": "MY ACCOUNT",
+"signed_in_as": "Signed in as %s",
 "section_voice": "TEACHER'S VOICE",
 "section_audio": "AUDIO & MOTION",
 "section_progress": "PROGRESS",
@@ -1267,6 +1292,11 @@ LANG_TL: {
 "question": "TANONG",
 "of": "ng",
 "tap_to_start": "Pindutin ang SIMULA para magsimula",
+	"guide_look": "1 · Tingnan ang eksperimento",
+	"guide_change": "2 · Baguhin ang isa",
+	"guide_watch": "4 · Panoorin ang mangyayari",
+	"play_push_force": "Pwersa ng tulak",
+	"play_cart_weight": "Timbang ng cart",
 "preparing": "Inihahanda ang Playground...",
 "replay": "ULITIN",
 "lecture_guided": "GABAY NA LEKSYON",
@@ -1510,6 +1540,7 @@ LANG_TL: {
 	"lab_replay": "ULITIN",
 	"lab_play": "LARO",
 	"sessions_short": "SESSION",
+	"session_number_label": "Sesyon %d",
 	# The fourth door. `act_quiz_title` / `act_quiz_desc` carry the QUIZ wording
 	# the header icon uses; this is the client board's own name for it.
 	"choice_progress_check": "PAGSUSURI NG PAGKAKAISA",
@@ -1680,6 +1711,9 @@ LANG_TL: {
 "sim_force_mass": "Palitan ang pwersa at timbang, panoorin ang pagbilis",
 "sim_pairs": "Mga magkapares na pwersa",
 "start_sim": "SIMULA",
+"running": "TUMATAKBO…",
+"brake_on": "BREMAR ON",
+"brake_off": "BREMAR OFF",
 "pause": "IPAHINTO",
 "resume": "IPAGPATULOY",
 "paused": "NAKAHINTO",
@@ -1758,6 +1792,10 @@ LANG_TL: {
 "law_controls": "MGA KONTROL",
 "parameters": "MGA PARAMETRO",
 "scenarios": "MGA SENARYO",
+"hint_mass": "Mas mabigat na bagay ang kailangan ng mas malaking pwersa para bumilis.",
+"hint_force": "Ito ang pwersang tumutulak sa bagay sa daanan.",
+"hint_resist": "Ang resistensya ay tumutulak pabalik at nagpapabagal sa bagay.",
+"lab7_hint": "Pumili ng lugar, pagkatapos gamitin ang slider ng lakas sa itaas ng tanawin.",
 "newton_laws": "MGA BATAS NI NEWTON",
 "lab_controls": "MGA KONTROL",
 "friction": "Friction",
@@ -1928,6 +1966,16 @@ LANG_TL: {
 "level_next_line": "Susunod: Antas %d · %s sa %d XP",
 "level_max": "Naabot ang pinakamataas na antas",
 "badge_motivation": "Magpatuloy sa paggalugad — hinihintay ka ng susunod na badge!",
+# ---- badge detail ("SEE BADGE") --------------------------------------
+"badges_tap_hint": "Pindutin ang badge para makita kung paano ito makuha.",
+"see_badge": "TINGNAN ANG BADGE",
+"badge_detail_earned": "NAKUHA ANG BADGE",
+"badge_detail_locked": "NAKASARA ANG BADGE",
+"badge_status_earned": "NAKUHA",
+"badge_earned_caption": "ANG IYONG GINAWA",
+"badge_requirement_caption": "PAANO ITONG MAKUHA",
+"badge_reward_caption": "GANTIMPALA",
+"badge_locked_hint": "Kunin ang badge na ito para maidagdag sa iyong koleksyon.",
 
 # ---- law names --------------------------------------------------------
 "law_first_title": "INERSIYA",
@@ -1968,6 +2016,8 @@ LANG_TL: {
 "sync_progress_action": "I-sync ang Progreso",
 "section_student": "ESTUDYANTE",
 "section_display": "PAGPAPAKITA",
+"section_account": "AKING ACCOUNT",
+"signed_in_as": "Naka-sign in bilang %s",
 "section_voice": "BOSES NG GURO",
 "section_audio": "AUDIO AT GALAW",
 "section_progress": "PAG-UNLAD",

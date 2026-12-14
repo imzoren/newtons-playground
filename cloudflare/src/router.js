@@ -307,6 +307,7 @@ async function route_(env, ctx, request, method, route, config, correlationId) {
           body.email ?? '',
           body.display_name ?? '',
           body.password ?? '',
+          body.username ?? null,
         ),
       },
     };
@@ -316,7 +317,9 @@ async function route_(env, ctx, request, method, route, config, correlationId) {
     const body = await jsonBody(request);
     return {
       status: 200,
-      body: await directory.authenticateTeacher(env, config, body.email ?? '', body.password ?? ''),
+      body: await directory.authenticateTeacher(
+        env, config, body.username ?? body.email ?? body.identifier ?? '', body.password ?? '',
+      ),
     };
   }
 

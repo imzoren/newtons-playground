@@ -1,5 +1,7 @@
 extends "res://scripts/simulation/simulation_base.gd"
 
+const ScenarioSelectorScript := preload("res://scripts/ui/scenario_selector.gd")
+
 ## SESSION 6 - NEWTON'S THIRD LAW SIMULATIONS
 ##
 ## =========================================================================
@@ -60,7 +62,6 @@ var _session_no: int = 6
 var _stage_draw: Control
 var _log_label: Label
 var _log: Array[String] = []
-var _panel_pause_btn: Button
 var _hud_chips: Array[Label] = []
 
 ## Kariton.
@@ -179,22 +180,29 @@ func _setup() -> void:
 	for key in ["F:", "net:", "a:", "v:"]:
 		_hud_chips.append(add_hud_chip(key))
 	_reset_state()
+	# The transport label follows the shared lab state (PUSH / PUSH OFF /
+	# RESUME). The panel no longer carries its own pause button, so this is the
+	# only listener the label needs.
+	if not lab_state_changed.is_connected(_on_lab_state_changed):
+		lab_state_changed.connect(_on_lab_state_changed)
 	_push_stage()
 
 func _build_controls_panel(host: Control) -> void:
+	# The activity list is a card list, the same control the scenario panes use,
+	# so the open activity is filled with the law colour and ticked rather than
+	# only printed in a different colour.
 	add_caption(host, "ACTIVITY")
 	var names := ["Pushing a Kariton", "Tug-of-War", "Bangka Push-Off"]
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", int(5 * _k))
-	host.add_child(col)
-	for i in 3:
-		var b: Button = GameButtons.secondary(names[i], _k * 0.9)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
-		b.pressed.connect(func() -> void: _request_mode(i))
-		if i == _mode:
-			b.add_theme_color_override("font_color", ThemeFactory.COLORS["orange_700"])
-		col.add_child(b)
+	var entries: Array = []
+	for n in names:
+		entries.append({"name": n})
+	var picker := ScenarioSelectorScript.new()
+	picker.name = "ActivitySelector"
+	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	picker.call("set_presets", entries)
+	picker.call("select_index", _mode)
+	picker.connect("scenario_selected", func(i: int) -> void: _request_mode(i))
+	host.add_child(picker)
 
 	add_section_line(host, names[_mode])
 	match _mode:
@@ -206,7 +214,6 @@ func _build_controls_panel(host: Control) -> void:
 			_build_kariton_controls(host)
 
 	add_transport(host)
-	_add_pause_button()
 	_retitle_play_button()
 
 func _build_kariton_controls(host: Control) -> void:
@@ -274,28 +281,9 @@ func _build_bangka_controls(host: Control) -> void:
 	host.add_child(opt)
 	add_caption(host, "Student: %.0f kg. Goal: separate by 3 m." % STUDENT_KG)
 
-func _add_pause_button() -> void:
-	if not is_instance_valid(_play_btn):
-		return
-	var row: Node = _play_btn.get_parent()
-	if row == null:
-		return
-	_panel_pause_btn = GameButtons.secondary("Pause", _k)
-	_panel_pause_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_panel_pause_btn.custom_minimum_size = Vector2(0,
-		maxf(ThemeFactory.TOUCH_MIN, 44.0 * _k))
-	_panel_pause_btn.disabled = state != LabState.RUNNING
-	_panel_pause_btn.pressed.connect(func() -> void:
-		if state == LabState.RUNNING:
-			pause_lab())
-	row.add_child(_panel_pause_btn)
-	if not lab_state_changed.is_connected(_on_lab_state_changed):
-		lab_state_changed.connect(_on_lab_state_changed)
-
+## The transport label follows the lab state: PUSH / PUSH OFF / START while
+## idle, RESUME while paused. The pause control itself is the one in the HUD.
 func _on_lab_state_changed(_s: LabState) -> void:
-	if is_instance_valid(_panel_pause_btn):
-		_panel_pause_btn.disabled = state != LabState.RUNNING
-		_panel_pause_btn.text = "Paused" if state == LabState.PAUSED else "Pause"
 	_retitle_play_button()
 
 ## The client names the action per activity (PUSH, START, PUSH OFF). The shared

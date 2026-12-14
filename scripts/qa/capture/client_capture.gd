@@ -48,6 +48,8 @@ func _run() -> void:
 		0, 4)
 	await _capture_bangka_compare()
 	await _capture_session_seven()
+	# Last, because it leaves a modal open on the Router's popup layer.
+	await _capture_completion_board()
 	print("Capture complete.")
 	get_tree().quit(0)
 
@@ -166,6 +168,45 @@ func _capture_session_seven() -> void:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	await _save("session_7_interaction_check")
+	scene.queue_free()
+	await get_tree().process_frame
+
+## The completion board, captured as the app really reaches it: the First Law
+## laboratory is mounted, its OWN completion condition is forced, and the board
+## opens by itself - there is no MARK COMPLETE button to press.
+##
+## The board lives on its own CanvasLayer at 95, so the laboratory is mounted
+## BELOW it for this one shot. At the harness's usual 200 the board would be
+## painted behind the simulation.
+func _capture_completion_board() -> void:
+	# Isolated save state, like every other capture harness: the shot must not
+	# depend on this machine's progress, and it must show what a FIRST completion
+	# really pays. Runs last, so the earlier shots are already written.
+	SaveStore.begin_isolated()
+	GameState.begin_isolated()
+	# The law is read from the route, and the session-7 shot above left the
+	# context on "third". Without this the First Law laboratory is mounted in the
+	# Third Law's context, so it asks whether "third" is complete instead of
+	# "first".
+	Router.nav_params = {"law": "first"}
+	GameState.set_current_law("first")
+	# A FIRST completion is what pays the 15 XP, and that is the state this shot
+	# exists to show. The record is dropped in memory only: every write above is
+	# isolated, so the save file on this machine is never touched.
+	GameState.completed_simulations.erase("first")
+	_host.layer = 80
+	var scene: Node = load("res://scenes/sim_first/sim_first.tscn").instantiate()
+	_host.add_child(scene)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if scene.has_method("_reach_complete"):
+		scene.call("_reach_complete")
+	# The board is raised after the reward sequence's own short beat.
+	for f in 40:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	await _save("sim_complete_board")
+	_host.layer = 200
 	scene.queue_free()
 	await get_tree().process_frame
 

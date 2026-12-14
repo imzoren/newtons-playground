@@ -118,7 +118,7 @@ class DashboardLoginContractCase(unittest.TestCase):
             "the loop iterates %r, which is not a list - a parenthesised pair is "
             "the comma operator and iterates over the last string's characters"
             % expression)
-        for field in ("email", "password"):
+        for field in ("username", "password"):
             self.assertIn('"%s"' % field, expression)
 
     def test_the_login_script_binds_a_submit_handler(self) -> None:

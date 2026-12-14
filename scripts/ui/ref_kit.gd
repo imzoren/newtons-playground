@@ -917,20 +917,12 @@ class HangingSign extends Control:
 		body.text = _highlighted(definition)
 		body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		body.add_theme_color_override("default_color", AdventureHud.NAVY)
+		# A RichTextLabel reads `normal_font_size`, not `font_size`, so the size
+		# goes through the property-aware route. TextScale tracks it, which is
+		# why this screen no longer connects a listener of its own: a listener
+		# that outlived the panel reported "Lambda capture was freed".
 		var body_base: int = maxi(18, int(round(32.0 * kk)))
-		body.add_theme_font_size_override("normal_font_size",
-			TextScale.px("body", body_base))
-		# TextScale's own tracker only sets "font_size", which a RichTextLabel
-		# ignores; re-apply "normal_font_size" on preference changes instead.
-		# WeakRef capture: TextScale's listener list outlives this screen, and a
-		# direct capture of `body` produced "Lambda capture at index 0 was freed"
-		# errors on later text-size changes.
-		var body_ref: WeakRef = weakref(body)
-		TextScale.on_change(func(f: float) -> void:
-			var b: Variant = body_ref.get_ref()
-			if b is RichTextLabel:
-				(b as RichTextLabel).add_theme_font_size_override("normal_font_size",
-					int(round(float(body_base) * f))))
+		TextScale.apply_to_prop(body, "normal_font_size", body_base)
 		definition_panel.add_child(body)
 
 		# Newton, standing on the left of the reading panel (optional).
@@ -1163,13 +1155,15 @@ class HangingBanner extends Control:
 		if _term_label != null:
 			var f := ThemeFactory.font(&"black")
 			var fs: int = maxi(15, int(round(28.0 * kk)))
-			var natural: float = f.get_string_size(term,
-				HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			var avail: float = maxf(40.0, w - 152.0 - 56.0 * kk)
-			if natural > avail:
-				fs = maxi(15, int(fs * avail / natural))
+			# The fit loop measures the size that will be DRAWN, so the term keeps
+			# to its column at every text-size setting.
+			while fs > 15 and f.get_string_size(term,
+					HORIZONTAL_ALIGNMENT_LEFT, -1,
+					TextScale.px("section", fs)).x > avail:
+				fs -= 1
 			_term_label.add_theme_font_override("font", f)
-			_term_label.add_theme_font_size_override("font_size", fs)
+			TextScale.apply_to(_term_label, "section", fs)
 		queue_redraw()
 
 	func _draw() -> void:
@@ -1543,7 +1537,11 @@ static func say_button(text: String, k: float = 1.0, icon: String = "sound",
 		# stop, with no extra buttons on a screen a child is looking at. It
 		# also means a learner who starts a long narration and wants it gone can
 		# make it gone with the button they already know.
-		if AudioManager.is_speaking():
+		if AudioManager.is_speaking() and _say_is_mine(b, lang):
+			# THE SAME BUTTON, TAPPED AGAIN: stop. A different button must
+			# REPLACE the speech, not stop it (see _say_is_mine). speak()
+			# cancels the old request itself, so falling through here would
+			# play the new entry over - never under - the old one.
 			AudioManager.stop_speaking()
 			ic.set("tint", ink)
 			b.add_theme_stylebox_override("normal", _say_style(bg, ink))
@@ -1568,6 +1566,32 @@ static func say_button(text: String, k: float = 1.0, icon: String = "sound",
 		_say_watch(b, ic, bg)
 	)
 	return b
+
+## Whether `b` is the control currently speaking THIS text.
+##
+## Speech state is global (one voice), so "is anything speaking" cannot tell
+## a second tap on the SAME entry (stop) from a tap on a DIFFERENT entry
+## (replace). The speaking node is tracked by AudioManager; a press stops
+## only when it comes from that node and carries the same text and language.
+## Any other press falls through to speak(), which cancels the old request
+## before starting the new one - so two entries never overlap, and tapping
+## entry B while entry A plays now plays B instead of silencing both.
+static func _say_is_mine(b: Button, lang: String) -> bool:
+	if AudioManager.speaking_speaker() != b:
+		return false
+	var raw: Variant = b.get_meta("say_text", null)
+	var now: String
+	if raw is Array:
+		var parts: Array[String] = []
+		for item in raw:
+			var piece: String = str(item).strip_edges()
+			if not piece.is_empty():
+				parts.append(piece)
+		now = "
+".join(parts)
+	else:
+		now = str(raw).strip_edges()
+	return now == AudioManager.speaking_text() 		and str(b.get_meta("say_lang", lang)) == lang
 
 ## The no-voice fallback: a modal that says why the device cannot speak and
 ## shows the text the control would have read. Built at press time so it is

@@ -2025,7 +2025,11 @@ func _test_speaker_controls() -> void:
 	check("a press interrupts the voice, but not the speaker that owns it",
 		audio.contains("func _input(") and audio.contains("_press_targets_active_speaker"))
 	check("a new request cancels the previous utterance",
-		audio.contains("_cancel_speech()\n\t# The bundled voice first"))
+		# Label record added after the cancel; the rule is that the cancel
+		# still runs before the bundled clip is chosen.
+		audio.contains("_cancel_speech()")
+		and audio.contains("_speaking_label = who")
+		and audio.contains("# The bundled voice first"))
 	check("backgrounding, focus loss and close cancel the voice",
 		audio.contains("NOTIFICATION_APPLICATION_PAUSED")
 			and audio.contains("NOTIFICATION_APPLICATION_FOCUS_OUT")
@@ -2348,11 +2352,14 @@ func _test_navigation() -> void:
 		var src: String = _script_text(str(entry[1]))
 		check("%s returns to Choices" % str(entry[0]),
 			src.contains("choices_path") or src.contains("CHOICES_PATH"))
-	# A simulation's Back and EXIT both go through leave_law_flow, so the two
-	# cannot disagree about where leaving a run lands.
+	# A simulation's completion CONTINUE and its pause EXIT both build the
+	# Choices route from this lab's law and session, so finishing a lab lands
+	# on that law's activity picker - never on SELECT A LAW. (CONTINUE used to
+	# call leave_law_flow, which goes to Select Laws and clears the law.)
 	var sim_src: String = _script_text("res://scripts/simulation/simulation_base.gd")
 	check("Simulation returns to Choices",
-		sim_src.contains("Router.leave_law_flow"))
+		sim_src.contains("Router.choices_path(law, session_no)")
+			and not sim_src.contains("func _continue_after_completion() -> void:\n\tif not is_inside_tree():\n\t\treturn\n\tRouter.leave_law_flow"))
 
 	# --- Select Laws is no longer a root --------------------------------
 	check("Opening listed as a global root", Router.GLOBAL_ROOTS.has("res://scenes/opening/opening.tscn"))
@@ -3744,9 +3751,13 @@ func _test_polish() -> void:
 		base_src.contains("var _completion_emitted: bool = false")
 			and base_src.contains("func _reach_complete")
 			and base_src.contains("_completion_emitted or state == LabState.COMPLETE"))
-	check("Completing the scenario enables MARK COMPLETE, it does not lock it",
+	check("There is no MARK COMPLETE button anywhere in a laboratory",
+		not base_src.contains("_complete_btn")
+			and not base_src.contains("\"mark_complete\"")
+			and not ResourceLoader.exists("res://scripts/ui/simulation_world.gd"))
+	check("The lab's own completion condition records and shows the board",
 		base_src.contains("LabState.COMPLETE:")
-			and base_src.contains("_complete_btn_set_enabled(true)"))
+			and base_src.contains("_on_complete.call_deferred()"))
 	check("Reset clears interpolation so no streak is drawn",
 		base_src.contains("reset_physics_interpolation"))
 	check("Live physics HUD chips are provided",

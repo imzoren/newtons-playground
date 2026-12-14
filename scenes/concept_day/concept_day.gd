@@ -613,7 +613,7 @@ func _fit_continue_text() -> void:
 		if need <= avail:
 			break
 		fs -= 1
-	_tap.add_theme_font_size_override("font_size", fs)
+	TextScale.apply_fitted(_tap, fs)
 
 ## Fits the definition to the reading panel: large on a desktop board, and
 ## shrinking to fit a short phone frame and the largest text setting without
@@ -641,8 +641,8 @@ func _fit_definition() -> void:
 			break
 		fs -= 1
 	var sep: int = int(round(float(fs) * 0.30))
-	_definition.add_theme_font_size_override("normal_font_size", fs)
-	_definition.add_theme_font_size_override("bold_font_size", fs)
+	TextScale.apply_fitted(_definition, fs, "normal_font_size")
+	TextScale.apply_fitted(_definition, fs, "bold_font_size")
 	_definition.add_theme_constant_override("line_separation", sep)
 	var measured: Vector2 = font.get_multiline_string_size(_definition_plain,
 		HORIZONTAL_ALIGNMENT_CENTER, usable_w, fs, -1,
@@ -1142,7 +1142,7 @@ class RibbonBody extends Control:
 			if need.y <= avail.y and need.x <= avail.x + 1.0:
 				break
 			fs -= 1
-		_label.add_theme_font_size_override("font_size", fs)
+		TextScale.apply_fitted(_label, fs)
 
 	func _draw() -> void:
 		var w: float = size.x
@@ -1236,7 +1236,7 @@ class TitleBanner extends Control:
 			if need.x <= avail_w and font.get_height(fs) <= avail_h:
 				break
 			fs -= 1
-		_label.add_theme_font_size_override("normal_font_size", fs)
+		TextScale.apply_fitted(_label, fs, "normal_font_size")
 		_label.position = Vector2(bulb_pad * 0.5, 4.0)
 		_label.size = Vector2(size.x - bulb_pad * 0.5, avail_h)
 

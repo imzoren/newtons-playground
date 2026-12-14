@@ -74,11 +74,110 @@ func advance_time(delta: float) -> void:
 class _Backdrop extends Control:
 	var k: float = 1.0
 
+	## Baked backdrop texture (see `_bake`): this layer is static, but its
+	## ~500 canvas primitives (forest bands, tufts, decorations) were
+	## submitted to the GPU on EVERY frame of every screen that shows it -
+	## the sims included, where it is mostly covered by opaque panels.
+	## Painting it once into a texture costs exactly one textured quad per
+	## frame. The direct painters below remain the fallback until the bake
+	## lands (and forever on headless, where there is nothing to capture).
+	var _tex: Texture2D = null
+	var _baking: bool = false
+	var _bake_key: String = ""
+	var _bake_vp: SubViewport = null
+	## True for the throwaway painter instance inside the bake viewport.
+	var _suppress_bake: bool = false
+
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		resized.connect(queue_redraw)
+		resized.connect(_on_resized)
+		if not _suppress_bake:
+			call_deferred("_bake")
+
+	func _exit_tree() -> void:
+		if is_instance_valid(_bake_vp):
+			_bake_vp.queue_free()
+		_bake_vp = null
+
+	func _on_resized() -> void:
+		queue_redraw()
+		if not _suppress_bake:
+			call_deferred("_bake")
+
+	## Renders this layer once into a texture via a root-hosted SubViewport
+	## (hosting inside the screen's clipped containers suppresses rendering
+	## on the Compatibility/Android path - see the First Law bake). The
+	## capture is validated before use; a failed capture simply leaves the
+	## direct painters in charge.
+	func _bake() -> void:
+		if _baking or _suppress_bake:
+			return
+		if DisplayServer.get_name() == "headless":
+			return
+		if size.x <= 10.0 or size.y <= 10.0:
+			return
+		var key: String = "%dx%d" % [int(size.x), int(size.y)]
+		if key == _bake_key and _tex != null:
+			return
+		_baking = true
+		var vp := SubViewport.new()
+		vp.size = Vector2i(int(size.x), int(size.y))
+		vp.transparent_bg = false
+		vp.disable_3d = true
+		var painter: Control = LearningHubWorld._Backdrop.new()
+		painter.set("_suppress_bake", true)
+		painter.set("k", k)
+		painter.size = size
+		vp.add_child(painter)
+		get_tree().root.add_child(vp)
+		_bake_vp = vp
+		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		for settle in 4:
+			await RenderingServer.frame_post_draw
+		if is_instance_valid(self):
+			var still_current: bool = key == "%dx%d" % [int(size.x), int(size.y)]
+			var img: Image = null
+			for attempt in 3:
+				img = vp.get_texture().get_image()
+				if still_current and _bake_valid(img):
+					break
+				painter.queue_redraw()
+				await RenderingServer.frame_post_draw
+				await RenderingServer.frame_post_draw
+			if still_current and _bake_valid(img):
+				_tex = ImageTexture.create_from_image(img)
+				_bake_key = key
+				queue_redraw()
+		if is_instance_valid(vp):
+			vp.queue_free()
+		_bake_vp = null
+		_baking = false
+
+	func _bake_valid(img: Image) -> bool:
+		if img == null:
+			return false
+		var w: int = img.get_width()
+		var h: int = img.get_height()
+		if w < 16 or h < 16:
+			return false
+		# Sky overhead is teal (green well above red); an unrendered
+		# capture is flat clear colour and fails this.
+		var top: Color = img.get_pixel(int(w * 0.05), int(h * 0.05))
+		if not (top.g > top.r + 0.15 and top.a > 0.9):
+			return false
+		var lo: float = 1.0
+		var hi: float = 0.0
+		for fy in [0.1, 0.5, 0.9]:
+			for fx in [0.1, 0.5, 0.9]:
+				var c: Color = img.get_pixel(int(w * fx), int(h * fy))
+				lo = minf(lo, minf(c.r, minf(c.g, c.b)))
+				hi = maxf(hi, maxf(c.r, maxf(c.g, c.b)))
+		return hi - lo > 0.15
 
 	func _draw() -> void:
+		if _tex != null:
+			draw_texture(_tex, Vector2.ZERO)
+			return
 		var w: float = size.x
 		var h: float = size.y
 		if w < 8.0 or h < 8.0:
