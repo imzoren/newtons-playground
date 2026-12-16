@@ -6,6 +6,8 @@ offline-first design so a lesson never stops because the Wi-Fi did.**
 
 ![Newton's Playground intro screen with the character](docs/images/01_splash.jpg)
 
+**⬇ [Download Latest Pilot APK](https://github.com/imzoren/newtons-playground/releases/tag/v1.1-pilot.1)** — Newton's Playground v1.1.1, Updated Pilot Build (Build 31), Android `arm64-v8a`. Pilot APKs are distributed as GitHub Release assets only; no APK binary is committed to this repository.
+
 Newton's Playground is a 2D educational application built with Godot 4.7.2. It covers
 Newton's three laws across eight curriculum sessions, in English and Filipino, with
 hands-on physics laboratories, quizzes, lectures, progress tracking and badges.
@@ -321,6 +323,13 @@ Pilot APKs are built from this source with the Android export preset (see
 **separately from this repository** - no APK, keystore or signing credential is
 committed here (`.gitignore` blocks them, and the preset's keystore fields ship
 empty). The DEV package id is `com.nemrutagbina.newtonsplayground.dev`.
+
+**Latest pilot APK:** [Newton's Playground v1.1.1 – Updated Pilot Build (Build 31)](https://github.com/imzoren/newtons-playground/releases/tag/v1.1-pilot.1)
+(`NewtonPlayground-PILOT.apk`, 152,736,357 bytes, SHA-256
+`fbf24feb068c824308ce7f9eed1aafb023f1b851f61f8c5cc6d69e8b1d99bbf1`, published as a
+GitHub Release asset on tag `v1.1-pilot.1` targeting the source commit it was built
+from). Physical device validation of this specific build remains pending; see
+[`docs/PILOT_READINESS.md`](docs/PILOT_READINESS.md).
 Before a pilot, confirm the approved build (file name + SHA-256), participating
 devices, account provisioning and connectivity with the checklist in
 [`docs/PILOT_READINESS.md`](docs/PILOT_READINESS.md).

@@ -45,6 +45,18 @@ What is and is not established:
 | School/institution approval | **Not established** |
 | Production readiness | **Not claimed** |
 
+**Latest published pilot APK:** Newton's Playground v1.1.1 – Updated Pilot Build
+(Build 31) is published as a GitHub Release asset on
+[`v1.1-pilot.1`](https://github.com/imzoren/newtons-playground/releases/tag/v1.1-pilot.1)
+(`NewtonPlayground-PILOT.apk`, 152,736,357 bytes, SHA-256
+`fbf24feb068c824308ce7f9eed1aafb023f1b851f61f8c5cc6d69e8b1d99bbf1`, versionName 1.1 /
+versionCode 31, `arm64-v8a`, same signing certificate as the previous pilot APK).
+This supersedes the Build 30 APK previously attached to the `v1.1-pilot` release
+(that asset has been removed; the old release and tag are preserved and now point
+here). The APK itself stays out of the repository. Physical Android validation of
+this specific build is still pending — acceptance claims above refer to the
+earlier owner-reported device test.
+
 ## C. Functional areas
 
 Implemented in the application and covered by automated harnesses (physical-test depth is
